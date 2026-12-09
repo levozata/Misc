@@ -1050,6 +1050,31 @@ main section>h2,.head h2,.bp>h2,#v-dossiers h2,#v-pricing h2,#v-guide h2{font-fa
  .row.card .price>:not(.lbl):not(.mp){grid-column:2;text-align:left!important;justify-self:stretch;margin:0!important}
 }
 .row.card .cbody .m{color:var(--muted)}
+/* pricing: two plans, billing switch, comparison */
+.billsw{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);margin:6px 0 18px}
+.billsw button{all:unset;cursor:pointer;height:36px;padding:0 16px;border-radius:999px;font:500 14px var(--font);color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.billsw button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.billsw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.billsw .save{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--mint-bg);color:var(--mint-ink)}
+.plans.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:700px){.plans.two{grid-template-columns:minmax(0,1fr)!important}}
+.plan h3{font-family:var(--display);font-weight:600;font-size:26px;font-variation-settings:"SOFT" 100;margin:6px 0 0}
+.plan .pr{display:flex;align-items:baseline;gap:4px;margin:6px 0 2px}
+.plan .pr .amt{font-family:var(--display);font-weight:600;font-size:48px;line-height:1;font-variation-settings:"SOFT" 100,"opsz" 96;color:var(--ink)}
+.plan .pr .per{color:var(--muted);font-size:15px}
+.plan .pnote{min-height:2.8em;margin:0}
+.plan ul.pl{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-direction:column;gap:8px}
+.plan ul.pl li{position:relative;padding-left:26px;font-size:15px}
+.plan ul.pl li::before{content:"✓";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:50%;background:var(--mint-bg);color:var(--mint-ink);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.plan.hl{border:2px solid var(--ink)!important}
+.tbl.cmp td,.tbl.cmp th{padding:12px 14px}
+.tbl.cmp td:nth-child(n+2),.tbl.cmp th:nth-child(n+2){text-align:center;width:22%}
+.tbl.cmp .hlc{background:var(--accent-soft)}
+.tbl.cmp .yes{display:inline-flex;color:var(--mint-ink)}
+.tbl.cmp .no{color:var(--faint)}
+.tbl.cmp tr.tot td{font-weight:600;border-top:2px solid var(--line-strong)}
+.upbox{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);margin:14px 0 4px}
+.upbox>div{display:flex;flex-direction:column;gap:2px}
 </style>
 
 <header class="bar">
@@ -2208,6 +2233,62 @@ X3({
   [['Göz atın','Bir şehir, bir bütçe, bir mülk tipi. Ya da haritada gezinin.'],['Anlayın','Her mülk için: fiyatın muhtemelen nereye çıkacağı, gerçekte ne ödeyeceğiniz ve tuzaklar.'],['Teklif verin','Teklif mahkemede, avukat aracılığıyla verilir. Gezin, tavanınızı belirleyin; anahtara kadar yanınızdayız.']]],
  'ds.jtbd':['À cette étape','At this stage','Bu aşamada']
 });
+X3({
+ 'pl.free':['Freemium','Freemium','Freemium'],'pl.goPro':['Passer Premium','Go Premium','Premium’a geç'],'pl.proOnly':['Réservé à Premium','Premium only','Yalnızca Premium'],
+ 'acc.toPro':['Passer Premium (démo)','Go Premium (demo)','Premium’a geç (demo)'],'acc.toFree':['Revenir à Freemium','Back to Freemium','Freemium’a dön'],
+ 'acc.nowPro':['Premium activé (démo)','Premium on (demo)','Premium açık (demo)'],'acc.nowFree':['Plan Freemium','Freemium plan','Freemium plan'],
+ 'sy.lockP':['Passez Premium pour des synthèses illimitées, ou ouvrez un dossier sur ce bien.','Go Premium for unlimited summaries, or open a file on this property.','Sınırsız özet için Premium’a geçin veya bu mülk için dosya açın.'],
+ 'pw.h':[n=>`${n} adjudications de plus avec Premium`,n=>`${n} more past sales with Premium`,n=>`Premium ile ${n} geçmiş satış daha`],
+ 's7.export':['Exporter la fiche (CSV, Premium)','Export the sheet (CSV, Premium)','Tabloyu dışa aktar (CSV, Premium)'],
+ 'ccv.locked':['Inclus dans Premium : l’IA lit le cahier des conditions de vente et en résume les clauses qui comptent, à faire valider par votre avocat.','Included in Premium: AI reads the conditions of sale and summarises the clauses that matter, for your lawyer to confirm.','Premium’a dahil: yapay zekâ şartnameyi okur ve önemli maddeleri özetler; avukatınız teyit eder.'],
+ 'pk.buy':['Passer Premium','Go Premium','Premium’a geç'],
+ 'pr.eyebrow':['Tarifs','Pricing','Fiyatlar'],
+ 'pr.h':['Commencez gratuitement, passez Premium quand ça devient sérieux','Start free, go Premium when it gets serious','Ücretsiz başlayın, iş ciddileşince Premium’a geçin'],
+ 'pr.lede':['Freemium suffit pour découvrir les ventes et suivre un premier bien. Premium vous accompagne sur plusieurs biens, avec votre avocat, jusqu’aux clés.','Freemium is enough to explore sales and follow a first property. Premium carries you across several properties, with your lawyer, all the way to the keys.','Freemium satışları keşfetmek ve ilk mülkü takip etmek için yeterli. Premium birden çok mülkte, avukatınızla birlikte anahtara kadar yanınızda.'],
+ 'pr.billing':['Facturation','Billing','Faturalama'],'pr.monthly':['Mensuel','Monthly','Aylık'],'pr.yearly':['Annuel','Yearly','Yıllık'],
+ 'pr.save':[n=>`−${n} %`,n=>`−${n}%`,n=>`%${n} indirim`],
+ 'pr.free':['Freemium','Freemium','Freemium'],'pr.free.tag':['Pour découvrir','To explore','Keşfetmek için'],'pr.free.d':['Gratuit, sans carte bancaire, sans limite de durée.','Free, no card, no time limit.','Ücretsiz, kart yok, süre sınırı yok.'],
+ 'pr.free.f':[['Recherche, carte, tableau et calendrier','5 synthèses de risque par semaine','1 alerte avec digest hebdomadaire','1 dossier d’enchère suivi de bout en bout','Les 20 dernières adjudications','Guide, lexique, jeu et simulateur'],
+  ['Search, map, table and calendar','5 risk summaries a week','1 alert with a weekly digest','1 auction file followed end to end','The last 20 past sales','Guide, glossary, game and simulator'],
+  ['Arama, harita, tablo ve takvim','Haftada 5 risk özeti','Haftalık özetli 1 uyarı','Baştan sona takip edilen 1 ihale dosyası','Son 20 geçmiş satış','Rehber, sözlük, oyun ve simülatör']],
+ 'pr.free.cta':['Commencer gratuitement','Start for free','Ücretsiz başla'],'pr.free.back':['Continuer à chercher','Keep searching','Aramaya devam et'],
+ 'pr.prem':['Premium','Premium','Premium'],'pr.prem.tag':['Pour acheter','To buy','Satın almak için'],
+ 'pr.perMonth':[' / mois',' / month',' / ay'],
+ 'pr.prem.dm':['Sans engagement, résiliable en 3 clics.','No commitment, cancel in 3 clicks.','Taahhüt yok, 3 tıkla iptal.'],
+ 'pr.prem.dy':[(y,m)=>`Facturé ${y} par an au lieu de ${m}. Rappel avant le renouvellement.`,(y,m)=>`Billed ${y} a year instead of ${m}. Reminder before renewal.`,(y,m)=>`Yılda ${m} yerine ${y} faturalanır. Yenilemeden önce hatırlatılır.`],
+ 'pr.prem.f':[['Tout Freemium, sans limites','Synthèses, alertes quotidiennes et dossiers illimités','Équipe : votre avocat, courtier et proches dans le dossier','Synthèse IA du cahier des conditions (à faire valider)','Historique complet des adjudications et comparables','Fiche de coût exportable'],
+  ['Everything in Freemium, without limits','Unlimited summaries, daily alerts and files','Team: your lawyer, broker and family in the file','AI summary of the conditions of sale (to confirm)','Full past-sales history and comparables','Exportable cost sheet'],
+  ['Freemium’daki her şey, sınırsız','Sınırsız özet, günlük uyarı ve dosya','Ekip: avukatınız, kredi aracınız ve yakınlarınız dosyada','Şartnamenin yapay zekâ özeti (teyit edilecek)','Tüm geçmiş satışlar ve emsaller','Dışa aktarılabilir maliyet tablosu']],
+ 'pr.prem.cta':['Passer Premium','Go Premium','Premium’a geç'],
+ 'pr.pro.on':['Vous êtes Premium (démo)','You’re on Premium (demo)','Premium’dasınız (demo)'],
+ 'pr.confirm':['Démo : Premium s’active sans paiement pour explorer les fonctions.','Demo: Premium turns on without payment so you can explore.','Demo: Premium, keşfetmeniz için ödemesiz açılır.'],
+ 'pr.activate':['Activer Premium (démo)','Turn on Premium (demo)','Premium’u aç (demo)'],
+ 'pr.demo':['Prototype : prix indicatifs, aucun paiement n’est pris. Prix TTC pour les particuliers.','Prototype: indicative prices, no payment is taken. Prices include VAT for individuals.','Prototip: fiyatlar gösterge niteliğinde, ödeme alınmaz. Bireyler için KDV dahil.'],
+ 'pr.cmp':['Comparer les deux formules','Compare the two plans','İki planı karşılaştırın'],'pr.feat':['Fonction','Feature','Özellik'],'pr.yes':['Inclus','Included','Dahil'],'pr.no':['Non inclus','Not included','Dahil değil'],
+ 'pr.price':['Prix','Price','Fiyat'],'pr.mo':[p=>`${p} / mois`,p=>`${p} / month`,p=>`${p} / ay`],'pr.yr':[p=>`${p} / an`,p=>`${p} / year`,p=>`${p} / yıl`],
+ 'pr.rows':[[['Recherche, carte, tableau, calendrier','✓','✓'],['Synthèse de risque (revente, enchère max, verdict)','5 par semaine','Illimitée'],['Alertes','1 · digest hebdomadaire','Illimitées · quotidiennes'],['Dossiers d’enchère (étapes 0 à 9, échéances)','1 actif','Illimités'],['Rappels d’échéances (.ics)','✓','✓'],['Équipe : avocat, courtier, proches','—','✓'],['Synthèse IA du cahier des conditions','—','✓'],['Adjudications passées','20 dernières','Historique complet'],['Fiche de coût exportable (CSV)','—','✓'],['Guide, lexique, jeu, simulateur','✓','✓']],
+  [['Search, map, table, calendar','✓','✓'],['Risk summary (resale, max bid, verdict)','5 a week','Unlimited'],['Alerts','1 · weekly digest','Unlimited · daily'],['Auction files (stages 0–9, deadlines)','1 active','Unlimited'],['Deadline reminders (.ics)','✓','✓'],['Team: lawyer, broker, family','—','✓'],['AI summary of the conditions of sale','—','✓'],['Past sales','Last 20','Full history'],['Exportable cost sheet (CSV)','—','✓'],['Guide, glossary, game, simulator','✓','✓']],
+  [['Arama, harita, tablo, takvim','✓','✓'],['Risk özeti (satış değeri, azami teklif, karar)','Haftada 5','Sınırsız'],['Uyarılar','1 · haftalık özet','Sınırsız · günlük'],['İhale dosyaları (0–9 aşama, son tarihler)','1 aktif','Sınırsız'],['Son tarih hatırlatmaları (.ics)','✓','✓'],['Ekip: avukat, kredi aracı, aile','—','✓'],['Şartnamenin yapay zekâ özeti','—','✓'],['Geçmiş satışlar','Son 20','Tüm geçmiş'],['Dışa aktarılabilir maliyet tablosu (CSV)','—','✓'],['Rehber, sözlük, oyun, simülatör','✓','✓']]],
+ 'pr.faqs':[[['Puis-je rester en Freemium ?','Oui, sans limite de durée. Freemium couvre la découverte et un premier dossier complet.'],['Que devient mon travail si je repasse en Freemium ?','Rien n’est supprimé. Vos dossiers restent lisibles ; vous en gardez un actif, et l’équipe repasse en lecture seule.'],['Mensuel ou annuel ?','Une enchère prend souvent 3 à 6 mois, de la recherche aux clés : le mensuel suffit pour un achat ; l’annuel convient si vous achetez régulièrement.'],['Premium remplace-t-il mon avocat ?','Non. Premium organise votre dossier et vos échéances ; seul un avocat du barreau du tribunal peut enchérir et vous conseiller.'],['Pourquoi les avocats ne paient-ils pas à la commission ?','Les règles de la profession interdisent de rémunérer une plateforme en fonction des honoraires ou des clients obtenus : seul un forfait de fonctionnement est permis.']],
+  [['Can I stay on Freemium?','Yes, with no time limit. Freemium covers exploring and one full auction file.'],['What happens to my work if I go back to Freemium?','Nothing is deleted. Your files stay readable; you keep one active, and the team becomes read-only.'],['Monthly or yearly?','An auction often takes 3 to 6 months from search to keys: monthly is enough for one purchase; yearly suits people who buy regularly.'],['Does Premium replace my lawyer?','No. Premium organises your file and deadlines; only a lawyer of the court’s bar can bid and advise you.'],['Why don’t lawyers pay commission?','Professional rules forbid paying a platform based on fees or clients obtained: only a flat running-cost contribution is allowed.']],
+  [['Freemium’da kalabilir miyim?','Evet, süre sınırı yok. Freemium keşfi ve eksiksiz bir ilk dosyayı kapsar.'],['Freemium’a dönersem çalışmalarım ne olur?','Hiçbir şey silinmez. Dosyalarınız okunabilir kalır; biri aktif kalır, ekip salt okunur olur.'],['Aylık mı yıllık mı?','Bir ihale aramadan anahtara genellikle 3–6 ay sürer: tek alım için aylık yeterli; düzenli alanlar için yıllık uygun.'],['Premium avukatımın yerini alır mı?','Hayır. Premium dosyanızı ve sürelerinizi düzenler; yalnızca mahkemenin barosundaki avukat teklif verebilir ve tavsiye verebilir.'],['Avukatlar neden komisyon ödemiyor?','Meslek kuralları, platforma ücret veya müvekkile bağlı ödeme yapılmasını yasaklar: yalnızca sabit işletme katkısı serbesttir.']]],
+ 'up.eyebrow':['Premium','Premium','Premium'],'up.see':['Voir les tarifs','See pricing','Fiyatları gör'],
+ 'up.price':[(m,y)=>`${m} / mois, ou ${y} / mois en annuel. Sans engagement.`,(m,y)=>`${m} / month, or ${y} / month yearly. No commitment.`,(m,y)=>`${m} / ay ya da yıllıkta ${y} / ay. Taahhüt yok.`],
+ 'up.dossier':['Vous suivez déjà un bien','You’re already following a property','Zaten bir mülkü takip ediyorsunuz'],
+ 'up.dossier.p':['Freemium inclut un dossier actif. Premium vous permet d’en suivre autant que vous voulez, chacun avec ses échéances et ses documents.','Freemium includes one active file. Premium lets you follow as many as you like, each with its own deadlines and documents.','Freemium bir aktif dosya içerir. Premium ile istediğiniz kadar dosyayı, her biri kendi son tarihleri ve belgeleriyle takip edebilirsiniz.'],
+ 'up.alerts':['Une deuxième alerte ?','A second alert?','İkinci bir uyarı mı?'],
+ 'up.alerts.p':['Freemium inclut une alerte avec un digest chaque semaine. Premium : alertes illimitées, envoyées chaque jour.','Freemium includes one alert with a weekly digest. Premium: unlimited alerts, sent daily.','Freemium haftalık özetli bir uyarı içerir. Premium: sınırsız uyarı, her gün gönderilir.'],
+ 'up.team':['Travailler à plusieurs sur le dossier','Work on the file together','Dosyada birlikte çalışın'],
+ 'up.team.p':['Avec Premium, votre avocat, votre courtier ou vos proches rejoignent le dossier, avec des droits que vous choisissez et un journal de chaque partage.','With Premium, your lawyer, broker or family join the file, with rights you choose and a log of every share.','Premium ile avukatınız, kredi aracınız veya yakınlarınız seçtiğiniz yetkilerle dosyaya katılır; her paylaşım kaydedilir.'],
+ 'up.export':['Exporter la fiche de coût','Export the cost sheet','Maliyet tablosunu dışa aktarın'],
+ 'up.export.p':['Le calcul reste visible en Freemium. Premium ajoute l’export CSV pour votre banque ou votre comptable.','The calculation stays visible on Freemium. Premium adds the CSV export for your bank or accountant.','Hesap Freemium’da görünür kalır. Premium bankanız veya muhasebeciniz için CSV dışa aktarma ekler.'],
+ 'up.ccv':['Laisser l’IA lire le cahier des conditions','Let AI read the conditions of sale','Şartnameyi yapay zekâ okusun'],
+ 'up.ccv.p':['Premium résume les clauses qui comptent (occupation, frais préalables, servitudes). Une information à faire valider par votre avocat, pas un conseil juridique.','Premium summarises the clauses that matter (occupancy, prior costs, easements). Information for your lawyer to confirm, not legal advice.','Premium önemli maddeleri özetler (kullanım, ön masraflar, irtifaklar). Avukatınızın teyit edeceği bilgi, hukuki tavsiye değil.']
+});
+(function(){const hooks={fr:{0:['Freemium : 1 alerte, digest hebdomadaire ; Premium : alertes quotidiennes illimitées ; emplacements sponsorisés toujours signalés.','Freemium / Premium'],1:['5 synthèses par semaine en Freemium, illimitées en Premium, avec la synthèse IA du cahier des conditions.','Premium'],5:['Un dossier inclus en Freemium ; illimités en Premium.','Freemium / Premium'],7:['Fiche de coût visible en Freemium ; export en Premium.','Premium']},
+ en:{0:['Freemium: 1 alert, weekly digest; Premium: unlimited daily alerts; sponsored slots always labelled.','Freemium / Premium'],1:['5 summaries a week on Freemium, unlimited on Premium, with the AI summary of the conditions of sale.','Premium'],5:['One file included on Freemium; unlimited on Premium.','Freemium / Premium'],7:['Cost sheet visible on Freemium; export on Premium.','Premium']},
+ tr:{0:['Freemium: 1 uyarı, haftalık özet; Premium: sınırsız günlük uyarı; sponsorlu alanlar hep etiketli.','Freemium / Premium'],1:['Freemium’da haftada 5 özet, Premium’da sınırsız ve şartnamenin yapay zekâ özetiyle.','Premium'],5:['Freemium’da bir dosya dahil; Premium’da sınırsız.','Freemium / Premium'],7:['Maliyet tablosu Freemium’da görünür; dışa aktarma Premium’da.','Premium']}};
+ for(const L of ['fr','en','tr']){const S=I18N[L].stg;if(!S)continue;for(const i in hooks[L])if(S[i])S[i][2]=hooks[L][i];}})();
 
 (function(){
 "use strict";
@@ -3136,7 +3217,7 @@ function renderNav(){greet();
   const nd=Object.keys(Store.cache).filter(k=>k.startsWith('dos-')).length;
   $('#nav').innerHTML=(NAV[role]||NAV.buyer).map(([h,k])=>`<a href="#${h}"${g===h?' aria-current="page"':''}>${t(k)}${h==='dossiers'&&nd?`<span class="nbadge">${nd}</span>`:''}</a>`).join('');
   $('#roleLbl').textContent=t('role.'+role);
-  const a=ACC();$('#accLbl').innerHTML=a.email?`<span class="planb${a.plan==='pro'?' pro':''}">${a.plan==='pro'?'Pro':t('pl.free')}</span>`:esc(t('acc.signin'));
+  const a=ACC();$('#accLbl').innerHTML=a.email?`<span class="planb${a.plan==='pro'?' pro':''}">${a.plan==='pro'?'Premium':t('pl.free')}</span>`:esc(t('acc.signin'));
   const av=$('#accAv');if(a.email)av.textContent=(a.name||a.email).trim().charAt(0).toUpperCase();else av.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
 }
 function subnav(items,cur,attr){return `<div class="subnav" role="group">${items.map(([k,l])=>`<button type="button" ${attr}="${k}" aria-pressed="${k===cur}">${l}</button>`).join('')}</div>`;}
@@ -3305,10 +3386,10 @@ function withSnap(sn,fn){const keep=snapSt(),keepFav=st.fav,keepBox=st.bbox,keep
 function alertName(sn){const p=[];if(sn.q)p.push('« '+sn.q+' »');if(sn.cats&&sn.cats.length)p.push(sn.cats.map(c=>CATS()[c]).join(', '));if(sn.dep)p.push(sn.dep);else if(sn.zone)p.push(ZONES()[sn.zone]||sn.zone);
   if(sn.mpMax)p.push('≤ '+keur(+sn.mpMax));if(sn.ppmMax)p.push('≤ '+eur(+sn.ppmMax)+'/m²');if(sn.verdict)p.push(t('vd.'+sn.verdict));return p.join(' · ')||t('al.all');}
 const alertHits=a=>withSnap(a.snap,()=>L.filter(passFilters));
-function createAlert(){needAccount(()=>{const sn=snapSt();const n=alertHits({snap:sn}).length;
+function createAlert(){needAccount(()=>{if(!isPro()&&Store.get('alerts',[]).length>=1){Upgrade.ask('alerts');return;}const sn=snapSt();const n=alertHits({snap:sn}).length;
   const b=openModal(`<h2>${t('al.h')}</h2><p class="muted">${esc(alertName(sn))} — <b>${t('al.now',n)}</b></p><form class="form" id="alf">
     <div class="full"><label for="alN">${t('al.name')}</label><input class="inp" id="alN" value="${esc(alertName(sn))}"></div>
-    <div class="full"><label>${t('al.freq')}</label><div class="chiprow"><label class="chk"><input type="radio" name="fq" value="weekly" checked><span>${t('al.weekly')}</span></label><label class="chk"><input type="radio" name="fq" value="daily"${isPro()?'':' disabled'}><span>${t('al.daily')}${isPro()?'':' · Pro'}</span></label></div></div>
+    <div class="full"><label>${t('al.freq')}</label><div class="chiprow"><label class="chk"><input type="radio" name="fq" value="weekly" checked><span>${t('al.weekly')}</span></label><label class="chk"><input type="radio" name="fq" value="daily"${isPro()?'':' disabled'}><span>${t('al.daily')}${isPro()?'':' · Premium'}</span></label></div></div>
     <p class="note full">${t('al.note')}</p>
     <div class="macts full"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="submit" class="btn cta">${t('al.save')}</button></div></form>`);
   b.querySelector('#alf').addEventListener('submit',e=>{e.preventDefault();const l=Store.get('alerts',[]);l.unshift({id:'a'+nowMs(),name:b.querySelector('#alN').value||alertName(sn),snap:sn,freq:b.querySelector('input[name=fq]:checked').value,created:nowMs(),seen:[]});Store.set('alerts',l);closeModal();toast(t('al.saved'));});});}
@@ -3357,6 +3438,7 @@ const Dossier={
   snapOf(x){const k=['id','title','city','dep','depName','date','dateText','mp','pred','url','docs','photos','court','lawyers','occ','surface','cat','street','visits','visitDates','lic','surenchere','baisse','zone','areaPrice','nLots','consig','lat','lon','subs','notes','extra','result'];const o={};k.forEach(j=>o[j]=x[j]);return JSON.parse(JSON.stringify(o));},
   listing(lid){return L.find(x=>x.id===lid)||(D.auriol&&D.auriol.id===lid?D.auriol:null);},
   open(lid){const x=this.listing(lid);if(!x)return;needAccount(()=>{let d=this.get(lid);
+    if(!d&&!isPro()&&this.all().filter(z=>!z.caseStudy).length>=1){if(drawerOpen)closeDrawer();Upgrade.ask('dossier',()=>this.open(lid));return;}
     if(!d){const s=synth(x);d={lid,snap:this.snapOf(x),created:nowMs(),stage:1,done:{0:true},checks:{},docs:{},notes:[],fin:{},lawyer:null,maxBid:s.maxBid,verdict:s.verdict,hearing:{status:'pending'},pay:{},poss:{path:x.occ==='occupé'?'occ':'free'},val:{works:[],path:'rent'},team:[{role:'buyer',ts:nowMs()}],log:[],pack:false};
       logTo(d,t('lg.created'));this.save(d);toast(t('ds.created'));}
     if(drawerOpen)closeDrawer();go('dossier-'+lid);});},
@@ -3511,7 +3593,7 @@ const Dossier={
       ${this.checks(d,'val')}</div>${this.serviceCard(d,'manager')}`;},
   ccvHTML(d){const c=d.ccv||{};
     return `<div class="card" style="margin-top:12px"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center"><h3 style="margin:0">${t('ccv.h')}</h3><span class="badge-ai">${t('ccv.badge')}</span></div>
-     ${d.pack?`<p class="small muted" style="margin-top:6px">${t('ccv.p')}</p><div class="form" style="margin-top:8px"><div class="full"><label for="ccvF">${t('ccv.file')}</label><input type="file" id="ccvF" accept="application/pdf"></div><div class="full"><label for="ccvT">${t('ccv.paste')}</label><textarea class="inp" id="ccvT" placeholder="${esc(t('ccv.pastePh'))}"></textarea></div></div>
+     ${isPro()?`<p class="small muted" style="margin-top:6px">${t('ccv.p')}</p><div class="form" style="margin-top:8px"><div class="full"><label for="ccvF">${t('ccv.file')}</label><input type="file" id="ccvF" accept="application/pdf"></div><div class="full"><label for="ccvT">${t('ccv.paste')}</label><textarea class="inp" id="ccvT" placeholder="${esc(t('ccv.pastePh'))}"></textarea></div></div>
       <div class="chiprow" style="margin-top:10px"><button type="button" class="btn cta sm" id="ccvGo">${t('ccv.go')}</button><span class="note" id="ccvSt"></span></div>
       <div id="ccvOut">${c.summary?`<p class="legal">${t('ccv.legal')}</p><div class="aiout">${esc(c.summary)}</div><p class="note">${fdt(c.ts)}</p>`:''}</div>`
      :`<p class="small muted" style="margin-top:6px">${t('ccv.locked')}</p><button type="button" class="btn cta sm" id="packBuy" style="margin-top:10px">${t('pk.buy')}</button>`}</div>`;},
@@ -3524,7 +3606,7 @@ const Dossier={
     if(i===0){q('#s0fav').addEventListener('click',()=>{toggleFav(d.lid);this.render(d.lid);});q('#s0alert').addEventListener('click',()=>{const s=d.snap;Object.assign(st,{q:'',zone:'',dep:s.dep||'',cats:new Set([s.cat])});P=parseQ('');$('#q').value='';syncInputs();apply();createAlert();});
       const ad=q('#s0ad');if(ad)ad.addEventListener('click',()=>openDetail(d.lid));}
     if(i===1){q('#s1max').addEventListener('change',e=>{d.maxBid=+e.target.value||null;logTo(d,t('lg.max',eur(d.maxBid)));save();});q('#s1v').addEventListener('change',e=>{d.verdict=e.target.value;logTo(d,t('lg.verdict',t('vd.'+d.verdict)));save();this.render(d.lid);});
-      const pb=q('#packBuy');if(pb)pb.addEventListener('click',()=>{d.pack=true;logTo(d,t('lg.pack'));save();toast(t('pk.ok'));this.render(d.lid);});
+      const pb=q('#packBuy');if(pb)pb.addEventListener('click',()=>Upgrade.ask('ccv',()=>this.render(d.lid)));
       const go_=q('#ccvGo');if(go_)go_.addEventListener('click',()=>CCV.run(d));}
     if(i===2){const ic=q('#s2ics');if(ic)ic.addEventListener('click',()=>offerFile('visite-'+d.lid+'.ics',ics(this.deadlines(d).filter(e=>e.k==='visit').map(e=>Object.assign({d},e)))));
       let img=null;q('#s2img').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{img=await shrinkImage(f,480);toast(t('s2.photoOk'));}catch(err){toast(t('fb.imgErr'));}});
@@ -3541,7 +3623,7 @@ const Dossier={
       q('#s4send').addEventListener('click',()=>{d.lawyer.sent=nowMs();d.lawyer.state=d.lawyer.state||'new';logTo(d,t('lg.sent'));save();toast(t('s4.sentT'));});}
     if(i===5){box.querySelectorAll('[data-res]').forEach(b=>b.addEventListener('click',()=>this.result(d,b.dataset.res)));}
     if(i===7){const out=()=>{const r=+q('#s7rate').value,dd=+q('#s7days').value,price=(d.hearing&&d.hearing.price)||d.maxBid||d.snap.mp;q('#s7out').textContent=r?t('s7.out',eur(price*r/100*dd/365),dd):'';};['#s7rate','#s7days'].forEach(id=>q(id).addEventListener('input',()=>{d.pay=d.pay||{};d.pay.rate=+q('#s7rate').value||null;d.pay.late=+q('#s7days').value;out();clearTimeout(this._pt);this._pt=setTimeout(save,500);}));out();
-      q('#s7csv').addEventListener('click',()=>{const price=(d.hearing&&d.hearing.price)||d.maxBid||d.snap.mp,f=fees(price);const rows=[['poste','montant']].concat(Object.entries(f).filter(([k,v])=>typeof v==='number').map(([k,v])=>[k,Math.round(v)]));rows.push(['prix',price],['total',Math.round(price+f.total)]);if(!isPro()){toast(t('pl.proOnly'));go('tarifs');return;}offerFile('cout-'+d.lid+'.csv',rows.map(r=>r.join(';')).join('\n'));});}
+      q('#s7csv').addEventListener('click',()=>{if(!isPro()){Upgrade.ask('export');return;}const price=(d.hearing&&d.hearing.price)||d.maxBid||d.snap.mp,f=fees(price);const rows=[['poste','montant']].concat(Object.entries(f).filter(([k,v])=>typeof v==='number').map(([k,v])=>[k,Math.round(v)]));rows.push(['prix',price],['total',Math.round(price+f.total)]);if(!isPro()){toast(t('pl.proOnly'));go('tarifs');return;}offerFile('cout-'+d.lid+'.csv',rows.map(r=>r.join(';')).join('\n'));});}
     if(i===8){box.querySelectorAll('[data-path]').forEach(b=>b.addEventListener('click',()=>{d.poss=d.poss||{};d.poss.path=b.dataset.path;save();this.render(d.lid);}));}
     if(i===9){const v=d.val=d.val||{works:[]};const upd=()=>{save();this.render(d.lid);};
       q('#wAdd').addEventListener('click',()=>{const l=q('#wL').value.trim(),a=+q('#wA').value;if(!l||!a)return;v.works.push({label:l,amount:a,who:q('#wW').value});logTo(d,t('lg.works',l));upd();});
@@ -3571,7 +3653,7 @@ const Dossier={
      <label class="chk full"><input type="checkbox" id="tmC"><span>${t('tm.consent')}</span></label></div>
      <div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.close')}</button><button type="button" class="btn cta" id="tmGo" disabled>${t('tm.send')}</button></div>`,{wide:true});
     const c=b.querySelector('#tmC'),g=b.querySelector('#tmGo');c.addEventListener('change',()=>g.disabled=!c.checked);
-    g.addEventListener('click',()=>{const r=b.querySelector('#tmR').value;d.team.push({role:r,ts:nowMs(),email:b.querySelector('#tmE').value});const cs=Store.get('consents',[]);cs.unshift({ts:nowMs(),what:'share',to:t('role.'+r)});Store.set('consents',cs);logTo(d,t('lg.invite',t('role.'+r)));this.save(d);closeModal();this.render(d.lid);toast(t('tm.ok'));});}
+    g.addEventListener('click',()=>{if(!isPro()){closeModal();Upgrade.ask('team');return;}const r=b.querySelector('#tmR').value;d.team.push({role:r,ts:nowMs(),email:b.querySelector('#tmE').value});const cs=Store.get('consents',[]);cs.unshift({ts:nowMs(),what:'share',to:t('role.'+r)});Store.set('consents',cs);logTo(d,t('lg.invite',t('role.'+r)));this.save(d);closeModal();this.render(d.lid);toast(t('tm.ok'));});}
 };
 
 /* ---------- AI summary of the cahier des conditions de vente ---------- */
@@ -3678,14 +3760,40 @@ const Partner={render(){const box=$('#v-partenaire');const jobs=Store.get('jobs'
     <div class="card"><h3>${t('pt.sponsor')}</h3><p>${t('pt.sponsorP')}</p><label class="chk" style="margin-top:10px"><input type="checkbox" id="ptSp"${sp?' checked':''}><span>${t('pt.sponsorOn')}</span></label><p class="note" style="margin-top:6px">${t('pt.sponsorNote')}</p></div></div>
    <h2 style="margin-top:22px">${t('pt.catalog')}</h2><div class="tw2"><table class="tbl"><thead><tr><th>${t('pt.c.svc')}</th><th>${t('pt.c.stage')}</th><th>${t('pt.c.price')}</th><th>${t('pt.c.take')}</th><th>${t('pt.c.note')}</th></tr></thead><tbody>${SVCS.map(([k,p,tk])=>`<tr><td><b>${t('svc.'+k)}</b></td><td>${t('svc.'+k+'.st')}</td><td>${p}</td><td>${tk==='hoguet'||tk==='orias'?'—':tk}</td><td class="small">${t('svc.'+k+'.c')}</td></tr>`).join('')}</tbody></table></div>`;
   $('#ptSp').addEventListener('change',e=>{Store.set('sponsor',e.target.checked);toast(e.target.checked?t('pt.spOn'):t('pt.spOff'));});return t('pt.h');}};
-const Pricing={render(){const box=$('#v-pricing'),pro=isPro();
+const PRICE={m:29,y:228};
+const Upgrade={
+  activate(after){needAccount(()=>{const b=openModal(`<h2>${t('pl.goPro')}</h2><p>${t('pr.confirm')}</p><div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="button" class="btn cta" id="prOk">${t('pr.activate')}</button></div>`);
+    b.querySelector('#prOk').addEventListener('click',()=>{setAcc({plan:'pro',bill:Pricing.bill});closeModal();renderNav();UX.refresh();toast(t('acc.nowPro'));if(after)after();else if(location.hash==='#tarifs')Pricing.render();});});},
+  ask(why,after){const b=openModal(`<p class="eyebrow">${t('up.eyebrow')}</p><h2>${t('up.'+why)}</h2><p class="muted">${t('up.'+why+'.p')}</p>
+     <div class="upbox"><div><b>${t('pr.prem')}</b><span class="muted small">${t('up.price',eur(PRICE.m),eur(Math.round(PRICE.y/12)))}</span></div></div>
+     <div class="macts"><a class="btn ghost" href="#tarifs" data-close>${t('up.see')}</a><button type="button" class="btn cta" id="upGo">${t('pr.activate')}</button></div>`);
+    b.querySelector('#upGo').addEventListener('click',()=>{closeModal();this.activate(after);});}
+};
+const Pricing={bill:'y',
+ render(){const box=$('#v-pricing'),pro=isPro(),y=this.bill==='y';
+  const ck='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  const cell=v=>v==='✓'?`<span class="yes" aria-label="${t('pr.yes')}">${ck}</span>`:v==='—'?`<span class="no" aria-label="${t('pr.no')}">—</span>`:esc(v);
   box.innerHTML=`<div class="pagehead"><div><p class="eyebrow">${t('pr.eyebrow')}</p><h1>${t('pr.h')}</h1><p class="lede">${t('pr.lede')}</p></div></div>
-   <div class="plans">${['free','pro','pack'].map(k=>`<div class="plan${k==='pro'?' hl':''}"><span class="tag2${k==='pro'?' rev':''}">${t('pr.'+k+'.tag')}</span><h3 style="margin:0">${t('pr.'+k)}</h3><div class="pr">${t('pr.'+k+'.price')}</div><p class="muted small" style="margin:0">${t('pr.'+k+'.d')}</p><ul>${ARR('pr.'+k+'.f').map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-     ${k==='free'?`<a class="btn ghost" href="#recherche">${t('pr.free.cta')}</a>`:k==='pro'?`<button type="button" class="btn ${pro?'ghost':'cta'}" id="prPro">${pro?t('pr.pro.on'):t('pl.goPro')}</button>`:`<a class="btn" href="#dossiers">${t('pr.pack.cta')}</a>`}</div>`).join('')}</div>
+   <div class="billsw" role="group" aria-label="${t('pr.billing')}"><button type="button" data-bill="m" aria-pressed="${!y}">${t('pr.monthly')}</button><button type="button" data-bill="y" aria-pressed="${y}">${t('pr.yearly')} <span class="save">${t('pr.save',Math.round((1-PRICE.y/(PRICE.m*12))*100))}</span></button></div>
+   <div class="plans two">
+    <div class="plan"><span class="tag2">${t('pr.free.tag')}</span><h3>${t('pr.free')}</h3><div class="pr"><span class="amt num">${eur(0)}</span></div><p class="muted small pnote">${t('pr.free.d')}</p>
+      <ul class="pl">${ARR('pr.free.f').map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <a class="btn ghost" href="#recherche">${pro?t('pr.free.back'):t('pr.free.cta')}</a></div>
+    <div class="plan hl"><span class="tag2 rev">${t('pr.prem.tag')}</span><h3>${t('pr.prem')}</h3>
+      <div class="pr"><span class="amt num">${eur(y?Math.round(PRICE.y/12):PRICE.m)}</span><span class="per">${t('pr.perMonth')}</span></div>
+      <p class="muted small pnote">${y?t('pr.prem.dy',eur(PRICE.y),eur(PRICE.m*12)):t('pr.prem.dm')}</p>
+      <ul class="pl">${ARR('pr.prem.f').map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <button type="button" class="btn ${pro?'ghost':'cta'}" id="prPro"${pro?' disabled':''}>${pro?t('pr.pro.on'):t('pr.prem.cta')}</button></div>
+   </div>
    <p class="note" style="margin-top:10px">${t('pr.demo')}</p>
-   <h2 style="margin-top:28px">${t('pr.pros')}</h2><div class="tw2"><table class="tbl"><thead><tr><th>${t('pr.c.who')}</th><th>${t('pr.c.what')}</th><th>${t('pr.c.price')}</th><th>${t('pr.c.rule')}</th></tr></thead><tbody>${ARR('pr.prosRows').map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="small">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>
+   <h2 style="margin-top:32px">${t('pr.cmp')}</h2>
+   <div class="tw2"><table class="tbl cmp"><thead><tr><th>${t('pr.feat')}</th><th>${t('pr.free')}</th><th class="hlc">${t('pr.prem')}</th></tr></thead>
+    <tbody>${ARR('pr.rows').map(r=>`<tr><td>${esc(r[0])}</td><td>${cell(r[1])}</td><td class="hlc">${cell(r[2])}</td></tr>`).join('')}
+    <tr class="tot"><td>${t('pr.price')}</td><td class="num">${eur(0)}</td><td class="hlc num">${y?t('pr.yr',eur(PRICE.y)):t('pr.mo',eur(PRICE.m))}</td></tr></tbody></table></div>
+   <h2 style="margin-top:32px">${t('pr.pros')}</h2><div class="tw2"><table class="tbl"><thead><tr><th>${t('pr.c.who')}</th><th>${t('pr.c.what')}</th><th>${t('pr.c.price')}</th><th>${t('pr.c.rule')}</th></tr></thead><tbody>${ARR('pr.prosRows').map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="num">${esc(r[2])}</td><td class="small">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>
    <h2 style="margin-top:28px">${t('pr.faq')}</h2><div class="faq">${ARR('pr.faqs').map(([q,a])=>`<details><summary>${esc(q)}</summary><p class="muted">${esc(a)}</p></details>`).join('')}</div>`;
-  const pb=$('#prPro');if(pb)pb.addEventListener('click',()=>needAccount(()=>{const b=openModal(`<h2>${t('pl.goPro')}</h2><p>${t('pr.confirm')}</p><div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="button" class="btn cta" id="prOk">${t('pr.activate')}</button></div>`);b.querySelector('#prOk').addEventListener('click',()=>{setAcc({plan:'pro'});closeModal();renderNav();UX.refresh();this.render();toast(t('acc.nowPro'));});}));
+  box.querySelectorAll('[data-bill]').forEach(b=>b.addEventListener('click',()=>{this.bill=b.dataset.bill;this.render();}));
+  const pb=$('#prPro');if(pb&&!pro)pb.addEventListener('click',()=>Upgrade.activate());
   return t('pr.h');}};
 
 /* ================= v3 · guide hub, training, SEO pages ================= */
@@ -3798,20 +3906,19 @@ const SEO={
 /* ================= v3 · admin & product blueprint (English: internal document) ================= */
 const BP={
 journey:[
- ['0 · Discover','Spot relevant sales early without checking sites daily','Search hero, map / list / table, saved searches & alerts, weekly digest, SEO pages by département & tribunal','Listing, links to CCV & PV','Buyer','Free; Pro daily alerts; sponsored slots (always labelled)','WAU, alerts created / user, digest CTR'],
- ['1 · Qualify','Decide in minutes whether a sale deserves time','Risk synthesis with severity, resale value, market rent, max bid on card, go / watch / pass, CCV AI summary','CCV, PV descriptif, diagnostics','Buyer, lawyer (validation)','Pro (unlimited syntheses), Pack Enchère (AI summary)','Syntheses / user, dossier open rate'],
+ ['0 · Discover','Spot relevant sales early without checking sites daily','Search hero, map / list / table, saved searches & alerts, weekly digest, SEO pages by département & tribunal','Listing, links to CCV & PV','Buyer','Freemium (1 alert, weekly digest); Premium unlimited daily alerts; sponsored slots (always labelled)','WAU, alerts created / user, digest CTR'],
+ ['1 · Qualify','Decide in minutes whether a sale deserves time','Risk synthesis with severity, resale value, market rent, max bid on card, go / watch / pass, CCV AI summary','CCV, PV descriptif, diagnostics','Buyer, lawyer (validation)','Premium (unlimited syntheses, AI summary of the CCV)','Syntheses / user, dossier open rate'],
  ['2 · Visit','Use the single visit well and leave with answers','Visit pushed to calendar (.ics), pre-visit & on-site checklists (offline), photo notes, syndic questions','Last 3 AG minutes, diagnostics, photos','Buyer, syndic, visit companion','Visit companion (commission)','Visit attendance, checklist completion'],
  ['3 · Finance & consignation','Know the ceiling and have the deposit ready (no loan condition)','Borrowing capacity (35 % rule), deposit = max(€3k, 10 % MAP), guarantee type, broker callback with consent','Proof of funds, chèque de banque / CARPA / caution, financing letter','Buyer, broker (IOBSP), bank','Broker lead fee (only once ORIAS status is settled)','Callback consent rate, financed rate'],
  ['4 · Mandate a lawyer','Find a lawyer of that bar, free on that date, at a known price','Directory (claimed profiles), availability, transparent fees, mandate with max bid, e-signature, document handoff','ID, mandate, consignation','Buyer, avocat enchérisseur, bar','Lawyer flat SaaS — never per client or per mandate','Mandates signed / visit, time to mandate'],
- ['5 · Hearing day','Follow the hearing and record what happened','Live status, 90-second rule, result logging (won / lost / carence / baisse)','Consignation receipt','Lawyer, JEX, buyer','Included in Pack','Bids placed, win rate'],
+ ['5 · Hearing day','Follow the hearing and record what happened','Live status, 90-second rule, result logging (won / lost / carence / baisse)','Consignation receipt','Lawyer, JEX, buyer','Premium (unlimited files)','Bids placed, win rate'],
  ['6 · Surenchère window','Know when the win becomes final','10-day countdown, +10 % threshold, risk hint','Possible déclaration de surenchère','Buyer, lawyer, third parties','—','Surenchère incidence'],
- ['7 · Payment & formalities','Pay on time and get the title published','Deadline engine (fees ~1 month, price 2 months, interest after), full cost sheet, interest calculator','Jugement d’adjudication, fee & price receipts, publication at the SPF','Lawyer, séquestre / CDC, SPF','Pack; Pro export','On-time payment rate'],
+ ['7 · Payment & formalities','Pay on time and get the title published','Deadline engine (fees ~1 month, price 2 months, interest after), full cost sheet, interest calculator','Jugement d’adjudication, fee & price receipts, publication at the SPF','Lawyer, séquestre / CDC, SPF','Premium (cost-sheet export)','On-time payment rate'],
  ['8 · Possession','Get the keys — fast if vacant, safely if occupied','Free vs occupied paths, eviction timeline with trêve hivernale, onboarding (syndic, utilities, PNO)','Commandement de quitter les lieux, PNO certificate, syndic notice','Commissaire de justice, syndic, insurer, utilities','Utilities / insurance referrals (regulatory check); none for commissaires de justice','Days to keys'],
  ['9 · Value creation','Turn the purchase into rent or resale margin','Works estimate, rent path (bail mobilité, furnished, manager) or resale path, planned vs actual','Quotes, lease / management mandate, sales mandate','Artisans, architect, diagnostiqueur, manager, agent, notaire','Lead fees / commission on booked jobs','Services booked / win, take rate, margin variance']],
 revenue:[
- ['Buyer — Free','Search, map, weekly digest, guide, 5 syntheses / week, game','€0','0–1','Acquisition; GDPR consent for digest'],
- ['Buyer — Pro','Unlimited syntheses, full past results, daily alerts, calculators + export, portfolio','€39 / month or €390 / year (hypothesis)','0–9','Consumer law: clear cancellation (“résiliation en 3 clics”); past results need a data source other than Licitor'],
- ['Buyer — Pack Enchère','Per dossier: deadline engine, document vault, AI summary of the CCV, cost sheet','€149 one-off (hypothesis)','1–7','AI summary framed as information, “à faire valider par votre avocat”; legal review against the consultation-juridique monopoly'],
+ ['Buyer — Freemium','Search, map, table, calendar; 5 syntheses / week; 1 alert + weekly digest; 1 active dossier with deadlines; last 20 results; guide, game, simulator','€0','0–3','Acquisition; GDPR consent for the digest; enough value to open a first dossier'],
+ ['Buyer — Premium','Unlimited syntheses, alerts (daily) and dossiers; team sharing with lawyer / broker; AI summary of the CCV; full past results; cost-sheet export','€29 / month, or €228 / year (€19 / month) — hypothesis','0–9','Consumer law: clear cancellation (“résiliation en 3 clics”), no auto-renewal surprise on annual; AI summary framed as information, “à faire valider par votre avocat”; past results need a data source other than Licitor'],
  ['Lawyers','Profile, hearing calendar, mandate inbox, e-signature, dossier back-office','€149 HT / month flat','4–7','RIN 19.4.2: flat contribution to running costs only; no commission, no price per client or mandate, no fee sharing'],
  ['Credit brokers (IOBSP)','Consented callback leads','€60–120 per transmitted lead (hypothesis)','3','R519-2 CMF: exempt “indicateur” only if we just pass contact details; transmitting project data ⇒ register as MIOBSP (ORIAS)'],
  ['Insurers (PNO)','Referral to partner insurer','€20–40 per contract (hypothesis)','8','Insurance intermediation rules (ORIAS IAS) — start with unpaid links until checked'],
@@ -3819,14 +3926,14 @@ revenue:[
  ['Funds & marchands de biens','B2B data / API: listings, syntheses, aggregated results','from €490 HT / month','—','Only data we have rights to redistribute; aggregates for Licitor-derived stats'],
  ['Sponsored placements','Labelled slots in guide, digest, dossier stages','€300–900 HT / month per slot','0–9','Always labelled “Sponsorisé”; never inside the risk synthesis or the verdict']],
 unit:[
- ['Pack Enchère','€149 × 30 % attach','44.70'],
+ ['Premium subscription','35 % of file openers × €149.60 blended (70 % monthly × 4 months × €29; 30 % annual €228)','52.36'],
  ['Broker lead','€90 × 25 % consented callbacks','22.50'],
  ['Visit companion','€149 × 8 % booked × 20 % take','2.38'],
  ['Post-win services','€210 per won dossier × 15 % win rate','31.50'],
- ['Revenue per opened dossier','','101.08'],
+ ['Revenue per opened dossier','','108.74'],
  ['Variable costs','AI summary, e-signature, payments, support','−12.00'],
  ['Acquisition cost (target)','SEO, content, lawyer channel','−35.00'],
- ['Contribution per opened dossier','','54.08']],
+ ['Contribution per opened dossier','','61.74']],
 postwin:[['Works quotes','3 × €30','90'],['Diagnostics','1 × €25','25'],['Energy set-up','1 × €20','20'],['Property manager','15 % of first-year fees (€756) × 40 %','45'],['PNO (if allowed)','€30','30']],
 kpis:[['Digest recipients (weekly)',4000,''],['Alert → listing click','18 %',720],['Dossier opened',600,''],['Visit attended','35 %',210],['Mandate signed','40 %',84],['Bid placed','85 %',71],['Won','20 %',14],['Partner services booked','60 % of wins + pre-win',40]],
 risks:{
@@ -3852,7 +3959,7 @@ risks:{
   ['Partners','Curate 1–2 per category in Paris + PC; pilot the visit companion with freelance agents.'],
   ['Data','Coverage depends on Licitor or on poursuivant lawyers publishing with us — make listing free for them.']],
  mvp:[
-  ['Ship first (≈ 10 weeks, TJ Paris, Nanterre, Bobigny, Créteil)','Search + alerts + weekly digest + SEO pages; synthesis v1 with max bid & verdict; dossier stages 1–7 with deadline engine; vault (encrypted); claimed lawyer profiles + mandate e-signature; broker callback in indicateur mode; Pro plan & Pack payment.'],
+  ['Ship first (≈ 10 weeks, TJ Paris, Nanterre, Bobigny, Créteil)','Search + alerts + weekly digest + SEO pages; synthesis v1 with max bid & verdict; dossier stages 1–7 with deadline engine; vault (encrypted); claimed lawyer profiles + mandate e-signature; broker callback in indicateur mode; Freemium / Premium plans with monthly and annual billing.'],
   ['Next','Stages 8–9 partner marketplace; lawyer back-office billing; simulator; B2B API; sponsored slots.'],
   ['Not before the data question is settled','Paywalled sale-by-sale past results; automatic PV photo crops; AI CCV summary until the legal opinion.']]},
 ia:[
@@ -3874,7 +3981,7 @@ const Admin={render(tab){tab=tab||'kpi';const box=$('#v-admin');const tabs=['kpi
     const top=BP.kpis[0][1];
     B.innerHTML=`${en}<h2 style="margin-top:0">KPI tree</h2><p class="muted">North star: <b>dossiers that reach the keys</b>. Monthly targets for the Paris + petite couronne MVP at month 6 (hypotheses), next to what this browser has recorded.</p>
      <div class="tree" style="margin-top:12px">${BP.kpis.map(([k,c,n],i)=>{const v=typeof c==='number'?c:n;const w=Math.max(2,Math.round((typeof v==='number'?v:0)/top*100));return `${i?`<div class="cv">↓ ${typeof c==='string'?c:''}</div>`:''}<div class="tn"><span><b>${k}</b></span><span class="num">${typeof v==='number'?nf(v):v} <span class="faint small">· live ${live[i]===''?'—':live[i]}</span></span><div class="bar2"><i style="width:${w}%"></i></div></div>`;}).join('')}</div>
-     <div class="grid3" style="margin-top:16px"><div class="stat2"><p class="k">Lawyer MRR</p><p class="v num">€5,960</p><p class="s">40 lawyers × €149 HT</p></div><div class="stat2"><p class="k">Partner take rate</p><p class="v num">12–18 %</p><p class="s">commissions ÷ partner GMV</p></div><div class="stat2"><p class="k">Pro subscribers</p><p class="v num">300</p><p class="s">× €39 = €11,700 MRR</p></div></div>
+     <div class="grid3" style="margin-top:16px"><div class="stat2"><p class="k">Lawyer MRR</p><p class="v num">€5,960</p><p class="s">40 lawyers × €149 HT</p></div><div class="stat2"><p class="k">Partner take rate</p><p class="v num">12–18 %</p><p class="s">commissions ÷ partner GMV</p></div><div class="stat2"><p class="k">Premium subscribers</p><p class="v num">400</p><p class="s">× ~€26 blended = €10,400 MRR</p></div></div>
      <h3 style="margin-top:18px">Guardrail metrics</h3><ul class="muted"><li>Share of estimates shown with range + source: 100 %</li><li>Handoffs with a logged consent: 100 %</li><li>Verdict accuracy: hammer price inside P25–P75 for ≥ 50 % of sales (calibration)</li><li>Lawyer NPS and mandate-to-bid conversion</li></ul>`;}
   else if(tab==='revenue'){const tot=BP.unit;B.innerHTML=`${en}<h2 style="margin-top:0">Revenue streams</h2>${T_(['Who pays','For what','How much','Journey stage','Compliance note'],BP.revenue.map(r=>r.map(esc)))}
      <h2>Unit economics — one opened dossier</h2><p class="muted">Paris + petite couronne, hypotheses to test in the pilot.</p>${T_(['Line','Assumption','€'],tot.map((r,i)=>[i===4||i===7?`<b>${esc(r[0])}</b>`:esc(r[0]),esc(r[1]),`<span class="num${i===4||i===7?'" style="font-weight:600':''}">${r[2]}</span>`]))}
