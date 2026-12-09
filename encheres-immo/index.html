@@ -285,7 +285,7 @@ mark{background:var(--warn-bg);color:inherit;border-radius:3px;padding:0 1px}
 .mv{font-size:10.5px;color:var(--accent);font-weight:600}.mn{font-size:11px;color:var(--muted)}.ml{font-size:10.5px;color:var(--faint);text-align:center;line-height:1.2}
 @media (max-width:760px){.prow{grid-template-columns:60px minmax(0,1fr)}.rbadge{width:60px;height:52px;font-size:14px}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,500..700,0..100;1,9..144,500..700,0..100&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Auction house theme: lavender-paper ground, ink-violet accent, navy actions, hairline square cards, high-contrast serif display */
 :root{
@@ -981,6 +981,75 @@ main>section{padding-bottom:40px}
 .panel.tw{overflow-x:auto}
 .mbars{overflow-x:auto!important;max-width:100%}
 #pmonths{min-width:0;overflow:hidden}
+/* ---- v4 human layer: warmer paper ground, a soft display serif for big titles, sentence-case labels,
+   illustrated thumbnails, a journey path instead of boxed steps, fewer hard borders ---- */
+:root{--display:"Fraunces",Georgia,"Times New Roman",serif}
+:root:not([data-theme="dark"]){--bg:#F7F6F2;--line:#E6E4DE;--line-strong:#D3D0C8;--surface-2:#EFF1F9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141A33;--line:#2F3862;--line-strong:#3D477A;--surface-2:#252D52}}
+h1,.hero h1,.head h1,.dhero h1,.plan .pp,.gscore{font-family:var(--display)!important;font-weight:600!important;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.018em!important;line-height:1.08}
+h1{text-wrap:balance}
+main section>h2,.head h2,.bp>h2,#v-dossiers h2,#v-pricing h2,#v-guide h2{font-family:var(--display);font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 48;letter-spacing:-.01em}
+/* labels in sentence case, no tracking */
+.eyebrow,.flab,.kf .kl,.price .lbl,.closing,.ctable th,.stat .k,.sugg .grp,.rbadge .rl,.aures .k,.fbar,.person .role{text-transform:none!important;letter-spacing:0!important}
+.eyebrow{font-size:15px!important;font-weight:500!important;color:var(--muted)!important;margin-bottom:6px!important}
+.flab{font-size:13px!important;font-weight:500!important;color:var(--muted)!important}
+.price .lbl{font-size:12px!important;font-weight:500!important;color:var(--muted)!important}
+.ctable th{font-size:12.5px!important;font-weight:500!important}
+.panel h2::before,.dayh h2::before,.sec h3::before{display:none!important}
+/* softer surfaces */
+.panel,.card,.row.card,.fpanel,.mapwrap,.plan{box-shadow:0 1px 0 rgba(46,56,98,.04),0 2px 10px rgba(46,56,98,.04)!important;border:1px solid var(--line)!important}
+.row.card:hover{box-shadow:0 6px 22px rgba(46,56,98,.09)!important}
+/* hero */
+.hero h1{font-size:clamp(34px,4.6vw,56px)!important}
+.hero .lede{font-size:17.5px;max-width:34em}
+.kstrip{border-top:0!important;padding-top:6px!important}
+.ksent{margin:0;font-size:16.5px;color:var(--muted);line-height:1.7}
+.ksent b{color:var(--ink);font-weight:600}
+.ksent .ks{all:unset;cursor:pointer;color:var(--ink);font-weight:500;border-bottom:2px solid var(--coral);padding:0 1px;border-radius:0!important}
+.ksent .ks:hover{background:var(--coral-soft)}
+.ksent .ks[aria-pressed="true"]{background:var(--coral-soft);border-bottom-color:var(--ink)}
+.ksent .ks:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* how it works: a friendly note, not a dark banner */
+.howto,:root[data-theme="dark"] .howto{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .howto{background:var(--surface)!important;color:var(--ink)!important}}
+.howto .n{border:0!important;background:none!important;font-family:var(--display);font-style:italic;font-weight:600;font-size:34px!important;color:var(--lilac)!important;width:auto!important;height:auto!important;line-height:1}
+.howto b{font-family:var(--display);font-weight:600;font-size:20px;font-variation-settings:"SOFT" 100}
+.howto span:not(.n){color:var(--muted)}
+.howto .hx{color:var(--muted)!important}
+/* illustrations */
+.illo{display:block;width:100%;height:100%}
+.thumb:has(.illo),.ph:has(.illo),.dhero .ph{padding:0!important;overflow:hidden;background:none!important}
+.nophoto .illo{width:96px;height:72px;border-radius:12px;flex:none}
+/* journey path stepper */
+.stepper{gap:0!important;padding:8px 2px 14px!important;position:relative}
+.stepper button{min-width:112px!important;border:0!important;background:none!important;box-shadow:none!important;padding:0 8px 0 0!important;position:relative;align-items:flex-start}
+.stepper button::before{content:"";position:absolute;left:30px;right:0;top:15px;height:2px;background:var(--line-strong);border-radius:2px}
+.stepper button:last-child::before{display:none}
+.stepper button.done::before{background:var(--mint)}
+.stepper button .sn{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:inline-flex!important;align-items:center;justify-content:center;background:var(--surface);border:2px solid var(--line-strong);color:var(--muted)!important;font:600 12.5px var(--font)!important;margin-bottom:8px}
+.stepper button.done .sn{background:var(--mint);border-color:var(--mint);color:#0B3B34!important}
+.stepper button.done .sn::after{content:none!important}
+.stepper button[aria-current="step"] .sn{background:var(--ink);border-color:var(--ink);color:var(--bg)!important;box-shadow:0 0 0 5px var(--accent-soft)}
+.stepper button .st{font-weight:500!important;color:var(--muted)!important;font-size:13px!important;line-height:1.3;max-width:104px}
+.stepper button[aria-current="step"] .st{color:var(--ink)!important;font-weight:600!important}
+.stepper button:hover .st{color:var(--ink)!important}
+/* the job-to-be-done reads like a note from a person */
+.jtbd{background:none!important;padding:0 0 4px!important;font-family:var(--display);font-style:italic;font-size:21px!important;line-height:1.35;color:var(--ink);font-variation-settings:"SOFT" 100}
+.jtbd b{display:block;font-family:var(--font);font-style:normal;font-size:13px;font-weight:500;color:var(--muted)!important;margin-bottom:2px}
+.thumb svg.illo,.ph svg.illo{width:100%!important;height:100%!important}
+@media (min-width:561px){.row.card{grid-template-columns:116px minmax(0,1fr) auto!important}.row.card .thumb{width:116px!important;height:100px!important;border-radius:14px!important}}
+.row.card h3.t button,.dhead h2,.dcard h3,.dhero h1{font-family:var(--display)!important;font-weight:600!important;font-variation-settings:"SOFT" 100,"opsz" 36;letter-spacing:-.01em}
+.row.card h3.t button{font-size:22px!important;line-height:1.15}
+.row.card h3.t .dep{font-family:var(--font);font-size:14px;font-weight:400;color:var(--faint)}
+/* listing card: price sits under the story, not in a cramped third column */
+@media (min-width:561px){
+ .row.card{grid-template-columns:116px minmax(0,1fr)!important;column-gap:16px}
+ .row.card .price{grid-column:2!important;grid-row:auto!important;text-align:left!important;align-items:flex-start!important;display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:24px;row-gap:4px;margin-top:4px!important;padding-top:12px;border-top:1px dashed var(--line);min-width:0!important;width:100%}
+ .row.card .price .lbl{grid-column:1;grid-row:1}
+ .row.card .price .mp{grid-column:1;grid-row:2;font-size:22px!important;align-self:start}
+ .row.card .price>:not(.lbl):not(.mp){grid-column:2;text-align:left!important;justify-self:stretch;margin:0!important}
+}
+.row.card .cbody .m{color:var(--muted)}
 </style>
 
 <header class="bar">
@@ -2127,6 +2196,18 @@ X3({
   ['The model (median €60,100) underestimated: it sold for €119,000, ×11.9 the starting price.','For a small Paris lot, area price per m² × floor area (≈ €120,000) was the best anchor.','A very low starting price draws competition: set your ceiling on value, not on the starting price.','Until 13 December a surenchère of at least €130,900 is still possible.'],
   ['Model (medyan 60.100 €) düşük tahmin etti: satış 119.000 €, başlangıcın ×11,9 katı.','Küçük bir Paris lotu için bölge m² fiyatı × alan (≈ 120.000 €) en iyi referanstı.','Çok düşük başlangıç fiyatı rekabeti çeker: tavanınızı başlangıca değil değere göre belirleyin.','13 Aralık’a kadar en az 130.900 €’luk surenchère hâlâ mümkün.']]
 });
+X3({
+ 'u.h1':['Acheter aux enchères, l’esprit tranquille','Buy at auction, without the guesswork','Mahkeme ihalesinden, içiniz rahat ev alın'],
+ 'u.lede':['Nous lisons chaque annonce des tribunaux pour vous : le prix probable, le vrai coût, et ce qu’il faut vérifier avant d’enchérir. À vous de choisir.','We read every court listing for you: the likely price, the real cost, and what to check before you bid. The choice stays yours.','Mahkemelerin her ilanını sizin için okuyoruz: olası fiyat, gerçek maliyet ve teklif vermeden önce bakmanız gerekenler. Karar sizin.'],
+ 'h.hi':['Bonjour,','Hello,','Merhaba,'],'h.hiN':[n=>`Bonjour ${n},`,n=>`Hello ${n},`,n=>`Merhaba ${n},`],
+ 'h.kpi':[(a,w,p,m)=>`${a} ventes à venir, dont ${w} et ${p}. La moitié démarrent sous ${m}.`,(a,w,p,m)=>`${a} sales coming up, including ${w} and ${p}. Half of them start below ${m}.`,(a,w,p,m)=>`Yaklaşan ${a} satış var: ${w}, ${p}. Yarısı ${m} altından başlıyor.`],
+ 'h.kWeek':[n=>`${n} cette semaine`,n=>`${n} this week`,n=>`${n} tanesi bu hafta`],
+ 'h.kPhoto':[n=>`${n} avec photos`,n=>`${n} with photos`,n=>`${n} tanesi fotoğraflı`],
+ 'u.howto':[[['Cherchez','Une ville, un budget, un type de bien. Ou promenez-vous sur la carte.'],['Comprenez','Pour chaque bien : le prix auquel il partira sans doute, ce que vous paierez vraiment, et les pièges.'],['Enchérissez','On enchérit par un avocat, au tribunal. Visitez, fixez votre plafond, et on vous accompagne jusqu’aux clés.']],
+  [['Look around','A town, a budget, a kind of home. Or just wander the map.'],['Understand','For each property: where the price is likely to land, what you will really pay, and the traps.'],['Bid','You bid through a lawyer, at the court. Visit, set your ceiling, and we walk with you to the keys.']],
+  [['Göz atın','Bir şehir, bir bütçe, bir mülk tipi. Ya da haritada gezinin.'],['Anlayın','Her mülk için: fiyatın muhtemelen nereye çıkacağı, gerçekte ne ödeyeceğiniz ve tuzaklar.'],['Teklif verin','Teklif mahkemede, avukat aracılığıyla verilir. Gezin, tavanınızı belirleyin; anahtara kadar yanınızdayız.']]],
+ 'ds.jtbd':['À cette étape','At this stage','Bu aşamada']
+});
 
 (function(){
 "use strict";
@@ -2274,7 +2355,7 @@ function setLang(l){if(!I18N[l]||l===LANG)return;LANG=l;try{localStorage.setItem
 function init(){pastIndex();bind();drawMap();renderDynamic();booted=true;UX.init();}
 function renderDynamic(){kpis();controlsUI();apply();model();pastControls();pastApply();strategy();auriol();$('#src').innerHTML=t('src',D.model.n);}
 function median(a){if(!a.length)return null;a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
-function kpis(){
+function kpis0(){
   const up=L.filter(x=>!isPast(x));const wk=up.filter(x=>x.date&&daysTo(x.date)<=7).length,ph=up.filter(x=>x.photos.length).length,med=median(up.map(x=>x.mp).filter(Boolean));
   $('#kpis').innerHTML=[[up.length,t('u.kUp'),''],[wk,t('u.kWeek'),'week'],[ph,t('u.kPhoto'),'photo'],[eur(med),t('u.kMed'),'']]
     .map(([v,k,a])=>a?`<button type="button" class="ks" data-k="${a}" aria-pressed="${a==='week'?st.week:st.docs.has('photo')}"><b class="num">${v}</b> ${esc(k)}</button>`:`<span class="ks"><b class="num">${v}</b> ${esc(k)}</span>`).join('');}
@@ -2475,7 +2556,7 @@ function renderCards(){
   if(np)pn.innerHTML=st.showPast?`<button type="button" class="linkb">${t('u.hidePast')}</button>`:`${esc(t('u.pastHidden',np))} · <button type="button" class="linkb">${t('u.showPast')}</button>`;
   $('#list').innerHTML=filtered.slice(0,shown).map(x=>{const fv=FAV.has(x.id);return `
     <article class="row card${x.id===selId?' sel':''}" data-id="${x.id}">
-      ${x.photos.length?`<img class="thumb" src="${x.photos[0]}" alt="" loading="lazy">`:`<span class="thumb" style="color:var(--c-${x.cat})">${houseIcon}</span>`}
+      ${x.photos.length?`<img class="thumb" src="${x.photos[0]}" alt="" loading="lazy">`:`<span class="thumb">${illo(x)}</span>`}
       <div class="cbody">
         <div class="ctop">${whenChip(x)}<span class="ctype"><i style="background:var(--c-${T().cats[x.cat]?x.cat:'autre'})"></i>${esc(CATS()[x.cat]||'')}${x.surface?' · '+sq(x.surface):''}</span></div>
         <h3 class="t"><button type="button" class="open">${hl(x.city,P)}${x.dep?` <span class="dep">${esc(x.dep)}</span>`:''}</button></h3>
@@ -2636,7 +2717,7 @@ function openDetail(id,keepScroll){
      <div class="dpills">${pills(x,{noDays:true,terms:true})}</div>
      <div class="sec" id="ds-synth">${synthHTML(x)}</div>
      ${x.photos.length?`<div class="gallery">${x.photos.map((ph,i)=>`<button type="button" data-ph="${ph}" aria-label="${t('d.photo')} ${i+1}"><img src="${ph}" alt="${t('d.photo')} ${i+1}" loading="lazy"></button>`).join('')}</div><p class="note" style="margin:-6px 0 0">${t('d.photoNote')}</p>`
-       :`<div class="nophoto">${houseIcon.replace('<svg','<svg width="22" height="22"')}<span>${t('d.nophoto')} ${x.docs.length?t('d.docsBelow'):t('d.askPV')}</span></div>`}
+       :`<div class="nophoto">${illo(x)}<span>${t('d.nophoto')} ${x.docs.length?t('d.docsBelow'):t('d.askPV')}</span></div>`}
      <div class="panel sec" id="ds-prop"><h3>${t('d.property')}</h3>${lots}${x.notes&&!x.consig?`<p class="desc note" style="margin-top:8px">${esc(x.notes)}</p>`:''}</div>
      <div class="panel sec" id="ds-tips"><h3>${t('d.tips')}</h3><ul class="tips">${strategyTips(x).map(([c,i,s2])=>`<li><span class="ic ${c}">${i}</span><span>${s2}</span></li>`).join('')}</ul></div>
      <div class="panel sec" id="ds-price"><h3>${t('d.likely')}</h3><p class="sub">${t('d.likelySub',D.model.n)}</p>${bandHTML(x)}</div>
@@ -3050,7 +3131,7 @@ function onShow(v,h){
     default:return t('n3.search');
   }
 }
-function renderNav(){
+function renderNav(){greet();
   const role=ACC().role,g=NAVGROUP(curHash);
   const nd=Object.keys(Store.cache).filter(k=>k.startsWith('dos-')).length;
   $('#nav').innerHTML=(NAV[role]||NAV.buyer).map(([h,k])=>`<a href="#${h}"${g===h?' aria-current="page"':''}>${t(k)}${h==='dossiers'&&nd?`<span class="nbadge">${nd}</span>`:''}</a>`).join('');
@@ -3295,7 +3376,7 @@ const Dossier={
     $('#v-dossiers').innerHTML=`<div class="pagehead"><div><p class="eyebrow">${t('ds.eyebrow')}</p><h1>${t('ds.h')}</h1><p class="lede">${t('ds.lede')}</p></div><a class="btn cta" href="#recherche">${t('ds.find')}</a></div>
      <div class="grid4" style="margin-bottom:18px">${[[A.length,'ds.k1'],[A.filter(d=>d.stage>=4).length,'ds.k2'],[A.filter(d=>d.hearing&&d.hearing.status==='won').length,'ds.k3'],[al.length,'ds.k4']].map(([v,k])=>`<div class="stat2"><p class="k">${t(k)}</p><p class="v num">${v}</p></div>`).join('')}</div>
      <h2>${t('ds.mine')}</h2><div style="display:flex;flex-direction:column;gap:10px;margin:10px 0 26px">${A.map(d=>{const s=d.snap,nx=this.deadlines(d).find(e=>e.date>=TODAY);
-       return `<a class="card dcard" href="#dossier-${d.lid}" style="text-decoration:none;color:inherit">${s.photos&&s.photos[0]?`<img src="${esc(s.photos[0])}" alt="">`:`<span class="ph">${houseIcon.replace('<svg','<svg width="22" height="22"')}</span>`}
+       return `<a class="card dcard" href="#dossier-${d.lid}" style="text-decoration:none;color:inherit">${s.photos&&s.photos[0]?`<img src="${esc(s.photos[0])}" alt="">`:`<span class="ph">${illo({id:d.lid,cat:s.cat})}</span>`}
         <div><h3>${esc(s.city)} <span class="faint" style="font-weight:400">${esc(s.dep||'')}</span></h3><p class="small muted" style="margin:2px 0 6px">${esc(CATS()[s.cat]||s.title)}${s.surface?' · '+sq(s.surface):''} · ${t('r.mp')} ${eur(s.mp)}</p>
         <div class="prog" title="${t('ds.stageOf',d.stage)}"><i style="width:${Math.round((d.stage+1)/10*100)}%"></i></div><p class="small" style="margin:6px 0 0">${t('ds.stage')} ${d.stage} · <b>${esc(ARR('stg')[d.stage]?ARR('stg')[d.stage][0]:'')}</b>${nx?` · ${t('ds.next')} ${esc(t('dl.'+nx.k))} ${fdate(nx.date,{day:'numeric',month:'short'})}`:''}</p></div>
         <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${vdChip(d.verdict||'na')}${d.hearing.status!=='pending'?`<span class="tag2">${t('hr.'+d.hearing.status)}</span>`:''}</div></a>`;}).join('')||`<div class="panel empty">${t('ds.empty')}</div>`}</div>
@@ -3315,11 +3396,11 @@ const Dossier={
     if(!d){const x=this.listing(lid);box.innerHTML=`<div class="panel empty">${t('ds.none')} ${x?`<button type="button" class="btn cta" id="dsNew">${t('ds.openCta')}</button>`:''}</div>`;if(x)$('#dsNew').addEventListener('click',()=>this.open(lid));return t('ds.h');}
     const s=d.snap,cur=this.cur!=null&&this.curLid===lid?this.cur:d.stage;this.cur=cur;this.curLid=lid;const S=ARR('stg');
     box.innerHTML=`<p class="crumbs"><a href="#dossiers">${t('ds.h')}</a><span>›</span><span>${esc(s.city)}</span></p>
-     <div class="dhero">${s.photos&&s.photos[0]?`<img src="${esc(s.photos[0])}" alt="">`:`<span class="ph">${houseIcon.replace('<svg','<svg width="26" height="26"')}</span>`}
+     <div class="dhero">${s.photos&&s.photos[0]?`<img src="${esc(s.photos[0])}" alt="">`:`<span class="ph">${illo({id:d.lid,cat:s.cat})}</span>`}
       <div><p class="eyebrow" style="margin:0">${t('ds.eyebrow')} · ${esc(s.court||'')}</p><h1>${esc(s.city)} <span class="faint" style="font-weight:400">${esc(s.dep||'')}</span></h1>
       <p class="muted small" style="margin:2px 0 0">${esc(s.title)}${s.surface?' · '+sq(s.surface):''} · ${t('r.mp')} <b>${eur(s.mp)}</b> · ${t('kf.date')} <b>${s.date?fdt(s.date):'—'}</b></p></div>
       <div class="dacts2 chiprow">${vdChip(d.verdict||'na')}${d.caseStudy?`<span class="tag2 sp">${t('ds.caseTag')}</span>`:''}<button type="button" class="btn ghost sm" id="dsTeam">${t('ds.team')}</button>${L.find(y=>y.id===lid)?`<button type="button" class="btn ghost sm" id="dsAd">${t('ds.ad')}</button>`:`<a class="btn ghost sm" href="${esc(s.url)}" target="_blank" rel="noopener">Licitor ↗</a>`}</div></div>
-     <nav class="stepper" aria-label="${t('ds.stages')}">${S.map((st_,i)=>`<button type="button" data-st="${i}" class="${d.done&&d.done[i]?'done':''}"${i===cur?' aria-current="step"':''}><span class="sn">${t('ds.stage')} ${i}</span><span class="st">${esc(st_[0])}</span></button>`).join('')}</nav>
+     <nav class="stepper" aria-label="${t('ds.stages')}">${S.map((st_,i)=>`<button type="button" data-st="${i}" class="${d.done&&d.done[i]?'done':''}"${i===cur?' aria-current="step"':''}><span class="sn" aria-label="${t('ds.stage')} ${i}">${i}</span><span class="st">${esc(st_[0])}</span></button>`).join('')}</nav>
      ${d.caseStudy?`<div class="card" style="margin-bottom:14px;border-color:var(--lilac)"><span class="tag2 sp">${t('cs.tag')}</span><h3 style="margin-top:8px">${t('cs.h')}</h3><ul class="small muted" style="padding-left:18px;margin:6px 0 0">${ARR('cs.l').map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
      <div class="stage"><div class="main"><p class="jtbd"><b>${t('ds.jtbd')}</b> ${esc(S[cur][1])}</p><div id="stBody"></div>
        <div class="macts" style="justify-content:space-between"><button type="button" class="btn ghost" id="stPrev"${cur===0?' disabled':''}>← ${t('ui.prev')}</button>
@@ -3705,7 +3786,7 @@ const SEO={
     box.innerHTML=`<p class="crumbs"><a href="#departements">${t('seo.h')}</a><span>›</span><span>${esc(title)}</span></p>
      <div class="pagehead"><div><h1>${esc(title)}</h1><p class="lede">${t('seo.intro',esc(scope),A.length,A[0]&&A[0].date?fdate(A[0].date,{day:'numeric',month:'long'}):'—')}</p></div><button type="button" class="btn cta" id="seoAlert">${ICON.bell} ${t('seo.alert')}</button></div>
      <div class="grid4" style="margin-bottom:16px">${[[A.length,'seo.k1'],[medMp?keur(medMp):'—','seo.k2'],[medR?'×'+dec(medR.toFixed(1)):'—','seo.k3'],[P_.length,'seo.k4']].map(([v,k])=>`<div class="stat2"><p class="k">${t(k)}</p><p class="v num">${v}</p></div>`).join('')}</div>
-     <h2>${t('seo.upcoming')}</h2><div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 20px">${A.slice(0,12).map(x=>`<a class="card dcard" href="#" data-open="${x.id}" style="text-decoration:none;color:inherit">${x.photos[0]?`<img src="${esc(x.photos[0])}" alt="">`:`<span class="ph">${houseIcon.replace('<svg','<svg width="22" height="22"')}</span>`}<div><h3>${esc(x.city)}</h3><p class="small muted" style="margin:2px 0">${esc(CATS()[x.cat]||'')}${x.surface?' · '+sq(x.surface):''} · ${x.date?fdt(x.date):''}</p><p class="small" style="margin:0">${t('r.mp')} <b>${eur(x.mp)}</b></p></div>${vdChip(synth(x).verdict)}</a>`).join('')||`<div class="panel empty">${t('r.none')}</div>`}</div>
+     <h2>${t('seo.upcoming')}</h2><div style="display:flex;flex-direction:column;gap:8px;margin:10px 0 20px">${A.slice(0,12).map(x=>`<a class="card dcard" href="#" data-open="${x.id}" style="text-decoration:none;color:inherit">${x.photos[0]?`<img src="${esc(x.photos[0])}" alt="">`:`<span class="ph">${illo(x)}</span>`}<div><h3>${esc(x.city)}</h3><p class="small muted" style="margin:2px 0">${esc(CATS()[x.cat]||'')}${x.surface?' · '+sq(x.surface):''} · ${x.date?fdt(x.date):''}</p><p class="small" style="margin:0">${t('r.mp')} <b>${eur(x.mp)}</b></p></div>${vdChip(synth(x).verdict)}</a>`).join('')||`<div class="panel empty">${t('r.none')}</div>`}</div>
      ${kind==='dep'&&courts.length?`<h2>${t('seo.courts')}</h2><div class="deplist" style="margin-bottom:20px">${courts.map(c=>`<a href="#tj-${slugify(c.replace(/Tribunal Judiciaire (de |d')?/i,''))}"><span>${esc(c)}</span></a>`).join('')}</div>`:''}
      <h2>${t('seo.faq')}</h2><div class="faq">${ARR('seo.faqs').map(([q,a])=>`<details><summary>${esc(q.replace('{s}',scope))}</summary><p class="muted">${esc(a.replace('{s}',scope))}</p></details>`).join('')}</div>
      <p class="legal">${t('seo.legal')}</p>`;
@@ -3869,6 +3950,38 @@ function applyStatic3(){
 function pastRenderList(){pastRenderList0();if(isPro())return;const rows=$('#plist').querySelectorAll('.prow');if(rows.length<=20)return;
   rows.forEach((r,i)=>{if(i>=20)r.remove();});$('#pmore').hidden=true;
   $('#plist').insertAdjacentHTML('beforeend',`<div class="card lock" style="text-align:center;padding:22px">${ICON.lock}<h3 style="margin:8px 0 4px">${t('pw.h',pFiltered.length-20)}</h3><p>${t('pw.p')}</p><a class="btn cta" href="#tarifs" style="margin-top:10px">${t('pl.goPro')}</a><p class="note" style="margin-top:10px">${t('pw.data')}</p></div>`);}
+
+/* ---- human touch: illustrated property thumbnails, sentence KPIs, greeting ---- */
+function hsh(s){s=String(s||'');let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function illo(x,cls){
+  const h=hsh(x&&x.id),cat=(x&&x.cat)||'autre',c=`var(--c-${cat})`;
+  const skies=['var(--accent-soft)','var(--lilac-soft)','var(--mint-bg)','var(--coral-soft)'],sky=skies[h%4];
+  const sx=18+(h>>3)%84,ink='var(--ink)',sw='1.6',S=`stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"`;
+  const lit=i=>((h>>(i%24))&1)?c:'var(--surface)';
+  let body='';
+  if(cat==='appartement'||cat==='immeuble'){
+    const tall=cat==='immeuble',x0=tall?34:40,w=tall?52:40,y0=tall?14:22,cols=tall?4:3,rows=tall?5:4,gw=w/cols;
+    let win='';for(let r=0;r<rows;r++)for(let k=0;k<cols;k++)win+=`<rect x="${(x0+gw*k+gw/2-3.5).toFixed(1)}" y="${y0+7+r*10}" width="7" height="6" rx="1" fill="${lit(r*cols+k)}" ${S}/>`;
+    body=`<rect x="${x0}" y="${y0}" width="${w}" height="${74-y0}" rx="2" fill="var(--surface)" ${S}/><path d="M${x0-2} ${y0} h${w+4}" ${S}/>${win}<path d="M${x0+w/2-5} 74v-9h10v9" fill="${c}" ${S}/>`;
+  }else if(cat==='terrain'){
+    body=`<path d="M0 66 Q30 48 62 60 T120 54 V90 H0Z" fill="${c}" opacity=".55"/><path d="M0 74 Q40 60 80 70 T120 66" fill="none" ${S}/>${[30,42,54,66].map(px=>`<path d="M${px} 73v-10" ${S}/>`).join('')}<path d="M28 66h40" ${S}/><circle cx="92" cy="46" r="10" fill="var(--c-terrain)" ${S}/><path d="M92 56v12" ${S}/>`;
+  }else if(cat==='commerce'){
+    body=`<rect x="30" y="30" width="60" height="44" rx="2" fill="var(--surface)" ${S}/><path d="M28 30 h64 l-4 12 h-56z" fill="${c}" ${S}/>${[0,1,2,3].map(k=>`<path d="M${40+k*14} 30 l-2 12" stroke="var(--surface)" stroke-width="3"/>`).join('')}<rect x="36" y="48" width="26" height="18" rx="1.5" fill="var(--accent-soft)" ${S}/><path d="M68 74v-24h14v24" fill="none" ${S}/>`;
+  }else if(cat==='parking'){
+    body=`<path d="M30 74V40l30-14 30 14v34" fill="var(--surface)" ${S}/><rect x="40" y="48" width="40" height="26" fill="${c}" opacity=".35" ${S}/>${[54,60,66].map(py=>`<path d="M40 ${py}h40" ${S}/>`).join('')}<circle cx="60" cy="38" r="5" fill="var(--surface)" ${S}/><text x="60" y="41" font-size="7" font-weight="600" text-anchor="middle" fill="${ink}" font-family="Poppins,sans-serif">P</text>`;
+  }else{
+    const tx=(h>>5)%2?20:98;
+    body=`<circle cx="${tx}" cy="54" r="10" fill="var(--c-terrain)" opacity=".8" ${S}/><path d="M${tx} 64v10" ${S}/><rect x="38" y="44" width="44" height="30" fill="var(--surface)" ${S}/><path d="M32 46 L60 22 L88 46" fill="${c}" ${S}/><rect x="70" y="24" width="7" height="12" fill="var(--surface)" ${S}/><path d="M55 74v-14h10v14" fill="${c}" ${S}/><rect x="44" y="52" width="8" height="7" rx="1" fill="${lit(1)}" ${S}/><rect x="70" y="52" width="8" height="7" rx="1" fill="${lit(2)}" ${S}/>`;
+  }
+  const cloud=(h>>7)%3?`<path d="M${(sx+50)%96+6} 20a5 5 0 0 1 9-3 6 6 0 0 1 11 3z" fill="var(--surface)" opacity=".9"/>`:'';
+  return `<svg class="illo ${cls||''}" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="${sky}"/><circle cx="${sx}" cy="18" r="7" fill="var(--coral)" opacity=".85"/>${cloud}<path d="M0 74 H120 V90 H0Z" fill="var(--surface-2)"/>${body}<path d="M4 74 H116" stroke="${ink}" stroke-width="${sw}" stroke-linecap="round"/></svg>`;
+}
+function kpis(){
+  const up=L.filter(x=>!isPast(x));const wk=up.filter(x=>x.date&&daysTo(x.date)<=7).length,ph=up.filter(x=>x.photos.length).length,med=median(up.map(x=>x.mp).filter(Boolean));
+  const B=(k,txt,on)=>`<button type="button" class="ks" data-k="${k}" aria-pressed="${on}">${txt}</button>`;
+  $('#kpis').innerHTML=`<p class="ksent">${t('h.kpi',`<b class="num">${up.length}</b>`,B('week',t('h.kWeek',wk),st.week),B('photo',t('h.kPhoto',ph),st.docs.has('photo')),`<b class="num">${eur(med)}</b>`)}</p>`;greet();
+}
+function greet(){const el=document.querySelector('#v-ilanlar .hero .eyebrow');if(!el)return;const n=(ACC().name||'').trim().split(/\s+/)[0];el.textContent=n?t('h.hiN',n):t('h.hi');}
 
 
 })();
