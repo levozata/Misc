@@ -1075,6 +1075,17 @@ main section>h2,.head h2,.bp>h2,#v-dossiers h2,#v-pricing h2,#v-guide h2{font-fa
 .tbl.cmp tr.tot td{font-weight:600;border-top:2px solid var(--line-strong)}
 .upbox{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--accent-soft);margin:14px 0 4px}
 .upbox>div{display:flex;flex-direction:column;gap:2px}
+/* live site: hide prototype-only pieces, admin tools for the team only */
+html.live:not(.admin) #roleBtn,html.live:not(.admin) .revcard,html.live .svccard,html.live .bkcard,html.live .demolaw{display:none!important}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+mark.blank{background:var(--coral-soft);color:var(--ink);padding:1px 6px;border-radius:6px;font-weight:500}
+.legalpg{max-width:760px}
+.legalpg h2{font-size:21px;margin:26px 0 6px}
+.legalpg p,.legalpg li{font-size:16px;line-height:1.65}
+.legalpg ul{padding-left:20px}
+.chk a,.legalpg a{color:var(--accent)}
+.side .docrow{flex-wrap:wrap;row-gap:8px}.side .docrow>div:first-child{flex:1 1 160px;min-width:0}.side .docrow .da{flex-wrap:wrap}
 </style>
 
 <header class="bar">
@@ -1328,6 +1339,7 @@ main section>h2,.head h2,.bp>h2,#v-dossiers h2,#v-pricing h2,#v-guide h2{font-fa
   <section id="v-partenaire" hidden></section>
   <section id="v-admin" hidden></section>
   <section id="v-seo" hidden></section>
+  <section id="v-legal" hidden></section>
   <p class="src" id="src"></p>
 </main>
 <footer class="foot">
@@ -1339,7 +1351,7 @@ main section>h2,.head h2,.bp>h2,#v-dossiers h2,#v-pricing h2,#v-guide h2{font-fa
     <div><h4><span class="dotb"></span><span data-i18n="ft.sources"></span></h4>
       <ul><li><a href="https://www.licitor.com/" target="_blank" rel="noopener">Licitor</a></li><li><a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres" target="_blank" rel="noopener">DVF (data.gouv.fr)</a></li><li><a href="https://cadastre.data.gouv.fr/" target="_blank" rel="noopener">Cadastre</a></li><li><a href="https://www.georisques.gouv.fr/" target="_blank" rel="noopener">Géorisques</a></li><li><a href="https://observatoire-dpe-audit.ademe.fr/" target="_blank" rel="noopener">ADEME DPE</a></li><li><a href="https://www.pappers.fr/" target="_blank" rel="noopener">Pappers</a></li></ul></div>
     <div><h4><span class="dotb"></span><span data-i18n="ft.about"></span></h4><p class="note" data-i18n="ft3.about"></p>
-      <p class="note"><a href="#" id="ftData" data-i18n="ft3.data"></a> · <a href="#" id="ftFeedback" data-i18n="ft3.feedback"></a></p></div>
+      <p class="note"><a href="#" id="ftData" data-i18n="ft3.data"></a> · <a href="#" id="ftFeedback" data-i18n="ft3.feedback"></a></p><p class="note"><a href="#mentions-legales" data-i18n="lg3.mentions"></a> · <a href="#cgv" data-i18n="lg3.cgv"></a> · <a href="#confidentialite" data-i18n="lg3.priv"></a></p></div>
   </div>
   <div class="fbar"><span data-i18n="ft.snap"></span><span class="sep"></span><span data-i18n="ft.notlegal"></span><span class="grow"></span><span class="serif">Enchères Immo <i class="dotb"></i> <span data-i18n="brand.tag"></span></span></div>
 </footer>
@@ -2289,6 +2301,78 @@ X3({
  en:{0:['Freemium: 1 alert, weekly digest; Premium: unlimited daily alerts; sponsored slots always labelled.','Freemium / Premium'],1:['5 summaries a week on Freemium, unlimited on Premium, with the AI summary of the conditions of sale.','Premium'],5:['One file included on Freemium; unlimited on Premium.','Freemium / Premium'],7:['Cost sheet visible on Freemium; export on Premium.','Premium']},
  tr:{0:['Freemium: 1 uyarı, haftalık özet; Premium: sınırsız günlük uyarı; sponsorlu alanlar hep etiketli.','Freemium / Premium'],1:['Freemium’da haftada 5 özet, Premium’da sınırsız ve şartnamenin yapay zekâ özetiyle.','Premium'],5:['Freemium’da bir dosya dahil; Premium’da sınırsız.','Freemium / Premium'],7:['Maliyet tablosu Freemium’da görünür; dışa aktarma Premium’da.','Premium']}};
  for(const L of ['fr','en','tr']){const S=I18N[L].stg;if(!S)continue;for(const i in hooks[L])if(S[i])S[i][2]=hooks[L][i];}})();
+X3({
+ 'lg3.mentions':['Mentions légales','Legal notice','Yasal bilgiler'],'lg3.cgv':['Conditions (CGU / CGV)','Terms of use and sale','Kullanım ve satış koşulları'],'lg3.priv':['Confidentialité','Privacy','Gizlilik'],
+ 'lg3.frOnly':['','This page is in French, which is the legally binding version.','Bu sayfa Fransızcadır; hukuken geçerli olan sürüm budur.'],
+ 'lv.soon':['bientôt','coming soon','yakında'],'lv.inApp':['dans l’app','in the app','uygulama içinde'],
+ 'lv.alert1':['1 alerte, visible dans l’app','1 alert, shown in the app','Uygulamada görünen 1 uyarı'],
+ 'lv.offline':['Connexion au serveur impossible : mode hors ligne.','Can’t reach the server: offline mode.','Sunucuya ulaşılamıyor: çevrimdışı mod.'],
+ 'lv.in':['Se connecter','Sign in','Giriş yap'],'lv.up':['Créer un compte','Create an account','Hesap oluştur'],
+ 'lv.inH':['Content de vous revoir','Welcome back','Tekrar hoş geldiniz'],'lv.upH':['Créer votre compte','Create your account','Hesabınızı oluşturun'],
+ 'lv.inP':['Retrouvez vos dossiers sur tous vos appareils.','Find your files on every device.','Dosyalarınıza her cihazdan ulaşın.'],
+ 'lv.upP':['Gratuit. Vos dossiers, alertes et documents sont gardés en sécurité, en Europe.','Free. Your files, alerts and documents are kept safe, in Europe.','Ücretsiz. Dosyalarınız, uyarılarınız ve belgeleriniz Avrupa’da güvende.'],
+ 'lv.upShort':['Gratuit, en 30 secondes','Free, in 30 seconds','Ücretsiz, 30 saniyede'],
+ 'lv.pw':['Mot de passe','Password','Şifre'],'lv.pwRule':['8 caractères minimum.','At least 8 characters.','En az 8 karakter.'],
+ 'lv.cgu':['J’accepte les <a href="#cgv">conditions d’utilisation</a> et j’ai lu la <a href="#confidentialite">politique de confidentialité</a>.','I accept the <a href="#cgv">terms</a> and have read the <a href="#confidentialite">privacy policy</a>.','<a href="#cgv">Koşulları</a> kabul ediyorum ve <a href="#confidentialite">gizlilik politikasını</a> okudum.'],
+ 'lv.digest':['Je veux recevoir par e-mail les nouvelles ventes de mes alertes (désabonnement en un clic).','Email me new sales matching my alerts (one-click unsubscribe).','Uyarılarıma uyan yeni satışları e-postayla almak istiyorum (tek tıkla iptal).'],
+ 'lv.forgot':['Mot de passe oublié ?','Forgot your password?','Şifrenizi mi unuttunuz?'],
+ 'lv.needEmail':['Indiquez une adresse e-mail valide.','Enter a valid email address.','Geçerli bir e-posta adresi girin.'],
+ 'lv.needCgu':['Merci d’accepter les conditions pour créer un compte.','Please accept the terms to create an account.','Hesap oluşturmak için koşulları kabul edin.'],
+ 'lv.wait':['Un instant…','One moment…','Bir saniye…'],
+ 'lv.checkMail':['Compte créé. Confirmez votre adresse grâce au lien reçu par e-mail, puis connectez-vous.','Account created. Confirm your address with the link we emailed you, then sign in.','Hesap oluşturuldu. E-postadaki bağlantıyla adresinizi onaylayın, sonra giriş yapın.'],
+ 'lv.resetSent':['Si un compte existe, un lien de réinitialisation vient d’être envoyé.','If an account exists, a reset link has been sent.','Hesap varsa sıfırlama bağlantısı gönderildi.'],
+ 'lv.e.bad':['E-mail ou mot de passe incorrect.','Wrong email or password.','E-posta veya şifre hatalı.'],'lv.e.unconf':['Confirmez d’abord votre adresse e-mail (lien reçu par e-mail).','Please confirm your email first (link in your inbox).','Önce e-posta adresinizi onaylayın.'],
+ 'lv.e.exists':['Un compte existe déjà avec cette adresse : connectez-vous.','An account already exists for this address: sign in.','Bu adresle bir hesap zaten var: giriş yapın.'],'lv.e.weak':['Mot de passe trop faible : 8 caractères minimum.','Password too weak: at least 8 characters.','Şifre çok zayıf: en az 8 karakter.'],
+ 'lv.e.rate':['Trop de tentatives. Réessayez dans quelques minutes.','Too many attempts. Try again in a few minutes.','Çok fazla deneme. Birkaç dakika sonra tekrar deneyin.'],'lv.e.gen':['Une erreur est survenue. Réessayez.','Something went wrong. Please try again.','Bir hata oluştu. Tekrar deneyin.'],
+ 'lv.newPwH':['Choisir un nouveau mot de passe','Choose a new password','Yeni şifre belirleyin'],'lv.save':['Enregistrer','Save','Kaydet'],'lv.pwSaved':['Mot de passe mis à jour.','Password updated.','Şifre güncellendi.'],
+ 'lv.premUntil':[d=>`Premium jusqu’au ${d}`,d=>`Premium until ${d}`,d=>`${d} tarihine kadar Premium`],
+ 'lv.sub':['Mon abonnement','My subscription','Aboneliğim'],'lv.subD':['Formule, paiements, résiliation','Plan, payments, cancellation','Plan, ödemeler, iptal'],'lv.goPremD':['Passer Premium','Go Premium','Premium’a geç'],
+ 'lv.where':['Serveur sécurisé, Union européenne','Secure server, European Union','Güvenli sunucu, Avrupa Birliği'],'lv.adminLive':['Pilotage : données réelles','Admin: live data','Yönetim: canlı veriler'],
+ 'lv.freeD':['Gratuit, sans limite de durée.','Free, no time limit.','Ücretsiz, süresiz.'],'lv.card':['Carte bancaire','Card','Banka kartı'],'lv.paypal':['Payer avec PayPal','Pay with PayPal','PayPal ile öde'],
+ 'lv.viaPaypal':['via PayPal, sans compte','via PayPal, no account needed','PayPal üzerinden, hesap gerekmez'],
+ 'lv.subVia':[p=>`Abonnement via ${p}`,p=>`Subscription via ${p}`,p=>`${p} üzerinden abonelik`],
+ 'lv.st.active':['actif','active','aktif'],'lv.st.cancelled':['résilié','cancelled','iptal edildi'],'lv.st.ended':['terminé','ended','sona erdi'],'lv.st.past_due':['paiement en échec','payment failed','ödeme başarısız'],'lv.st.suspended':['suspendu','suspended','askıda'],
+ 'lv.cancelAsked':[d=>`résiliation demandée le ${d}`,d=>`cancellation requested on ${d}`,d=>`${d} tarihinde iptal istendi`],
+ 'lv.payments':['Paiements','Payments','Ödemeler'],'lv.cancel':['Résilier','Cancel subscription','Aboneliği iptal et'],'lv.cancelSure':['Confirmer la résiliation','Confirm cancellation','İptali onayla'],
+ 'lv.cancelH':['Résiliation enregistrée','Cancellation recorded','İptal kaydedildi'],
+ 'lv.cancelP':[d=>`Votre demande est enregistrée. Premium reste actif jusqu’au ${d}, sans nouveau prélèvement après cette date.`,d=>`Your request is recorded. Premium stays on until ${d}, with no further charge after that.`,d=>`Talebiniz kaydedildi. Premium ${d} tarihine kadar açık kalır, sonrasında ödeme alınmaz.`],
+ 'lv.cancelPaypal':['Arrêter le paiement automatique sur PayPal','Stop the automatic payment on PayPal','PayPal’da otomatik ödemeyi durdur'],
+ 'lv.cancelPaypalP':['PayPal gère le prélèvement : un clic sur « Annuler » dans vos paiements automatiques arrête les échéances suivantes.','PayPal runs the recurring charge: one click on “Cancel” in your automatic payments stops the next ones.','Tekrarlayan ödemeyi PayPal yönetir: otomatik ödemelerde “İptal”e tıklamak sonrakileri durdurur.'],
+ 'lv.gdP':['Vos données sont stockées sur un serveur sécurisé dans l’Union européenne (Paris). Vous pouvez tout exporter ou supprimer votre compte à tout moment.','Your data is stored on a secure server in the European Union (Paris). You can export everything or delete your account at any time.','Verileriniz Avrupa Birliği’nde (Paris) güvenli bir sunucuda saklanır. Her şeyi dışa aktarabilir veya hesabınızı istediğiniz zaman silebilirsiniz.'],
+ 'lv.policy':['Politique de confidentialité','Privacy policy','Gizlilik politikası'],
+ 'lv.ck.terms_and_privacy':['Conditions et confidentialité','Terms and privacy','Koşullar ve gizlilik'],'lv.ck.digest_email':['E-mails de veille','Alert emails','Uyarı e-postaları'],'lv.ck.cgv_accept':['Conditions de vente Premium','Premium terms of sale','Premium satış koşulları'],
+ 'lv.ck.immediate_start_withdrawal_ack':['Accès immédiat (rétractation au prorata)','Immediate access (pro-rata withdrawal)','Hemen erişim (orantılı cayma)'],'lv.ck.premium_launch_email':['Prévenir à l’ouverture de Premium','Notify when Premium opens','Premium açılınca haber ver'],
+ 'lv.ck.subscription_cancel_request':['Demande de résiliation','Cancellation request','İptal talebi'],'lv.ck.partner_handoff':['Transmission à un partenaire','Handoff to a partner','Bir ortağa aktarım'],
+ 'lv.delAcc':['Supprimer mon compte','Delete my account','Hesabımı sil'],'lv.delSure':['Supprimer définitivement (compte, dossiers, documents)','Delete for good (account, files, documents)','Kalıcı olarak sil (hesap, dosyalar, belgeler)'],
+ 'lv.deleted':['Compte supprimé. Vos données ont été effacées.','Account deleted. Your data has been erased.','Hesap silindi. Verileriniz silindi.'],
+ 'lv.tooBig':['Fichier trop lourd (20 Mo maximum).','File too large (20 MB max).','Dosya çok büyük (en fazla 20 MB).'],'lv.upErr':['Le dépôt a échoué. Format accepté : PDF, image, Word, texte.','Upload failed. Accepted: PDF, image, Word, text.','Yükleme başarısız. Kabul edilen: PDF, görsel, Word, metin.'],
+ 'lv.premOn':['Vous êtes déjà Premium.','You’re already on Premium.','Zaten Premium’dasınız.'],
+ 'lv.soonH':['Premium ouvre très bientôt','Premium opens very soon','Premium çok yakında açılıyor'],
+ 'lv.soonP':['Nous finalisons le paiement. Tout ce qui est gratuit fonctionne dès maintenant : votre compte, vos alertes et votre premier dossier sont enregistrés.','We’re finishing payments. Everything free works today: your account, alerts and first file are saved.','Ödeme altyapısını tamamlıyoruz. Ücretsiz her şey şimdiden çalışıyor: hesabınız, uyarılarınız ve ilk dosyanız kayıtlı.'],
+ 'lv.wlConsent':['J’accepte de recevoir un e-mail à l’ouverture de Premium.','I agree to get one email when Premium opens.','Premium açıldığında bir e-posta almayı kabul ediyorum.'],
+ 'lv.wl':['Me prévenir','Notify me','Bana haber ver'],'lv.wlOk':['C’est noté : un e-mail à l’ouverture, pas plus.','Noted: one email when it opens, nothing more.','Not edildi: açıldığında bir e-posta, fazlası değil.'],'lv.needConsent':['Cochez la case pour être prévenu.','Tick the box to be notified.','Haber almak için kutuyu işaretleyin.'],
+ 'lv.payH':['Passer Premium','Go Premium','Premium’a geç'],
+ 'lv.sumM':[p=>`${p} par mois, sans engagement. Résiliable à tout moment.`,p=>`${p} a month, no commitment. Cancel any time.`,p=>`Ayda ${p}, taahhüt yok. İstediğiniz zaman iptal.`],
+ 'lv.sumY':[(y,m)=>`${y} par an (soit ${m} par mois). Rappel avant le renouvellement.`,(y,m)=>`${y} a year (${m} a month). Reminder before renewal.`,(y,m)=>`Yılda ${y} (ayda ${m}). Yenilemeden önce hatırlatılır.`],
+ 'lv.cgv':['J’accepte les <a href="#cgv" target="_blank">conditions de vente</a>.','I accept the <a href="#cgv" target="_blank">terms of sale</a>.','<a href="#cgv" target="_blank">Satış koşullarını</a> kabul ediyorum.'],
+ 'lv.withdraw':['Je demande l’accès immédiat à Premium. Je garde 14 jours pour me rétracter ; dans ce cas, je paie seulement la période déjà utilisée.','I ask for immediate access to Premium. I keep 14 days to withdraw; if I do, I only pay for the time already used.','Premium’a hemen erişmek istiyorum. 14 gün cayma hakkım saklı; cayarsam yalnızca kullandığım süreyi öderim.'],
+ 'lv.needBoth':['Merci de cocher les deux cases.','Please tick both boxes.','Lütfen iki kutuyu da işaretleyin.'],
+ 'lv.secure':['Paiement sécurisé par PayPal : nous ne voyons jamais votre carte.','Payment secured by PayPal: we never see your card.','Ödeme PayPal ile güvence altında: kartınızı asla görmeyiz.'],
+ 'lv.thxH':['Merci !','Thank you!','Teşekkürler!'],'lv.thxWait':['PayPal confirme votre paiement… Premium s’active automatiquement dans un instant.','PayPal is confirming your payment… Premium will switch on in a moment.','PayPal ödemenizi onaylıyor… Premium birazdan otomatik açılacak.'],
+ 'lv.thxOk':[d=>`Premium est actif jusqu’au ${d}. Bonne chasse !`,d=>`Premium is on until ${d}. Happy hunting!`,d=>`Premium ${d} tarihine kadar açık. Bol şans!`],
+ 'lv.thxGo':['Ouvrir mes dossiers','Open my files','Dosyalarımı aç'],
+ 'lv.thxLate':['La confirmation de PayPal prend un peu plus de temps. Premium s’activera tout seul : revenez dans quelques minutes.','PayPal’s confirmation is taking a little longer. Premium will switch on by itself: come back in a few minutes.','PayPal onayı biraz uzun sürüyor. Premium kendiliğinden açılacak: birkaç dakika sonra tekrar bakın.'],
+ 'lv.thxLogin':['Connectez-vous avec le compte utilisé pour payer : Premium y sera activé.','Sign in with the account you paid with: Premium will be on it.','Ödeme yaptığınız hesapla giriş yapın: Premium orada açılacak.'],
+ 'lv.aiSoon':['La synthèse automatique ouvre bientôt.','The automatic summary is coming soon.','Otomatik özet yakında.'],
+ 'lv.adminOnly':['Réservé à l’équipe.','Team only.','Yalnızca ekip.'],
+ 'lv.adminNote':['Live data from the production database (latest 25 rows each). Switches live in table app_config in Supabase.','Live data from the production database (latest 25 rows each). Switches live in table app_config in Supabase.','Live data from the production database (latest 25 rows each). Switches live in table app_config in Supabase.'],
+ 'lv.payNote':['Paiement sécurisé par PayPal (compte PayPal ou carte bancaire). Prix TTC.','Secure payment by PayPal (PayPal account or card). Prices include VAT.','PayPal ile güvenli ödeme (PayPal hesabı veya kart). Fiyatlara KDV dahil.'],
+ 'lv.soonNote':['Premium ouvre très bientôt : laissez votre e-mail pour être prévenu.','Premium opens very soon: leave your email to be told.','Premium çok yakında açılıyor: haber almak için e-postanızı bırakın.'],
+ 'lv.premOnBtn':['Vous êtes Premium','You’re on Premium','Premium’dasınız'],
+ 'lv.gr':['accepté','given','verildi'],'lv.ref':['refusé','declined','reddedildi'],
+ 'lv.teamSoon':['Le partage d’équipe ouvre bientôt.','Team sharing is coming soon.','Ekip paylaşımı yakında.'],
+ 'ad.t.live':['Données réelles','Live data','Canlı veriler']
+});
 
 (function(){
 "use strict";
@@ -3132,7 +3216,7 @@ const Store={cache:{},ts:{},col:null,mode:'local',
 /* ---------- account, plan, role ---------- */
 const ACC=()=>Store.get('acct',{email:'',name:'',plan:'free',role:'buyer'});
 const setAcc=p=>{Store.set('acct',Object.assign({},ACC(),p));};
-const isPro=()=>ACC().plan==='pro';
+const isPro=()=>(typeof LIVE!=='undefined'&&LIVE.on)?LIVE.premium():ACC().plan==='pro';
 const ROLES=['buyer','lawyer','broker','partner','admin'];
 const ROLE_HOME={buyer:'recherche',lawyer:'avocat',broker:'courtier',partner:'partenaire',admin:'admin'};
 const NAV={
@@ -3185,6 +3269,7 @@ function route(){
   let h=(location.hash||'').slice(1);
   if(h.startsWith('guide-')||h.startsWith('admin-')){/* sub-pages */}
   if(!h)h=ROLE_HOME[ACC().role]||'recherche';
+  if(LIVE.on&&!LIVE.isAdmin()&&/^(avocat|courtier|partenaire|admin|blueprint)/.test(h)){h='recherche';history.replaceState(null,'','#recherche');}
   curHash=h;let m,title='';
   if((m=h.match(/^dossier-(\d+)$/))){showTab('dossier');title=Dossier.render(+m[1]);}
   else if((m=h.match(/^(dep|tj)-([a-z0-9-]+)$/))){showTab('seo');title=SEO.page(m[1],m[2]);}
@@ -3209,6 +3294,7 @@ function onShow(v,h){
     case 'takvim':MyCal.render();return t('n3.cal');
     case 'strateji':return t('gd3.fees');
     case 'auriol':return '70 bd Vincent Auriol';
+    case 'legal':return Legal.render(h);
     default:return t('n3.search');
   }
 }
@@ -3226,7 +3312,7 @@ function subnav(items,cur,attr){return `<div class="subnav" role="group">${items
 function roleMenu(){const r=ACC().role;
   const m=openMenu($('#roleBtn'),`<div class="mh">${t('role.h')}</div>`+ROLES.map(k=>`<button type="button" role="menuitemradio" aria-checked="${k===r}" data-role="${k}"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${k===r?'var(--accent)':'var(--line-strong)'}"></span><span>${t('role.'+k)}<small>${t('role.'+k+'.d')}</small></span></button>`).join('')+`<hr><div class="mh" style="font-weight:400">${t('role.demo')}</div>`);
   m.querySelectorAll('[data-role]').forEach(b=>b.addEventListener('click',()=>{setAcc({role:b.dataset.role});closeMenu();go(ROLE_HOME[b.dataset.role]);toast(t('role.switched',t('role.'+b.dataset.role)));}));}
-function accMenu(){const a=ACC();
+function accMenu(){if(LIVE.on&&LIVE.sb)return LIVE.accMenu();const a=ACC();
   const m=openMenu($('#accBtn'),(a.email?`<div class="mh">${esc(a.email)}</div>`:`<button type="button" data-a="signin">${t('acc.signin')}<small>${t('acc.signinD')}</small></button>`)+
    `<button type="button" data-a="plan">${a.plan==='pro'?t('acc.toFree'):t('acc.toPro')}<small>${t('acc.planD')}</small></button>`+
    `<a href="#dossiers" data-a="alerts">${t('acc.alerts')}</a><button type="button" data-a="data">${t('acc.data')}<small>${Store.mode==='cloud'?t('acc.cloud'):t('acc.local')}</small></button>`+
@@ -3234,7 +3320,7 @@ function accMenu(){const a=ACC();
   m.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',e=>{const k=b.dataset.a;closeMenu();
     if(k==='signin')signIn();else if(k==='plan'){setAcc({plan:a.plan==='pro'?'free':'pro'});renderNav();UX.refresh();toast(a.plan==='pro'?t('acc.nowFree'):t('acc.nowPro'));}
     else if(k==='data'){e.preventDefault();Privacy.open();}else if(k==='out'){setAcc({email:'',name:'',plan:'free'});renderNav();toast(t('acc.outT'));}}));}
-function signIn(next){
+function signIn(next){if(LIVE.on&&LIVE.sb)return LIVE.signIn(next);
   const b=openModal(`<h2>${t('acc.h')}</h2><p class="note">${t('acc.proto')}</p>
     <form class="form" id="sf"><div class="full"><label for="sfE">${t('acc.email')}</label><input class="inp" id="sfE" type="email" required autocomplete="email"></div>
     <div class="full"><label for="sfN">${t('acc.name')}</label><input class="inp" id="sfN" autocomplete="given-name"></div>
@@ -3249,7 +3335,7 @@ function signIn(next){
 const needAccount=fn=>{if(ACC().email)fn();else signIn(fn);};
 
 /* ---------- privacy: export, delete, retention ---------- */
-const Privacy={open(){
+const Privacy={open(){if(LIVE.on&&LIVE.user)return LIVE.privacy();
   const keys=Object.keys(Store.cache),nd=keys.filter(k=>k.startsWith('dos-')).length;
   const b=openModal(`<h2>${t('gd.h')}</h2><p class="muted">${t('gd.p')}</p>
    <div class="grid2" style="margin:12px 0"><div class="stat2"><p class="k">${t('gd.items')}</p><p class="v num">${keys.length}</p><p class="s">${t('gd.dossiers',nd)}</p></div><div class="stat2"><p class="k">${t('gd.where')}</p><p class="v" style="font-size:16px">${Store.mode==='cloud'?t('acc.cloud'):t('acc.local')}</p><p class="s">${t('gd.ret')}</p></div></div>
@@ -3273,7 +3359,7 @@ function feedback(){
   let shot=null;
   b.querySelector('#fbS').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{shot=await shrinkImage(f,900);b.querySelector('#fbP').innerHTML=`<figure><img src="${shot}" alt=""></figure>`;}catch(err){toast(t('fb.imgErr'));}});
   b.querySelector('#fbf').addEventListener('submit',e=>{e.preventDefault();const m=b.querySelector('#fbM').value.trim();if(!m)return;
-    const l=Store.get('feedback',[]);l.unshift({ts:nowMs(),type:b.querySelector('#fbT').value,msg:m,email:b.querySelector('#fbE').value.trim(),page:location.hash||'#recherche',shot});Store.set('feedback',l.slice(0,40));closeModal();toast(t('fb.thanks'));});
+    const l=Store.get('feedback',[]);l.unshift({ts:nowMs(),type:b.querySelector('#fbT').value,msg:m,email:b.querySelector('#fbE').value.trim(),page:location.hash||'#recherche',shot});Store.set('feedback',l.slice(0,40));if(LIVE.on&&LIVE.sb)LIVE.sendFeedback(l[0]);closeModal();toast(t('fb.thanks'));});
 }
 
 /* ================= v3 · qualify: risk synthesis, resale, rent, max bid, verdict ================= */
@@ -3503,13 +3589,14 @@ const Dossier={
     return `<div class="card"><h4>${t('ds.deadlines')}</h4>${mine.length?`<ul class="dl">${mine.map(li).join('')}</ul>`:`<p class="note">${t('ds.noDl')}</p>`}${up.length?`<h4 style="margin-top:12px">${t('ds.upNext')}</h4><ul class="dl">${up.map(li).join('')}</ul>`:''}</div>
      <div class="card"><h4>${t('ds.docs')}</h4>${(STAGE_DOCS[cur]||[]).map(k=>this.docRow(d,k)).join('')||`<p class="note">—</p>`}<p class="note" style="margin-top:8px">${t('vault.note')}</p></div>
      <div class="card"><h4>${t('ds.who')}</h4><div class="chiprow">${STAGE_WHO[cur].map(r=>`<span class="tag2">${t('who.'+r)}</span>`).join('')}</div></div>
-     <div class="card"><h4>${t('ds.rev')}</h4><p style="margin:0"><span class="tag2 rev">${esc(rev[1])}</span></p><p class="small" style="margin-top:6px">${esc(rev[0])}</p></div>`;},
+     <div class="card revcard"><h4>${t('ds.rev')}</h4><p style="margin:0"><span class="tag2 rev">${esc(rev[1])}</span></p><p class="small" style="margin-top:6px">${esc(rev[0])}</p></div>`;},
   docRow(d,k){const s=(d.docs&&d.docs[k])||{status:'todo'};const tpl=DOC_TPL[k];
     return `<div class="docrow"><div><div class="dn">${t('doc.'+k)}</div><div class="dm">${s.name?esc(s.name)+' · '+(s.size?Math.round(s.size/1024)+' Ko · ':'')+fdate(s.ts):t('doc.'+k+'.d')}</div></div>
       <div class="da"><span class="dst ${s.status}">${t('dst.'+s.status)}</span>${tpl==='link'&&(d.snap.docs||[]).length?`<a class="btn ghost sm" href="${esc((d.snap.docs.find(x=>(k==='pv'?/pv|proc/i:/cahier|ccv|condition/i).test(x.label))||d.snap.docs[0]).url)}" target="_blank" rel="noopener">${t('doc.open')}</a>`:''}${tpl===1?`<button type="button" class="btn ghost sm" data-tpl="${k}">${t('doc.tpl')}</button>`:''}
-      <label class="btn ghost sm" style="cursor:pointer">${ICON.up}<span>${t('doc.up')}</span><input type="file" data-up="${k}" hidden></label>${s.status==='uploaded'?`<button type="button" class="btn ghost sm" data-ok="${k}">${t('doc.ok')}</button>`:''}</div></div>`;},
+      ${s.path&&LIVE.on?`<button type="button" class="btn ghost sm" data-open="${k}">${t('doc.open')}</button>`:''}<label class="btn ghost sm" style="cursor:pointer">${ICON.up}<span>${t('doc.up')}</span><input type="file" data-up="${k}" hidden></label>${s.status==='uploaded'?`<button type="button" class="btn ghost sm" data-ok="${k}">${t('doc.ok')}</button>`:''}</div></div>`;},
   bindSide(d,cur){const box=$('#v-dossier');
-    box.querySelectorAll('[data-up]').forEach(i=>i.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;d.docs=d.docs||{};d.docs[i.dataset.up]={name:f.name,size:f.size,status:'uploaded',ts:nowMs()};logTo(d,t('lg.doc',t('doc.'+i.dataset.up)));this.save(d);this.render(d.lid);}));
+    box.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>LIVE.openDoc(d.docs[b.dataset.open].path)));
+    box.querySelectorAll('[data-up]').forEach(i=>i.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let path=null;if(LIVE.on&&LIVE.user){path=await LIVE.upload(d,i.dataset.up,f);if(!path)return;}d.docs=d.docs||{};d.docs[i.dataset.up]={name:f.name,size:f.size,status:'uploaded',ts:nowMs(),path};logTo(d,t('lg.doc',t('doc.'+i.dataset.up)));this.save(d);this.render(d.lid);}));
     box.querySelectorAll('[data-ok]').forEach(b=>b.addEventListener('click',()=>{d.docs[b.dataset.ok].status='validated';logTo(d,t('lg.docOk',t('doc.'+b.dataset.ok)));this.save(d);this.render(d.lid);}));
     box.querySelectorAll('[data-tpl]').forEach(b=>b.addEventListener('click',()=>this.template(d,b.dataset.tpl)));},
   template(d,k){const s=d.snap,a=ACC();let txt='';
@@ -3540,7 +3627,7 @@ const Dossier={
        <div id="capOut" style="margin-top:12px"></div><p class="note">${t('s3.hcsf')}</p></div>
       <div class="card" style="margin-top:12px"><h3>${t('s3.dep')}</h3><p style="font-size:22px;font-weight:600;margin:4px 0">${eur(this.deposit(d))}</p><p class="small muted">${t('s3.depP')}</p>
        <div class="chiprow" style="margin-top:8px">${['cheque','carpa','caution'].map(g=>`<label class="chk"><input type="radio" name="gar" value="${g}"${f.gar===g?' checked':''}><span>${t('s3.g.'+g)}</span></label>`).join('')}</div>${this.checks(d,'fin')}</div>
-      <div class="card" style="margin-top:12px"><h3>${t('s3.broker')}</h3><p>${t('s3.brokerP')}</p><button type="button" class="btn cta" id="s3call" style="margin-top:10px">${t('s3.call')}</button>${(Store.get('leads',[])).some(l=>l.lid===d.lid)?`<p class="note" style="margin-top:8px">${t('s3.sent')}</p>`:''}</div>`;}
+      <div class="card bkcard" style="margin-top:12px"><h3>${t('s3.broker')}</h3><p>${t('s3.brokerP')}</p><button type="button" class="btn cta" id="s3call" style="margin-top:10px">${t('s3.call')}</button>${(Store.get('leads',[])).some(l=>l.lid===d.lid)?`<p class="note" style="margin-top:8px">${t('s3.sent')}</p>`:''}</div>`;}
     case 4:return this.lawyerStage(d);
     case 5:{const H=this.hearingDate(d),dd=H?daysTo(isoDay(H)):null,hr=d.hearing||{};return `<div class="card"><h3>${t('s5.status')}</h3><p style="font-size:18px;font-weight:600;margin:4px 0">${hr.status!=='pending'?t('hr.'+hr.status)+(hr.price?' · '+eur(hr.price):''):dd==null?'—':dd>0?t('s5.before',dd):dd===0?t('s5.today'):t('s5.after')}</p>
         ${hr.status==='pending'&&dd!=null&&dd>=0?`<div class="cd" id="cdH" data-to="${H.getTime()}"></div>`:''}
@@ -3564,14 +3651,14 @@ const Dossier={
   nearHTML(d){const s=d.snap;const near=L.filter(x=>x.id!==d.lid&&x.cat===s.cat&&x.lat!=null&&s.lat!=null&&km(x,s)<15&&!isPast(x)).slice(0,4);
     return near.length?`<ul class="dl">${near.map(x=>`<li><span><a href="#" data-open="${x.id}">${esc(x.city)}</a> · ${esc(CATS()[x.cat])}${x.surface?' · '+sq(x.surface):''}</span><span class="w">${t('r.mp')} ${eur(x.mp)} · ${x.date?fdate(x.date,{day:'numeric',month:'short'}):''}</span><span class="st2">${vdChip(synth(x).verdict)}</span></li>`).join('')}</ul>`:`<p class="note">${t('s0.none')}</p>`;},
   serviceCard(d,k){const booked=(Store.get('jobs',[])).some(j=>j.lid===d.lid&&j.svc===k);
-    return `<div class="card" style="margin-top:12px;border-color:var(--lilac)"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center"><h3 style="margin:0">${t('svc.'+k)}</h3><span class="tag2 sp">${t('svc.partner')}</span></div><p style="margin-top:6px">${t('svc.'+k+'.d')}</p>
+    return `<div class="card svccard" style="margin-top:12px;border-color:var(--lilac)"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center"><h3 style="margin:0">${t('svc.'+k)}</h3><span class="tag2 sp">${t('svc.partner')}</span></div><p style="margin-top:6px">${t('svc.'+k+'.d')}</p>
       <button type="button" class="btn ${booked?'ghost':'cta'} sm" data-svc="${k}" style="margin-top:10px"${booked?' disabled':''}>${booked?t('svc.booked'):t('svc.book')}</button></div>`;},
   lawyerStage(d){const s=d.snap,lw=d.lawyer;const court=s.court||'';
     const unclaimed=[...new Map(L.filter(x=>x.court===court).flatMap(x=>x.lawyers||[]).map(l=>[l.name,l])).values()].slice(0,6);
     const demo=Lawyer.profile();const avail=s.date?!Lawyer.busy(s.date):true;
     return `${lw?`<div class="banner"><span>${t('s4.chosen')} <b>${esc(lw.name)}</b> · ${esc(lw.cabinet||'')} · ${lw.signed?t('s4.signed',eur(lw.max)):t('s4.unsigned')}</span></div>`:''}
      <div class="card"><h3>${t('s4.dir',court.replace('Tribunal Judiciaire','TJ'))}</h3><p class="note">${t('s4.dirP')}</p>
-      <div class="docrow"><div><div class="dn">${esc(demo.name)} <span class="tag2 sp">${t('s4.claimed')}</span></div><div class="dm">${esc(demo.cab)} · ${esc(demo.bar)} · ${t('s4.fee')} ${esc(demo.fee)}</div><div class="dm">${avail?t('s4.avail'):t('s4.busy')}</div></div><div class="da"><button type="button" class="btn sm" data-pick="demo">${t('s4.pick')}</button></div></div>
+      <div class="docrow demolaw"><div><div class="dn">${esc(demo.name)} <span class="tag2 sp">${t('s4.claimed')}</span></div><div class="dm">${esc(demo.cab)} · ${esc(demo.bar)} · ${t('s4.fee')} ${esc(demo.fee)}</div><div class="dm">${avail?t('s4.avail'):t('s4.busy')}</div></div><div class="da"><button type="button" class="btn sm" data-pick="demo">${t('s4.pick')}</button></div></div>
       ${unclaimed.map(l=>`<div class="docrow"><div><div class="dn">${esc(l.name)} <span class="tag2">${t('s4.unclaimed')}</span></div><div class="dm">${t('s4.unclaimedP')}</div></div><div class="da"><a class="btn ghost sm" href="https://www.cnb.avocat.fr/fr/annuaire-des-avocats-de-france" target="_blank" rel="noopener">${t('s4.bar')}</a></div></div>`).join('')}</div>
      <div class="card" style="margin-top:12px"><h3>${t('s4.mandate')}</h3><div class="form" style="margin-top:8px"><div><label for="s4max">${t('s4.max')}</label><input class="inp num" id="s4max" type="number" step="500" value="${(lw&&lw.max)||d.maxBid||''}"></div><div><label>${t('s3.dep')}</label><input class="inp num" value="${eur(this.deposit(d))}" readonly></div></div>
       <div class="chiprow" style="margin-top:12px"><button type="button" class="btn ghost sm" data-tpl="mandate">${t('s4.preview')}</button><button type="button" class="btn ${lw&&lw.signed?'ghost':'cta'} sm" id="s4sign"${lw?'':' disabled'}>${lw&&lw.signed?t('s4.resign'):t('s4.sign')}</button><button type="button" class="btn ghost sm" id="s4send"${lw&&lw.signed?'':' disabled'}>${t('s4.send')}</button></div>
@@ -3653,7 +3740,7 @@ const Dossier={
      <label class="chk full"><input type="checkbox" id="tmC"><span>${t('tm.consent')}</span></label></div>
      <div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.close')}</button><button type="button" class="btn cta" id="tmGo" disabled>${t('tm.send')}</button></div>`,{wide:true});
     const c=b.querySelector('#tmC'),g=b.querySelector('#tmGo');c.addEventListener('change',()=>g.disabled=!c.checked);
-    g.addEventListener('click',()=>{if(!isPro()){closeModal();Upgrade.ask('team');return;}const r=b.querySelector('#tmR').value;d.team.push({role:r,ts:nowMs(),email:b.querySelector('#tmE').value});const cs=Store.get('consents',[]);cs.unshift({ts:nowMs(),what:'share',to:t('role.'+r)});Store.set('consents',cs);logTo(d,t('lg.invite',t('role.'+r)));this.save(d);closeModal();this.render(d.lid);toast(t('tm.ok'));});}
+    g.addEventListener('click',()=>{if(!isPro()){closeModal();Upgrade.ask('team');return;}if(LIVE.on&&LIVE.cfg.team_enabled!==true){closeModal();toast(t('lv.teamSoon'));return;}const r=b.querySelector('#tmR').value;d.team.push({role:r,ts:nowMs(),email:b.querySelector('#tmE').value});const cs=Store.get('consents',[]);cs.unshift({ts:nowMs(),what:'share',to:t('role.'+r)});Store.set('consents',cs);logTo(d,t('lg.invite',t('role.'+r)));this.save(d);closeModal();this.render(d.lid);toast(t('tm.ok'));});}
 };
 
 /* ---------- AI summary of the cahier des conditions de vente ---------- */
@@ -3662,7 +3749,7 @@ const CCV={pdfReady:null,
     this.pdfReady=add('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js').then(()=>add('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js')).then(()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return window.pdfjsLib;});return this.pdfReady;},
   async pdfText(file){const lib=await this.loadPdf();const buf=await file.arrayBuffer();const doc=await lib.getDocument({data:buf,isEvalSupported:false}).promise;let out='';
     for(let p=1;p<=Math.min(doc.numPages,80);p++){const pg=await doc.getPage(p);const c=await pg.getTextContent();out+=c.items.map(i=>i.str).join(' ')+'\n';if(out.length>120000)break;}return out;},
-  async run(d){const st_=$('#ccvSt'),out=$('#ccvOut'),f=$('#ccvF').files[0];let text=$('#ccvT').value.trim();
+  async run(d){if(LIVE.on&&LIVE.sb)return LIVE.ccv(d);const st_=$('#ccvSt'),out=$('#ccvOut'),f=$('#ccvF').files[0];let text=$('#ccvT').value.trim();
     let sample=null;try{if(window.claude&&typeof window.claude.use==='function')sample=await window.claude.use('sample');}catch(e){}
     if(!sample){st_.textContent=t('ccv.noAi');return;}
     try{if(f){st_.textContent=t('ccv.reading');text=await this.pdfText(f);}
@@ -3763,11 +3850,11 @@ const Partner={render(){const box=$('#v-partenaire');const jobs=Store.get('jobs'
 const PRICE={m:14,y:108};
 const eurP=v=>Number.isInteger(v)?eur(v):(LANG==='en'?'€'+nf(v,{minimumFractionDigits:2,maximumFractionDigits:2}):nf(v,{minimumFractionDigits:2,maximumFractionDigits:2})+' €');
 const Upgrade={
-  activate(after){needAccount(()=>{const b=openModal(`<h2>${t('pl.goPro')}</h2><p>${t('pr.confirm')}</p><div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="button" class="btn cta" id="prOk">${t('pr.activate')}</button></div>`);
+  activate(after){if(LIVE.on)return LIVE.checkout(Pricing.bill,after);needAccount(()=>{const b=openModal(`<h2>${t('pl.goPro')}</h2><p>${t('pr.confirm')}</p><div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="button" class="btn cta" id="prOk">${t('pr.activate')}</button></div>`);
     b.querySelector('#prOk').addEventListener('click',()=>{setAcc({plan:'pro',bill:Pricing.bill});closeModal();renderNav();UX.refresh();toast(t('acc.nowPro'));if(after)after();else if(location.hash==='#tarifs')Pricing.render();});});},
   ask(why,after){const b=openModal(`<p class="eyebrow">${t('up.eyebrow')}</p><h2>${t('up.'+why)}</h2><p class="muted">${t('up.'+why+'.p')}</p>
      <div class="upbox"><div><b>${t('pr.prem')}</b><span class="muted small">${t('up.price',eur(PRICE.m),eurP(PRICE.y/12))}</span></div></div>
-     <div class="macts"><a class="btn ghost" href="#tarifs" data-close>${t('up.see')}</a><button type="button" class="btn cta" id="upGo">${t('pr.activate')}</button></div>`);
+     <div class="macts"><a class="btn ghost" href="#tarifs" data-close>${t('up.see')}</a><button type="button" class="btn cta" id="upGo">${t(LIVE.on?'pr.prem.cta':'pr.activate')}</button></div>`);
     b.querySelector('#upGo').addEventListener('click',()=>{closeModal();this.activate(after);});}
 };
 const Pricing={bill:'y',
@@ -3784,9 +3871,9 @@ const Pricing={bill:'y',
       <div class="pr"><span class="amt num">${eurP(y?PRICE.y/12:PRICE.m)}</span><span class="per">${t('pr.perMonth')}</span></div>
       <p class="muted small pnote">${y?t('pr.prem.dy',eur(PRICE.y),eur(PRICE.m*12)):t('pr.prem.dm')}</p>
       <ul class="pl">${ARR('pr.prem.f').map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-      <button type="button" class="btn ${pro?'ghost':'cta'}" id="prPro"${pro?' disabled':''}>${pro?t('pr.pro.on'):t('pr.prem.cta')}</button></div>
+      <button type="button" class="btn ${pro?'ghost':'cta'}" id="prPro"${pro?' disabled':''}>${pro?t(LIVE.on?'lv.premOnBtn':'pr.pro.on'):t('pr.prem.cta')}</button></div>
    </div>
-   <p class="note" style="margin-top:10px">${t('pr.demo')}</p>
+   <p class="note" style="margin-top:10px">${t(LIVE.on?(LIVE.cfg.payments_enabled===true?'lv.payNote':'lv.soonNote'):'pr.demo')} <a href="#cgv">${t('lg3.cgv')}</a></p>
    <h2 style="margin-top:32px">${t('pr.cmp')}</h2>
    <div class="tw2"><table class="tbl cmp"><thead><tr><th>${t('pr.feat')}</th><th>${t('pr.free')}</th><th class="hlc">${t('pr.prem')}</th></tr></thead>
     <tbody>${ARR('pr.rows').map(r=>`<tr><td>${esc(r[0])}</td><td>${cell(r[1])}</td><td class="hlc">${cell(r[2])}</td></tr>`).join('')}
@@ -3972,12 +4059,13 @@ ia:[
  ['Global','Account menu (sign-in, plan, alerts, my data), role switcher, FR / EN / TR, footer directory of SEO pages, feedback button']],
 moved:[['Upcoming auctions','Rechercher (+ table view, alerts, verdicts)'],['Calendar','Calendrier (+ my deadlines, .ics)'],['Past results + Price estimates','Résultats, two sub-tabs'],['Costs & guide','Guide › Frais & stratégie, Lexique'],['70 bd Vincent Auriol','Guide › Étude de cas + example dossier'],['Detail drawer','+ Synthèse, “Ouvrir mon dossier”']]
 };
-const Admin={render(tab){tab=tab||'kpi';const box=$('#v-admin');const tabs=['kpi','revenue','journey','ia','risks','brand','data','feedback'];
+const Admin={render(tab){tab=tab||'kpi';const box=$('#v-admin');const tabs=['kpi','revenue','journey','ia','risks','brand','data','feedback'].concat(LIVE.on&&LIVE.isAdmin()?['live']:[]);
   box.innerHTML=`<div class="pagehead"><div><p class="eyebrow">${t('ad.eyebrow')}</p><h1>${t('ad.h')}</h1><p class="lede">${t('ad.lede')}</p></div></div>
    <div class="bo"><nav class="bonav">${tabs.map(k=>`<button type="button" data-at="${k}" aria-pressed="${k===tab}">${t('ad.t.'+k)}</button>`).join('')}</nav><div id="adBody" class="bp"></div></div>`;
   box.querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#admin-'+b.dataset.at);this.render(b.dataset.at);}));
   const B=$('#adBody'),T_=(head,rows,cls)=>`<div class="tw2"><table class="tbl ${cls||''}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const en=`<p class="note" style="margin-top:0">${t('ad.en')}</p>`;
+  if(tab==='live'){LIVE.adminView();return t('ad.t.live');}
   if(tab==='kpi'){const A=Dossier.all(),al=Store.get('alerts',[]),live=[al.length,'',A.length,A.filter(d=>d.done&&d.done[2]).length,A.filter(d=>d.lawyer&&d.lawyer.signed).length,A.filter(d=>d.hearing&&d.hearing.status!=='pending').length,A.filter(d=>d.hearing&&d.hearing.status==='won').length,(Store.get('jobs',[])).length];
     const top=BP.kpis[0][1];
     B.innerHTML=`${en}<h2 style="margin-top:0">KPI tree</h2><p class="muted">North star: <b>dossiers that reach the keys</b>. Monthly targets for the Paris + petite couronne MVP at month 6 (hypotheses), next to what this browser has recorded.</p>
@@ -4017,7 +4105,7 @@ Object.assign(st,{q3:false,ppmMin:'',ppmMax:'',verdict:''});
 const UX={v:1,margin:.2,view:'cards',
   init(){Store.init();try{const v=localStorage.getItem('ench_view');if(v)this.view=v;}catch(e){}
     this.bindChrome();this.bindSearchExtras();this.subnavs();applyStatic3();
-    window.addEventListener('hashchange',route);route();renderNav();Store.connect();},
+    window.addEventListener('hashchange',route);route();renderNav();Store.connect();LIVE.boot();},
   refresh(){this.v++;L.forEach(x=>{x._syn=null;});renderNav();if(D){apply();if(drawerOpen&&selId&&drawerMode!=='past')openDetail(selId,true);}route();},
   onLang(){applyStatic3();this.subnavs();renderNav();if(D)route();},
   bindChrome(){
@@ -4090,6 +4178,260 @@ function kpis(){
   $('#kpis').innerHTML=`<p class="ksent">${t('h.kpi',`<b class="num">${up.length}</b>`,B('week',t('h.kWeek',wk),st.week),B('photo',t('h.kPhoto',ph),st.docs.has('photo')),`<b class="num">${eur(med)}</b>`)}</p>`;greet();
 }
 function greet(){const el=document.querySelector('#v-ilanlar .hero .eyebrow');if(!el)return;const n=(ACC().name||'').trim().split(/\s+/)[0];el.textContent=n?t('h.hiN',n):t('h.hi');}
+
+/* ---------- legal pages (French is the binding version). Fields marked .blank must be completed before payments open. ---------- */
+const Legal={
+ B:s=>`<mark class="blank">${s}</mark>`,
+ render(h){const box=$('#v-legal'),B=this.B,page=h==='cgv'?'cgv':h==='confidentialite'?'priv':'mentions';
+  const nav=`<nav class="chiprow" style="margin:0 0 18px">${[['mentions-legales','lg3.mentions'],['cgv','lg3.cgv'],['confidentialite','lg3.priv']].map(([k,l])=>`<a class="chip" href="#${k}" aria-pressed="${(page==='mentions'&&k==='mentions-legales')||(page==='cgv'&&k==='cgv')||(page==='priv'&&k==='confidentialite')}">${t(l)}</a>`).join('')}</nav>`;
+  const note=LANG==='fr'?'':`<p class="note">${t('lg3.frOnly')}</p>`;
+  const S={
+  mentions:`<h1>Mentions légales</h1>${note}
+   <h2>Éditeur du site</h2><p>${B('Nom et prénom ou raison sociale')} — ${B('forme juridique et capital, le cas échéant')}<br>${B('Adresse postale')}<br>SIRET : ${B('numéro SIRET')} — ${B('RCS / RNE')}<br>TVA intracommunautaire : ${B('numéro, ou « TVA non applicable, art. 293 B du CGI »')}<br>Directeur de la publication : ${B('nom')}<br>Contact : ${B('adresse e-mail de contact')}</p>
+   <h2>Hébergement</h2><p>Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.<br>Comptes et données : Supabase Inc., infrastructure située dans l’Union européenne (Paris, France).</p>
+   <h2>Paiement</h2><p>Les paiements sont traités par PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 boulevard Royal, L-2449 Luxembourg. Nous ne voyons ni ne conservons vos données de carte.</p>
+   <h2>Sources des données</h2><p>Annonces de ventes judiciaires publiées par les avocats poursuivants et relayées par Licitor ; Demandes de valeurs foncières (DVF, DGFiP, Licence Ouverte Etalab) ; cadastre ; Géorisques ; ADEME (DPE) ; Pappers pour les sociétés. Le nom des particuliers saisis n’est jamais affiché. Les estimations sont indicatives et ne constituent pas un conseil juridique ou financier.</p>
+   <h2>Propriété intellectuelle</h2><p>Les textes, la mise en page et le code du site sont protégés. Les annonces restent la propriété de leurs auteurs.</p>`,
+  cgv:`<h1>Conditions générales d’utilisation et de vente</h1>${note}<p class="muted">Version du 9 décembre 2026.</p>
+   <h2>1. Objet</h2><p>Enchères Immo aide les particuliers à repérer, comprendre et préparer un achat immobilier aux enchères judiciaires. Le service ne remplace pas un avocat : seul un avocat inscrit au barreau du tribunal peut enchérir et vous conseiller.</p>
+   <h2>2. Compte</h2><p>La création d’un compte est gratuite. Vous êtes responsable de la confidentialité de votre mot de passe et de l’exactitude des informations fournies.</p>
+   <h2>3. Formules</h2><p><b>Freemium</b> (gratuit) : recherche, carte, tableau et calendrier ; 5 synthèses de risque par semaine ; 1 alerte ; 1 dossier d’enchère actif ; 20 dernières adjudications ; guide, jeu et simulateur.<br><b>Premium</b> (payant) : synthèses, alertes et dossiers illimités ; historique complet des adjudications ; export de la fiche de coût ; et, lorsqu’elles sont indiquées comme disponibles, la synthèse automatique du cahier des conditions de vente et le partage d’équipe.</p>
+   <h2>4. Prix et paiement</h2><p>Premium coûte 14 € par mois ou 108 € par an, ${B('TTC, ou « TVA non applicable, art. 293 B du CGI »')}. Le paiement est effectué d’avance via PayPal, par compte PayPal ou par carte bancaire. Le prix applicable est celui affiché au moment de la souscription.</p>
+   <h2>5. Durée, renouvellement et résiliation</h2><p>L’abonnement est conclu pour un mois ou un an et se renouvelle tacitement pour la même durée. Pour l’abonnement annuel, nous vous informons par écrit, au plus tôt trois mois et au plus tard un mois avant l’échéance, de la possibilité de ne pas le reconduire (article L215-1 du Code de la consommation). Vous pouvez résilier à tout moment depuis « Mon abonnement » ; l’accès Premium reste ouvert jusqu’à la fin de la période payée.</p>
+   <h2>6. Droit de rétractation</h2><p>Vous disposez de 14 jours à compter de la souscription pour vous rétracter, sans motif (article L221-18). En demandant l’accès immédiat à Premium, vous acceptez que le service commence avant la fin de ce délai ; en cas de rétractation, vous payez le service fourni jusqu’à votre demande, au prorata (article L221-25). Pour vous rétracter, écrivez à ${B('adresse e-mail de contact')} en indiquant : « Je vous notifie par la présente ma rétractation du contrat portant sur l’abonnement Premium souscrit le […], nom, adresse e-mail du compte, date ».</p>
+   <h2>7. Informations fournies</h2><p>Les fourchettes de prix, synthèses de risque, valeurs de revente, enchères maximales et résumés sont des estimations, avec leur source et leur marge d’erreur. Elles ne constituent ni un conseil juridique, ni un conseil financier, ni une offre de crédit. Vérifiez chaque point avec votre avocat avant d’enchérir.</p>
+   <h2>8. Responsabilité</h2><p>Nous mettons tout en œuvre pour la disponibilité et l’exactitude du service, sans pouvoir garantir l’absence d’erreur dans les annonces publiées par des tiers. Notre responsabilité ne saurait être engagée pour une décision d’enchère.</p>
+   <h2>9. Données personnelles</h2><p>Voir la <a href="#confidentialite">politique de confidentialité</a>.</p>
+   <h2>10. Médiation et droit applicable</h2><p>En cas de litige, vous pouvez recourir gratuitement au médiateur de la consommation : ${B('nom et coordonnées du médiateur')}. Plateforme européenne de règlement en ligne des litiges : ec.europa.eu/consumers/odr. Le droit français s’applique.</p>`,
+  priv:`<h1>Politique de confidentialité</h1>${note}<p class="muted">Version du 9 décembre 2026.</p>
+   <h2>Responsable du traitement</h2><p>${B('Nom ou raison sociale, adresse')} — contact : ${B('adresse e-mail de contact')}.</p>
+   <h2>Ce que nous collectons</h2><ul><li>Compte : adresse e-mail, prénom, mot de passe (stocké chiffré, jamais lisible).</li><li>Votre travail dans l’application : favoris, alertes, dossiers d’enchère, notes, plafonds, documents que vous déposez dans le coffre.</li><li>Abonnement : formule, dates, identifiants de transaction et e-mail du payeur transmis par PayPal (jamais votre numéro de carte).</li><li>Vos consentements, horodatés.</li><li>Vos messages de retour, et la capture d’écran si vous en joignez une.</li></ul>
+   <h2>Pourquoi, et sur quelle base</h2><ul><li>Fournir le service et votre abonnement : exécution du contrat.</li><li>Facturation et comptabilité : obligation légale.</li><li>E-mails de veille et d’ouverture de Premium, transmission à un partenaire : votre consentement, retirable à tout moment.</li><li>Sécurité et amélioration du service : intérêt légitime.</li></ul>
+   <h2>Qui y a accès</h2><p>Nos sous-traitants : Supabase (hébergement des comptes et données, Union européenne – Paris) ; Vercel (hébergement du site) ; PayPal (paiement) ; et, uniquement si vous utilisez la synthèse automatique d’un cahier des conditions de vente, Anthropic (traitement du texte du document, sans entraînement de modèle). Aucune donnée n’est vendue. Aucune donnée n’est transmise à un avocat, un courtier ou un partenaire sans votre accord explicite.</p>
+   <h2>Combien de temps</h2><ul><li>Compte et données de l’application : tant que le compte est actif, puis 3 ans après la dernière connexion.</li><li>Documents du coffre : jusqu’à leur suppression par vous ou la suppression du compte.</li><li>Paiements : 10 ans (obligation comptable), sans lien avec un compte supprimé.</li><li>Preuves de consentement : 5 ans.</li><li>Retours : 2 ans.</li></ul>
+   <h2>Vos droits</h2><p>Accès, rectification, effacement, portabilité, opposition et limitation. Depuis « Mes données », vous pouvez exporter toutes vos données et supprimer votre compte. Pour toute autre demande : ${B('adresse e-mail de contact')}. Vous pouvez saisir la CNIL (cnil.fr).</p>
+   <h2>Cookies et stockage local</h2><p>Nous n’utilisons ni cookie publicitaire ni mesure d’audience. Le stockage local du navigateur conserve seulement votre session, votre langue et vos préférences d’affichage.</p>
+   <h2>Personnes saisies</h2><p>Nous n’affichons jamais le nom des particuliers dont le bien est vendu. Seules les sociétés peuvent être nommées.</p>`};
+  box.innerHTML=`<div class="legalpg">${nav}${S[page]}</div>`;
+  return t(page==='cgv'?'lg3.cgv':page==='priv'?'lg3.priv':'lg3.mentions');}
+};
+VIEWS.push('legal');Object.assign(ROUTES,{'mentions-legales':'legal',cgv:'legal',confidentialite:'legal'});
+
+/* ================= LIVE mode: real accounts, synced data, payments (public site only) =================
+   Inside the claude.ai artifact the page stays a prototype (window.claude exists). On the public site the
+   page talks to Supabase (EU, Paris): auth, user_state sync, consent log, vault, checkout intents. */
+var LIVE={on:false,sb:null,user:null,profile:null,cfg:{},
+ URL:'https://fqfuhxsnphbuwxfgrjdm.supabase.co',KEY:'sb_publishable_VY8CJNNRQOVigY0QPFvfeA_eBbgDItI',
+ detect(){return !(window.claude&&typeof window.claude.use==='function')&&/^https?:$/.test(location.protocol)&&!/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname);},
+ load(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});},
+ premium(){const p=this.profile;return !!(p&&p.plan==='premium'&&(!p.plan_until||new Date(p.plan_until)>new Date()));},
+ isAdmin(){return !!(this.profile&&this.profile.is_admin);},
+ async boot(){
+  if(!this.detect())return;this.on=true;document.documentElement.classList.add('live');
+  try{await this.load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');}
+  catch(e){toast(t('lv.offline'));return;}
+  this.sb=window.supabase.createClient(this.URL,this.KEY,{auth:{persistSession:true,storageKey:'ench_auth',autoRefreshToken:true,detectSessionInUrl:true}});
+  await this.loadCfg();
+  const {data}=await this.sb.auth.getSession();
+  if(data&&data.session)await this.afterLogin(data.session.user,{quiet:true});
+  else if(ACC().email||ACC().plan==='pro')setAcc({email:'',name:'',plan:'free',role:'buyer'});
+  this.sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>this.newPassword(),300);});
+  window.addEventListener('hashchange',()=>this.hash());
+  renderNav();UX.refresh();this.hash();
+ },
+ async loadCfg(){try{const {data}=await this.sb.from('app_config').select('key,value');const c={};(data||[]).forEach(r=>c[r.key]=r.value);this.cfg=c;this.soonLabels();}catch(e){}},
+ soonLabels(){const c=this.cfg;
+  for(const L_ of ['fr','en','tr']){const D_=I18N[L_];if(!D_||D_._lv)continue;D_._lv=1;
+   const soon=D_['lv.soon'],inApp=D_['lv.inApp'];
+   const rows=(D_['pr.rows']||[]).map(r=>r.slice()),pf=(D_['pr.prem.f']||[]).slice(),ff=(D_['pr.free.f']||[]).slice();
+   if(c.team_enabled!==true){if(rows[5])rows[5][2]=soon;if(pf[2])pf[2]+=' · '+soon;}
+   if(c.ai_enabled!==true){if(rows[6])rows[6][2]=soon;if(pf[3])pf[3]+=' · '+soon;}
+   if(c.email_enabled!==true){if(rows[2]){rows[2][1]=rows[2][1].split('·')[0].trim()+' · '+inApp;rows[2][2]=rows[2][2].split('·')[0].trim()+' · '+inApp;}if(ff[2])ff[2]=D_['lv.alert1'];}
+   D_['pr.rows']=rows;D_['pr.prem.f']=pf;D_['pr.free.f']=ff;}},
+ async afterLogin(user,o){o=o||{};this.user=user;
+  let p=null;for(let i=0;i<3&&!p;i++){const r=await this.sb.from('profiles').select('*').eq('id',user.id).maybeSingle();p=r.data;if(!p)await new Promise(r_=>setTimeout(r_,600));}
+  this.profile=p||{id:user.id,email:user.email,name:'',plan:'free'};
+  await this.connectStore();
+  setAcc({email:user.email,name:this.profile.name||'',plan:this.premium()?'pro':'free',role:this.isAdmin()?(ACC().role||'buyer'):'buyer'});
+  document.documentElement.classList.toggle('admin',this.isAdmin());
+  this.flushConsents();
+  this.sb.from('profiles').update({last_seen_at:new Date().toISOString(),lang:LANG}).eq('id',user.id).then(()=>{});
+  renderNav();if(!o.quiet){UX.refresh();toast(t('acc.welcome'));}if(o.next)o.next();
+ },
+ async refreshProfile(){if(!this.user)return;const r=await this.sb.from('profiles').select('*').eq('id',this.user.id).maybeSingle();if(r.data){this.profile=r.data;setAcc({plan:this.premium()?'pro':'free'});}},
+ async connectStore(){const uid=this.user.id,sb=this.sb;
+  const {data,error}=await sb.from('user_state').select('k,v,ts');if(error){console.warn(error.message);return;}
+  const remote={};(data||[]).forEach(r=>remote[r.k]=r);let changed=false;
+  for(const k in remote){const r=remote[k];if(!Store.ts[k]||r.ts>Store.ts[k]){Store.cache[k]=r.v;Store.ts[k]=r.ts;changed=true;}}
+  const P=b=>Promise.resolve(b).then(r=>{if(r&&r.error)console.warn('sync',r.error.message);});
+  Store.col={doc:k=>({set:o=>P(sb.from('user_state').upsert({user_id:uid,k,v:JSON.parse(o.v),ts:o.ts},{onConflict:'user_id,k'})),delete:()=>P(sb.from('user_state').delete().eq('user_id',uid).eq('k',k))})};
+  Store.mode='cloud';
+  for(const k in Store.cache){if(!remote[k]||(Store.ts[k]||0)>remote[k].ts)Store.push(k);}
+  Store.persist();if(changed&&booted)UX.refresh();
+ },
+ pend(list){try{const a=JSON.parse(localStorage.getItem('ench_pc')||'[]');localStorage.setItem('ench_pc',JSON.stringify(a.concat(list)));}catch(e){}},
+ async consent(list){if(!this.user){this.pend(list);return [];}
+  const rows=list.map(c=>({kind:c.kind,granted:c.granted,version:String(c.version||this.cfg.terms_version||'1'),detail:c.detail||null,user_agent:navigator.userAgent.slice(0,400)}));
+  const {data,error}=await this.sb.from('consents').insert(rows).select('id');if(error)console.warn(error.message);return data||[];},
+ flushConsents(){let a=[];try{a=JSON.parse(localStorage.getItem('ench_pc')||'[]');localStorage.removeItem('ench_pc');}catch(e){}if(a.length)this.consent(a);},
+ err(e){const m=String((e&&e.message)||e||'');
+  if(/Invalid login/i.test(m))return t('lv.e.bad');if(/not confirmed/i.test(m))return t('lv.e.unconf');if(/already registered|already been registered/i.test(m))return t('lv.e.exists');
+  if(/Password should|weak/i.test(m))return t('lv.e.weak');if(/rate limit|too many/i.test(m))return t('lv.e.rate');return t('lv.e.gen');},
+ signIn(next,mode){mode=mode||'login';const up=mode==='signup';
+  const b=openModal(`<h2>${t(up?'lv.upH':'lv.inH')}</h2><p class="muted small" style="margin-top:-4px">${t(up?'lv.upP':'lv.inP')}</p>
+   <div class="billsw" role="group" style="margin:10px 0 6px"><button type="button" data-m="login" aria-pressed="${!up}">${t('lv.in')}</button><button type="button" data-m="signup" aria-pressed="${up}">${t('lv.up')}</button></div>
+   <form class="form" id="lvf" novalidate>
+    ${up?`<div class="full"><label for="lvN">${t('acc.name')}</label><input class="inp" id="lvN" autocomplete="given-name" maxlength="120"></div>`:''}
+    <div class="full"><label for="lvE">${t('acc.email')}</label><input class="inp" id="lvE" type="email" required autocomplete="email"></div>
+    <div class="full"><label for="lvP">${t('lv.pw')}</label><input class="inp" id="lvP" type="password" required minlength="8" autocomplete="${up?'new-password':'current-password'}">${up?`<p class="note" style="margin:4px 0 0">${t('lv.pwRule')}</p>`:''}</div>
+    ${up?`<label class="chk full"><input type="checkbox" id="lvC"><span>${t('lv.cgu')}</span></label><label class="chk full"><input type="checkbox" id="lvD"><span>${t('lv.digest')}</span></label>`
+        :`<p class="full small" style="margin:0"><button type="button" class="linkbtn" id="lvF">${t('lv.forgot')}</button></p>`}
+    <p class="full small" id="lvMsg" role="status" aria-live="polite" style="margin:0"></p>
+    <div class="macts full"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="submit" class="btn cta" id="lvGo">${t(up?'lv.up':'lv.in')}</button></div></form>`);
+  const msg=(s,bad)=>{const m=b.querySelector('#lvMsg');m.textContent=s;m.style.color=bad?'var(--danger,#B3261E)':'var(--muted)';};
+  b.querySelectorAll('[data-m]').forEach(x=>x.addEventListener('click',()=>{closeModal();this.signIn(next,x.dataset.m);}));
+  b.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>closeModal()));
+  const fg=b.querySelector('#lvF');if(fg)fg.addEventListener('click',async()=>{const em=b.querySelector('#lvE').value.trim();if(!em){msg(t('lv.needEmail'),1);return;}
+    const {error}=await this.sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});msg(error?this.err(error):t('lv.resetSent'),!!error);});
+  b.querySelector('#lvf').addEventListener('submit',async e=>{e.preventDefault();const go_=b.querySelector('#lvGo');
+    const em=b.querySelector('#lvE').value.trim(),pw=b.querySelector('#lvP').value;
+    if(!/^\S+@\S+\.\S+$/.test(em)){msg(t('lv.needEmail'),1);return;}if(pw.length<8){msg(t('lv.pwRule'),1);return;}
+    if(up&&!b.querySelector('#lvC').checked){msg(t('lv.needCgu'),1);return;}
+    go_.disabled=true;msg(t('lv.wait'));
+    try{
+     if(up){const name=b.querySelector('#lvN').value.trim(),dg=b.querySelector('#lvD').checked;
+       const ver=String(this.cfg.terms_version||'1');
+       const {data,error}=await this.sb.auth.signUp({email:em,password:pw,options:{data:{name,lang:LANG,ua:navigator.userAgent.slice(0,400),consents:[{kind:'terms_and_privacy',granted:true,version:ver},{kind:'digest_email',granted:dg,version:ver}]},emailRedirectTo:location.origin+location.pathname}});
+       if(error)throw error;
+       if(data.session){closeModal();await this.afterLogin(data.user,{next});}
+       else msg(t('lv.checkMail'));
+     }else{const {data,error}=await this.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;closeModal();await this.afterLogin(data.user,{next});}
+    }catch(err){msg(this.err(err),1);}finally{go_.disabled=false;}});
+ },
+ newPassword(){const b=openModal(`<h2>${t('lv.newPwH')}</h2><form class="form" id="npf"><div class="full"><label for="npP">${t('lv.pw')}</label><input class="inp" id="npP" type="password" minlength="8" required autocomplete="new-password"></div><p class="full small" id="npM" role="status"></p><div class="macts full"><button type="submit" class="btn cta">${t('lv.save')}</button></div></form>`);
+  b.querySelector('#npf').addEventListener('submit',async e=>{e.preventDefault();const pw=b.querySelector('#npP').value;if(pw.length<8){b.querySelector('#npM').textContent=t('lv.pwRule');return;}
+   const {error}=await this.sb.auth.updateUser({password:pw});if(error){b.querySelector('#npM').textContent=this.err(error);return;}closeModal();toast(t('lv.pwSaved'));});},
+ async signOut(){try{await this.sb.auth.signOut();}catch(e){}this.wipeLocal();toast(t('acc.outT'));go('recherche');},
+ wipeLocal(){Store.col=null;Store.mode='local';Store.cache={};Store.ts={};Store.persist();try{localStorage.removeItem('ench_fav');}catch(e){}
+  if(typeof FAV!=='undefined'){FAV.clear();favUI();}this.user=null;this.profile=null;document.documentElement.classList.remove('admin');renderNav();UX.refresh();},
+ accMenu(){const a=ACC();
+  if(!this.user){const m=openMenu($('#accBtn'),`<button type="button" data-a="in">${t('lv.in')}<small>${t('lv.inP')}</small></button><button type="button" data-a="up">${t('lv.up')}<small>${t('lv.upShort')}</small></button><hr><a href="#tarifs">${t('n3.pricing')}</a>`);
+   m.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{closeMenu();this.signIn(null,b.dataset.a==='up'?'signup':'login');}));return;}
+  const p=this.profile||{},prem=this.premium();
+  const m=openMenu($('#accBtn'),`<div class="mh">${esc(a.email)}<br><span style="font-weight:400">${prem?t('lv.premUntil',fdate(new Date(p.plan_until),{day:'numeric',month:'long',year:'numeric'})):t('pl.free')}</span></div>
+   <button type="button" data-a="sub">${t('lv.sub')}<small>${prem?t('lv.subD'):t('lv.goPremD')}</small></button>
+   <a href="#dossiers">${t('acc.alerts')}</a><button type="button" data-a="data">${t('acc.data')}<small>${t('lv.where')}</small></button>
+   ${this.isAdmin()?`<a href="#admin-live">${t('lv.adminLive')}</a>`:''}<hr><button type="button" data-a="out">${t('acc.out')}</button>`);
+  m.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.a;closeMenu();if(k==='sub')this.subscription();else if(k==='data')this.privacy();else if(k==='out')this.signOut();}));},
+ async subscription(){await this.refreshProfile();const prem=this.premium(),p=this.profile||{};
+  const [s,pay]=await Promise.all([this.sb.from('subscriptions').select('*').order('created_at',{ascending:false}).limit(1),this.sb.from('payments').select('created_at,amount,currency,status,provider').order('created_at',{ascending:false}).limit(12)]);
+  const sub=(s.data||[])[0],pays=pay.data||[];const active=sub&&['active','past_due'].includes(sub.status)&&!sub.cancel_requested_at;
+  const b=openModal(`<h2>${t('lv.sub')}</h2>
+   <div class="upbox"><div><b>${prem?'Premium':t('pl.free')}</b><span class="muted small">${prem?t('lv.premUntil',fdate(new Date(p.plan_until),{day:'numeric',month:'long',year:'numeric'}))+(p.billing?' · '+t(p.billing==='y'?'pr.yearly':'pr.monthly'):''):t('lv.freeD')}</span></div></div>
+   ${sub?`<p class="small muted">${t('lv.subVia',sub.provider==='paypal'?'PayPal':t('lv.card'))} · ${esc(t('lv.st.'+sub.status)||sub.status)}${sub.cancel_requested_at?' · '+t('lv.cancelAsked',fdate(new Date(sub.cancel_requested_at))):''}</p>`:''}
+   ${pays.length?`<h3 style="margin-top:14px">${t('lv.payments')}</h3><div class="tw2"><table class="tbl"><tbody>${pays.map(x=>`<tr><td>${fdate(new Date(x.created_at))}</td><td class="num">${esc(Number(x.amount).toFixed(2))} ${esc(x.currency||'')}</td><td>${esc(x.status||'')}</td></tr>`).join('')}</tbody></table></div>`:''}
+   <div class="macts">${active?`<button type="button" class="btn ghost" id="lvCancel">${t('lv.cancel')}</button>`:''}${prem?'':`<button type="button" class="btn cta" id="lvGoP">${t('pr.prem.cta')}</button>`}</div>`);
+  const gp=b.querySelector('#lvGoP');if(gp)gp.addEventListener('click',()=>{closeModal();this.checkout(Pricing.bill);});
+  const cc=b.querySelector('#lvCancel');if(cc)cc.addEventListener('click',async()=>{
+   if(cc.dataset.sure!=='1'){cc.dataset.sure='1';cc.textContent=t('lv.cancelSure');return;}
+   await this.sb.rpc('request_cancel');await this.consent([{kind:'subscription_cancel_request',granted:true,detail:{sub:sub.provider_sub_id}}]);
+   closeModal();const m2=openModal(`<h2>${t('lv.cancelH')}</h2><p>${t('lv.cancelP',p.plan_until?fdate(new Date(p.plan_until),{day:'numeric',month:'long',year:'numeric'}):'—')}</p>
+    ${sub.provider==='paypal'?`<p><a class="btn" href="https://www.paypal.com/myaccount/autopay/" target="_blank" rel="noopener">${t('lv.cancelPaypal')}</a></p><p class="note">${t('lv.cancelPaypalP')}</p>`:''}
+    <div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.close')}</button></div>`);});
+ },
+ async privacy(){const uid=this.user.id;
+  const [c,st]=await Promise.all([this.sb.from('consents').select('kind,granted,created_at').order('created_at',{ascending:false}).limit(50),this.sb.from('user_state').select('k',{count:'exact',head:true})]);
+  const b=openModal(`<h2>${t('gd.h')}</h2><p class="muted">${t('lv.gdP')}</p>
+   <div class="grid2" style="margin:12px 0"><div class="stat2"><p class="k">${t('gd.items')}</p><p class="v num">${st.count||0}</p><p class="s">${t('gd.dossiers',Object.keys(Store.cache).filter(k=>k.startsWith('dos-')).length)}</p></div><div class="stat2"><p class="k">${t('gd.where')}</p><p class="v" style="font-size:16px">${t('lv.where')}</p><p class="s"><a href="#confidentialite" data-close>${t('lv.policy')}</a></p></div></div>
+   <h3>${t('gd.consents')}</h3><ul class="logl">${(c.data||[]).map(x=>`<li><time>${fdt(new Date(x.created_at).getTime())}</time><span>${esc(t('lv.ck.'+x.kind)||x.kind)} · ${x.granted?t('lv.gr'):t('lv.ref')}</span></li>`).join('')||`<li><span class="note">—</span></li>`}</ul>
+   <div class="macts"><button type="button" class="btn ghost" id="gdDel">${t('lv.delAcc')}</button><button type="button" class="btn" id="gdExp">${t('gd.exp')}</button></div><p class="note" id="gdMsg" role="status"></p>`);
+  b.querySelector('#gdExp').addEventListener('click',async()=>{const q=n=>this.sb.from(n).select('*');
+   const [pr,us,cs,sb_,pm,ld,fl]=await Promise.all([q('profiles'),q('user_state'),q('consents'),q('subscriptions'),q('payments'),q('leads'),this.listVault()]);
+   const out={exported_at:new Date().toISOString(),profile:pr.data,app_data:us.data,consents:cs.data,subscriptions:sb_.data,payments:(pm.data||[]).map(({raw,...x})=>x),requests:ld.data,vault_files:fl};
+   const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='encheres-immo-mes-donnees.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast(t('x3.saved'));});
+  b.querySelector('#gdDel').addEventListener('click',async()=>{const d_=b.querySelector('#gdDel');if(d_.dataset.sure!=='1'){d_.dataset.sure='1';d_.textContent=t('lv.delSure');d_.classList.remove('ghost');return;}
+   d_.disabled=true;b.querySelector('#gdMsg').textContent=t('lv.wait');
+   try{const files=await this.listVault();if(files.length)await this.sb.storage.from('vault').remove(files);
+    const {error}=await this.sb.rpc('delete_my_account');if(error)throw error;
+    try{await this.sb.auth.signOut({scope:'local'});}catch(e){}closeModal();this.wipeLocal();toast(t('lv.deleted'));go('recherche');
+   }catch(e){b.querySelector('#gdMsg').textContent=t('lv.e.gen');d_.disabled=false;}});
+ },
+ async listVault(){if(!this.user)return [];const uid=this.user.id,out=[];
+  const top=await this.sb.storage.from('vault').list(uid,{limit:1000});
+  for(const f of top.data||[]){if(f.id)out.push(uid+'/'+f.name);else{const sub=await this.sb.storage.from('vault').list(uid+'/'+f.name,{limit:1000});(sub.data||[]).forEach(g=>out.push(uid+'/'+f.name+'/'+g.name));}}
+  return out;},
+ async upload(d,k,file){if(file.size>20*1024*1024){toast(t('lv.tooBig'));return null;}
+  const safe=file.name.normalize('NFKD').replace(/[^\w.\-]+/g,'_').slice(-80);const path=`${this.user.id}/${d.lid}/${k}-${Date.now()}-${safe}`;
+  const {error}=await this.sb.storage.from('vault').upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});
+  if(error){toast(t('lv.upErr'));console.warn(error.message);return null;}return path;},
+ async openDoc(path){const {data,error}=await this.sb.storage.from('vault').createSignedUrl(path,300);if(error||!data){toast(t('lv.e.gen'));return;}window.open(data.signedUrl,'_blank','noopener');},
+ async checkout(bill,after){needAccount(async()=>{await this.loadCfg();await this.refreshProfile();
+  if(this.premium()){toast(t('lv.premOn'));return;}
+  if(this.cfg.payments_enabled!==true){const b=openModal(`<p class="eyebrow">Premium</p><h2>${t('lv.soonH')}</h2><p class="muted">${t('lv.soonP')}</p>
+     <label class="chk" style="margin-top:10px"><input type="checkbox" id="wlC"><span>${t('lv.wlConsent')}</span></label>
+     <div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.close')}</button><button type="button" class="btn cta" id="wlGo">${t('lv.wl')}</button></div><p class="note" id="wlM" role="status"></p>`);
+   b.querySelector('#wlGo').addEventListener('click',async()=>{if(!b.querySelector('#wlC').checked){b.querySelector('#wlM').textContent=t('lv.needConsent');return;}
+     const c=await this.consent([{kind:'premium_launch_email',granted:true}]);const {error}=await this.sb.from('leads').insert({kind:'premium_waitlist',payload:{billing:bill,lang:LANG},consent_id:(c[0]||{}).id||null});
+     b.querySelector('#wlM').textContent=error?t('lv.e.gen'):t('lv.wlOk');if(!error)b.querySelector('#wlGo').disabled=true;});return;}
+  this.payModal(bill||'y');});},
+ payModal(bill){const pr=this.cfg.prices||{m:14,y:108,currency:'EUR'},card=this.cfg.card_enabled===true;
+  const b=openModal(`<p class="eyebrow">Premium</p><h2>${t('lv.payH')}</h2>
+   <div class="billsw" role="group"><button type="button" data-b="m" aria-pressed="${bill==='m'}">${t('pr.monthly')} · ${eurP(+pr.m)}</button><button type="button" data-b="y" aria-pressed="${bill==='y'}">${t('pr.yearly')} · ${eurP(+pr.y)}</button></div>
+   <p class="small muted" id="pyS"></p>
+   <label class="chk"><input type="checkbox" id="pyC"><span>${t('lv.cgv')}</span></label>
+   <label class="chk"><input type="checkbox" id="pyW"><span>${t('lv.withdraw')}</span></label>
+   <div class="macts" style="flex-wrap:wrap"><button type="button" class="btn ghost" id="pyCard">${t('lv.card')}${card?'':` <small>(${t('lv.viaPaypal')})</small>`}</button><button type="button" class="btn cta" id="pyPP">${t('lv.paypal')}</button></div>
+   <p class="note" id="pyM" role="status">${t('lv.secure')}</p>`);
+  const sum=()=>{b.querySelector('#pyS').textContent=bill==='y'?t('lv.sumY',eurP(+pr.y),eurP(+pr.y/12)):t('lv.sumM',eurP(+pr.m));};sum();
+  b.querySelectorAll('[data-b]').forEach(x=>x.addEventListener('click',()=>{bill=x.dataset.b;b.querySelectorAll('[data-b]').forEach(y=>y.setAttribute('aria-pressed',y===x));sum();}));
+  const go_=async provider=>{const M=b.querySelector('#pyM');
+   if(!b.querySelector('#pyC').checked||!b.querySelector('#pyW').checked){M.textContent=t('lv.needBoth');return;}
+   b.querySelectorAll('.macts .btn').forEach(x=>x.disabled=true);M.textContent=t('lv.wait');
+   try{const ver=String(this.cfg.terms_version||'1');
+    const {data:intent,error}=await this.sb.from('checkout_intents').insert({provider,billing:bill,terms_version:ver,withdrawal_ack:true}).select('id,amount,currency').single();if(error)throw error;
+    await this.consent([{kind:'cgv_accept',granted:true,version:ver,detail:{intent:intent.id,billing:bill}},{kind:'immediate_start_withdrawal_ack',granted:true,version:ver,detail:{intent:intent.id}}]);
+    if(provider==='stripe'){const {data,error:e2}=await this.sb.functions.invoke('stripe-checkout',{body:{intent_id:intent.id,return_url:location.href}});if(e2||!data||!data.url)throw e2||new Error('card');location.href=data.url;return;}
+    location.href=this.paypalUrl(intent,bill);
+   }catch(e){console.warn(e);M.textContent=t('lv.e.gen');b.querySelectorAll('.macts .btn').forEach(x=>x.disabled=false);}};
+  b.querySelector('#pyPP').addEventListener('click',()=>go_('paypal'));b.querySelector('#pyCard').addEventListener('click',()=>go_(card?'stripe':'paypal'));},
+ paypalUrl(intent,bill){const c=this.cfg.paypal||{},base=c.sandbox?'https://www.sandbox.paypal.com/cgi-bin/webscr':'https://www.paypal.com/cgi-bin/webscr',ret=location.origin+location.pathname;
+  const q=new URLSearchParams({cmd:'_xclick-subscriptions',business:c.business,item_name:bill==='y'?'Enchères Immo Premium (annuel)':'Enchères Immo Premium (mensuel)',item_number:'premium-'+bill,
+   a3:Number(intent.amount).toFixed(2),p3:'1',t3:bill==='y'?'Y':'M',src:'1',sra:'1',no_note:'1',no_shipping:'1',currency_code:intent.currency||'EUR',custom:intent.id,
+   notify_url:this.URL+'/functions/v1/paypal-ipn',return:ret+'#merci',cancel_return:ret+'#tarifs',rm:'1',lc:LANG==='fr'?'FR':LANG==='tr'?'TR':'GB',charset:'utf-8'});
+  return base+'?'+q.toString();},
+ hash(){if(location.hash==='#merci'){history.replaceState(null,'','#dossiers');route();this.thanks();}},
+ thanks(){const b=openModal(`<p class="eyebrow">Premium</p><h2>${t('lv.thxH')}</h2><p id="thP" class="muted">${t('lv.thxWait')}</p><div class="macts"><a class="btn cta" href="#dossiers" data-close id="thGo" hidden>${t('lv.thxGo')}</a></div>`);
+  let n=0;const tick=async()=>{if(!document.body.contains(b))return;await this.refreshProfile();
+   if(this.premium()){b.querySelector('#thP').textContent=t('lv.thxOk',fdate(new Date(this.profile.plan_until),{day:'numeric',month:'long',year:'numeric'}));b.querySelector('#thGo').hidden=false;renderNav();UX.refresh();return;}
+   if(++n>30){b.querySelector('#thP').textContent=t('lv.thxLate');return;}setTimeout(tick,4000);};
+  if(this.user)tick();else b.querySelector('#thP').textContent=t('lv.thxLogin');},
+ async ccv(d){const st_=$('#ccvSt'),out=$('#ccvOut'),f=$('#ccvF').files[0];let text=$('#ccvT').value.trim();
+  if(this.cfg.ai_enabled!==true){st_.textContent=t('lv.aiSoon');return;}
+  try{if(f){st_.textContent=t('ccv.reading');text=await CCV.pdfText(f);}
+   if(!text||text.length<200){st_.textContent=t('ccv.short');return;}
+   st_.textContent=t('ccv.thinking');
+   const {data,error}=await this.sb.functions.invoke('ccv-summary',{body:{text:text.slice(0,180000),lang:LANG}});
+   if(error||!data||!data.summary){st_.textContent=t('ccv.err');return;}
+   d.ccv={summary:data.summary,ts:nowMs(),chars:text.length};logTo(d,t('lg.ccv'));Dossier.save(d);st_.textContent='';
+   out.innerHTML=`<p class="legal">${t('ccv.legal')}</p><div class="aiout"></div><p class="note">${fdt(d.ccv.ts)}</p>`;out.querySelector('.aiout').textContent=data.summary;
+  }catch(e){st_.textContent=t('ccv.err');}},
+ sendFeedback(f){Promise.resolve(this.sb.from('feedback').insert({page:String(f.page||'').slice(0,200),message:(`[${f.type}] `+(f.email?`<${f.email}> `:'')+f.msg).slice(0,5000),screenshot:f.shot&&f.shot.length<1500000?f.shot:null,lang:LANG,user_id:this.user?this.user.id:null})).then(r=>{if(r&&r.error)console.warn(r.error.message);});},
+ async adminView(){const box=$('#adBody');if(!this.isAdmin()){box.innerHTML=`<p class="muted">${t('lv.adminOnly')}</p>`;return;}
+  box.innerHTML=`<p class="muted">${t('lv.wait')}</p>`;try{await this.loadCfg();
+  const q=(n,s,o)=>this.sb.from(n).select(s||'*',o).order('created_at',{ascending:false}).limit(25);
+  const [pr,pc,pm,sb_,ld,fb]=await Promise.all([q('profiles','email,name,plan,plan_until,created_at,last_seen_at'),this.sb.from('profiles').select('id',{count:'exact',head:true}),q('payments','created_at,amount,currency,status,provider,payer_email,kind'),q('subscriptions','created_at,provider,billing,status,current_period_end,cancel_requested_at'),q('leads','created_at,kind,payload'),q('feedback','created_at,page,message,lang')]);
+  const T=(h,rows)=>rows.length?`<div class="tw2"><table class="tbl"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c==null?'':String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p class="note">—</p>`;
+  const d_=x=>x?new Date(x).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'';const c=this.cfg;
+  const prem=(pr.data||[]).filter(p=>p.plan==='premium'&&(!p.plan_until||new Date(p.plan_until)>new Date())).length;
+  box.innerHTML=`<p class="note" style="margin-top:0">${t('lv.adminNote')}</p>
+   <div class="grid3"><div class="stat2"><p class="k">Accounts</p><p class="v num">${pc.count||0}</p><p class="s">${prem} Premium (latest 25)</p></div><div class="stat2"><p class="k">Payments switch</p><p class="v" style="font-size:18px">${c.payments_enabled===true?'ON':'OFF'}</p><p class="s">app_config.payments_enabled</p></div><div class="stat2"><p class="k">Card / AI / e-mail</p><p class="v" style="font-size:18px">${[c.card_enabled,c.ai_enabled,c.email_enabled].map(v=>v===true?'on':'off').join(' · ')}</p><p class="s">PayPal → ${esc((c.paypal||{}).business||'—')}${(c.paypal||{}).sandbox?' (sandbox)':''}</p></div></div>
+   <h3 style="margin-top:18px">Latest accounts</h3>${T(['Created','E-mail','Name','Plan','Until','Last seen'],(pr.data||[]).map(p=>[d_(p.created_at),p.email,p.name,p.plan,d_(p.plan_until),d_(p.last_seen_at)]))}
+   <h3 style="margin-top:18px">Payments</h3>${T(['Date','Provider','Kind','Amount','Status','Payer'],(pm.data||[]).map(p=>[d_(p.created_at),p.provider,p.kind,Number(p.amount).toFixed(2)+' '+(p.currency||''),p.status,p.payer_email]))}
+   <h3 style="margin-top:18px">Subscriptions</h3>${T(['Created','Provider','Billing','Status','Paid until','Cancel asked'],(sb_.data||[]).map(s=>[d_(s.created_at),s.provider,s.billing,s.status,d_(s.current_period_end),d_(s.cancel_requested_at)]))}
+   <h3 style="margin-top:18px">Requests (waitlist, callbacks)</h3>${T(['Date','Kind','Detail'],(ld.data||[]).map(l=>[d_(l.created_at),l.kind,JSON.stringify(l.payload||{})]))}
+   <h3 style="margin-top:18px">Feedback</h3>${T(['Date','Page','Message','Lang'],(fb.data||[]).map(f=>[d_(f.created_at),f.page,f.message,f.lang]))}`;}catch(e){console.warn(e);box.innerHTML=`<p class="muted">${t('lv.e.gen')}</p>`;}}
+};
+window.ENCH_LIVE=LIVE;
 
 
 })();
