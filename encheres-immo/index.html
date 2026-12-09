@@ -3760,12 +3760,13 @@ const Partner={render(){const box=$('#v-partenaire');const jobs=Store.get('jobs'
     <div class="card"><h3>${t('pt.sponsor')}</h3><p>${t('pt.sponsorP')}</p><label class="chk" style="margin-top:10px"><input type="checkbox" id="ptSp"${sp?' checked':''}><span>${t('pt.sponsorOn')}</span></label><p class="note" style="margin-top:6px">${t('pt.sponsorNote')}</p></div></div>
    <h2 style="margin-top:22px">${t('pt.catalog')}</h2><div class="tw2"><table class="tbl"><thead><tr><th>${t('pt.c.svc')}</th><th>${t('pt.c.stage')}</th><th>${t('pt.c.price')}</th><th>${t('pt.c.take')}</th><th>${t('pt.c.note')}</th></tr></thead><tbody>${SVCS.map(([k,p,tk])=>`<tr><td><b>${t('svc.'+k)}</b></td><td>${t('svc.'+k+'.st')}</td><td>${p}</td><td>${tk==='hoguet'||tk==='orias'?'—':tk}</td><td class="small">${t('svc.'+k+'.c')}</td></tr>`).join('')}</tbody></table></div>`;
   $('#ptSp').addEventListener('change',e=>{Store.set('sponsor',e.target.checked);toast(e.target.checked?t('pt.spOn'):t('pt.spOff'));});return t('pt.h');}};
-const PRICE={m:29,y:228};
+const PRICE={m:9,y:90};
+const eurP=v=>Number.isInteger(v)?eur(v):(LANG==='en'?'€'+nf(v,{minimumFractionDigits:2,maximumFractionDigits:2}):nf(v,{minimumFractionDigits:2,maximumFractionDigits:2})+' €');
 const Upgrade={
   activate(after){needAccount(()=>{const b=openModal(`<h2>${t('pl.goPro')}</h2><p>${t('pr.confirm')}</p><div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="button" class="btn cta" id="prOk">${t('pr.activate')}</button></div>`);
     b.querySelector('#prOk').addEventListener('click',()=>{setAcc({plan:'pro',bill:Pricing.bill});closeModal();renderNav();UX.refresh();toast(t('acc.nowPro'));if(after)after();else if(location.hash==='#tarifs')Pricing.render();});});},
   ask(why,after){const b=openModal(`<p class="eyebrow">${t('up.eyebrow')}</p><h2>${t('up.'+why)}</h2><p class="muted">${t('up.'+why+'.p')}</p>
-     <div class="upbox"><div><b>${t('pr.prem')}</b><span class="muted small">${t('up.price',eur(PRICE.m),eur(Math.round(PRICE.y/12)))}</span></div></div>
+     <div class="upbox"><div><b>${t('pr.prem')}</b><span class="muted small">${t('up.price',eur(PRICE.m),eurP(PRICE.y/12))}</span></div></div>
      <div class="macts"><a class="btn ghost" href="#tarifs" data-close>${t('up.see')}</a><button type="button" class="btn cta" id="upGo">${t('pr.activate')}</button></div>`);
     b.querySelector('#upGo').addEventListener('click',()=>{closeModal();this.activate(after);});}
 };
@@ -3780,7 +3781,7 @@ const Pricing={bill:'y',
       <ul class="pl">${ARR('pr.free.f').map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
       <a class="btn ghost" href="#recherche">${pro?t('pr.free.back'):t('pr.free.cta')}</a></div>
     <div class="plan hl"><span class="tag2 rev">${t('pr.prem.tag')}</span><h3>${t('pr.prem')}</h3>
-      <div class="pr"><span class="amt num">${eur(y?Math.round(PRICE.y/12):PRICE.m)}</span><span class="per">${t('pr.perMonth')}</span></div>
+      <div class="pr"><span class="amt num">${eurP(y?PRICE.y/12:PRICE.m)}</span><span class="per">${t('pr.perMonth')}</span></div>
       <p class="muted small pnote">${y?t('pr.prem.dy',eur(PRICE.y),eur(PRICE.m*12)):t('pr.prem.dm')}</p>
       <ul class="pl">${ARR('pr.prem.f').map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
       <button type="button" class="btn ${pro?'ghost':'cta'}" id="prPro"${pro?' disabled':''}>${pro?t('pr.pro.on'):t('pr.prem.cta')}</button></div>
@@ -3918,7 +3919,7 @@ journey:[
  ['9 · Value creation','Turn the purchase into rent or resale margin','Works estimate, rent path (bail mobilité, furnished, manager) or resale path, planned vs actual','Quotes, lease / management mandate, sales mandate','Artisans, architect, diagnostiqueur, manager, agent, notaire','Lead fees / commission on booked jobs','Services booked / win, take rate, margin variance']],
 revenue:[
  ['Buyer — Freemium','Search, map, table, calendar; 5 syntheses / week; 1 alert + weekly digest; 1 active dossier with deadlines; last 20 results; guide, game, simulator','€0','0–3','Acquisition; GDPR consent for the digest; enough value to open a first dossier'],
- ['Buyer — Premium','Unlimited syntheses, alerts (daily) and dossiers; team sharing with lawyer / broker; AI summary of the CCV; full past results; cost-sheet export','€29 / month, or €228 / year (€19 / month) — hypothesis','0–9','Consumer law: clear cancellation (“résiliation en 3 clics”), no auto-renewal surprise on annual; AI summary framed as information, “à faire valider par votre avocat”; past results need a data source other than Licitor'],
+ ['Buyer — Premium','Unlimited syntheses, alerts (daily) and dossiers; team sharing with lawyer / broker; AI summary of the CCV; full past results; cost-sheet export','€9 / month, or €90 / year (€7.50 / month, 2 months free) — hypothesis','0–9','Consumer law: clear cancellation (“résiliation en 3 clics”), no auto-renewal surprise on annual; AI summary framed as information, “à faire valider par votre avocat”; past results need a data source other than Licitor'],
  ['Lawyers','Profile, hearing calendar, mandate inbox, e-signature, dossier back-office','€149 HT / month flat','4–7','RIN 19.4.2: flat contribution to running costs only; no commission, no price per client or mandate, no fee sharing'],
  ['Credit brokers (IOBSP)','Consented callback leads','€60–120 per transmitted lead (hypothesis)','3','R519-2 CMF: exempt “indicateur” only if we just pass contact details; transmitting project data ⇒ register as MIOBSP (ORIAS)'],
  ['Insurers (PNO)','Referral to partner insurer','€20–40 per contract (hypothesis)','8','Insurance intermediation rules (ORIAS IAS) — start with unpaid links until checked'],
@@ -3926,14 +3927,14 @@ revenue:[
  ['Funds & marchands de biens','B2B data / API: listings, syntheses, aggregated results','from €490 HT / month','—','Only data we have rights to redistribute; aggregates for Licitor-derived stats'],
  ['Sponsored placements','Labelled slots in guide, digest, dossier stages','€300–900 HT / month per slot','0–9','Always labelled “Sponsorisé”; never inside the risk synthesis or the verdict']],
 unit:[
- ['Premium subscription','35 % of file openers × €149.60 blended (70 % monthly × 4 months × €29; 30 % annual €228)','52.36'],
+ ['Premium subscription','35 % of file openers × €52.20 blended (70 % monthly × 4 months × €9; 30 % annual €90)','18.27'],
  ['Broker lead','€90 × 25 % consented callbacks','22.50'],
  ['Visit companion','€149 × 8 % booked × 20 % take','2.38'],
  ['Post-win services','€210 per won dossier × 15 % win rate','31.50'],
- ['Revenue per opened dossier','','108.74'],
+ ['Revenue per opened dossier','','74.65'],
  ['Variable costs','AI summary, e-signature, payments, support','−12.00'],
  ['Acquisition cost (target)','SEO, content, lawyer channel','−35.00'],
- ['Contribution per opened dossier','','61.74']],
+ ['Contribution per opened dossier','','27.65']],
 postwin:[['Works quotes','3 × €30','90'],['Diagnostics','1 × €25','25'],['Energy set-up','1 × €20','20'],['Property manager','15 % of first-year fees (€756) × 40 %','45'],['PNO (if allowed)','€30','30']],
 kpis:[['Digest recipients (weekly)',4000,''],['Alert → listing click','18 %',720],['Dossier opened',600,''],['Visit attended','35 %',210],['Mandate signed','40 %',84],['Bid placed','85 %',71],['Won','20 %',14],['Partner services booked','60 % of wins + pre-win',40]],
 risks:{
@@ -3981,7 +3982,7 @@ const Admin={render(tab){tab=tab||'kpi';const box=$('#v-admin');const tabs=['kpi
     const top=BP.kpis[0][1];
     B.innerHTML=`${en}<h2 style="margin-top:0">KPI tree</h2><p class="muted">North star: <b>dossiers that reach the keys</b>. Monthly targets for the Paris + petite couronne MVP at month 6 (hypotheses), next to what this browser has recorded.</p>
      <div class="tree" style="margin-top:12px">${BP.kpis.map(([k,c,n],i)=>{const v=typeof c==='number'?c:n;const w=Math.max(2,Math.round((typeof v==='number'?v:0)/top*100));return `${i?`<div class="cv">↓ ${typeof c==='string'?c:''}</div>`:''}<div class="tn"><span><b>${k}</b></span><span class="num">${typeof v==='number'?nf(v):v} <span class="faint small">· live ${live[i]===''?'—':live[i]}</span></span><div class="bar2"><i style="width:${w}%"></i></div></div>`;}).join('')}</div>
-     <div class="grid3" style="margin-top:16px"><div class="stat2"><p class="k">Lawyer MRR</p><p class="v num">€5,960</p><p class="s">40 lawyers × €149 HT</p></div><div class="stat2"><p class="k">Partner take rate</p><p class="v num">12–18 %</p><p class="s">commissions ÷ partner GMV</p></div><div class="stat2"><p class="k">Premium subscribers</p><p class="v num">400</p><p class="s">× ~€26 blended = €10,400 MRR</p></div></div>
+     <div class="grid3" style="margin-top:16px"><div class="stat2"><p class="k">Lawyer MRR</p><p class="v num">€5,960</p><p class="s">40 lawyers × €149 HT</p></div><div class="stat2"><p class="k">Partner take rate</p><p class="v num">12–18 %</p><p class="s">commissions ÷ partner GMV</p></div><div class="stat2"><p class="k">Premium subscribers</p><p class="v num">400</p><p class="s">× ~€8.55 blended = €3,420 MRR</p></div></div>
      <h3 style="margin-top:18px">Guardrail metrics</h3><ul class="muted"><li>Share of estimates shown with range + source: 100 %</li><li>Handoffs with a logged consent: 100 %</li><li>Verdict accuracy: hammer price inside P25–P75 for ≥ 50 % of sales (calibration)</li><li>Lawyer NPS and mandate-to-bid conversion</li></ul>`;}
   else if(tab==='revenue'){const tot=BP.unit;B.innerHTML=`${en}<h2 style="margin-top:0">Revenue streams</h2>${T_(['Who pays','For what','How much','Journey stage','Compliance note'],BP.revenue.map(r=>r.map(esc)))}
      <h2>Unit economics — one opened dossier</h2><p class="muted">Paris + petite couronne, hypotheses to test in the pilot.</p>${T_(['Line','Assumption','€'],tot.map((r,i)=>[i===4||i===7?`<b>${esc(r[0])}</b>`:esc(r[0]),esc(r[1]),`<span class="num${i===4||i===7?'" style="font-weight:600':''}">${r[2]}</span>`]))}
