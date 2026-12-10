@@ -1086,6 +1086,39 @@ mark.blank{background:var(--coral-soft);color:var(--ink);padding:1px 6px;border-
 .legalpg ul{padding-left:20px}
 .chk a,.legalpg a{color:var(--accent)}
 .side .docrow{flex-wrap:wrap;row-gap:8px}.side .docrow>div:first-child{flex:1 1 160px;min-width:0}.side .docrow .da{flex-wrap:wrap}
+/* CRM */
+.crmhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.crmk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.crmk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.crmk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crmk .v{font-size:24px!important}
+.crmch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+@media (max-width:800px){.crmch{grid-template-columns:minmax(0,1fr)}}
+.crmch>div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.crmch h4{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--muted)}
+.cbars{display:flex;align-items:flex-end;gap:6px;height:120px;padding-bottom:18px}
+.cbc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative;min-width:0}
+.cbc i{display:block;width:100%;max-width:26px;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:2px}
+.cbc i.rv{background:var(--mint)}
+.cbc .cbv{font-size:11px;color:var(--muted);margin-bottom:2px}
+.cbc .cbl{position:absolute;bottom:-18px;font-size:10.5px;color:var(--faint);white-space:nowrap}
+.crmbar{display:flex;flex-direction:column;gap:10px;margin:6px 0 10px}
+.crmtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.crmtools #crmQ{flex:1 1 240px;max-width:380px}
+.crmtools select{width:auto}
+.crmt tbody tr[data-u]{cursor:pointer}
+.crmt tbody tr[data-u]:hover,.crmt tbody tr[data-u]:focus-visible{background:var(--accent-soft);outline:none}
+.crmt td.r,.crmt th.r{text-align:right}
+.crmt .due{color:var(--danger,#B3261E);font-weight:600}
+.crmb{display:inline-flex;height:24px;align-items:center;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.crmb.ok{background:var(--mint-bg);color:var(--mint-ink)}
+.crmb.warn{background:var(--coral-soft);color:var(--ink)}
+.crmb.bad{background:#FBE4E2;color:#8A1C12}
+.crmf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;margin-top:8px}
+.crmf .k{margin:0;font-size:12px;color:var(--muted)}.crmf .v{margin:2px 0 0;font-weight:500}
+@media (max-width:600px){.crmf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#adBody .tw2{overflow-x:auto}.crmt{font-size:14px}.crmt td,.crmt th{padding:10px 10px}.crmt td:first-child{min-width:210px}
 </style>
 
 <header class="bar">
@@ -2371,6 +2404,7 @@ X3({
  'lv.premOnBtn':['Vous êtes Premium','You’re on Premium','Premium’dasınız'],
  'lv.gr':['accepté','given','verildi'],'lv.ref':['refusé','declined','reddedildi'],
  'lv.teamSoon':['Le partage d’équipe ouvre bientôt.','Team sharing is coming soon.','Ekip paylaşımı yakında.'],
+ 'ad.t.crm':['CRM','CRM','CRM'],
  'ad.t.live':['Données réelles','Live data','Canlı veriler']
 });
 
@@ -3287,7 +3321,7 @@ function onShow(v,h){
     case 'avocat':return Lawyer.render();
     case 'courtier':return Broker.render();
     case 'partenaire':return Partner.render();
-    case 'admin':return Admin.render(h==='blueprint'?'journey':'kpi');
+    case 'admin':return Admin.render(h==='blueprint'?'journey':(LIVE.on&&LIVE.isAdmin()?'crm':'kpi'));
     case 'seo':return SEO.index();
     case 'past':return t('n3.results');
     case 'model':return t('nav.model');
@@ -4059,13 +4093,14 @@ ia:[
  ['Global','Account menu (sign-in, plan, alerts, my data), role switcher, FR / EN / TR, footer directory of SEO pages, feedback button']],
 moved:[['Upcoming auctions','Rechercher (+ table view, alerts, verdicts)'],['Calendar','Calendrier (+ my deadlines, .ics)'],['Past results + Price estimates','Résultats, two sub-tabs'],['Costs & guide','Guide › Frais & stratégie, Lexique'],['70 bd Vincent Auriol','Guide › Étude de cas + example dossier'],['Detail drawer','+ Synthèse, “Ouvrir mon dossier”']]
 };
-const Admin={render(tab){tab=tab||'kpi';const box=$('#v-admin');const tabs=['kpi','revenue','journey','ia','risks','brand','data','feedback'].concat(LIVE.on&&LIVE.isAdmin()?['live']:[]);
+const Admin={render(tab){tab=tab||'kpi';const box=$('#v-admin');const tabs=(LIVE.on&&LIVE.isAdmin()?['crm']:[]).concat(['kpi','revenue','journey','ia','risks','brand','data','feedback']).concat(LIVE.on&&LIVE.isAdmin()?['live']:[]);
   box.innerHTML=`<div class="pagehead"><div><p class="eyebrow">${t('ad.eyebrow')}</p><h1>${t('ad.h')}</h1><p class="lede">${t('ad.lede')}</p></div></div>
    <div class="bo"><nav class="bonav">${tabs.map(k=>`<button type="button" data-at="${k}" aria-pressed="${k===tab}">${t('ad.t.'+k)}</button>`).join('')}</nav><div id="adBody" class="bp"></div></div>`;
   box.querySelectorAll('[data-at]').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#admin-'+b.dataset.at);this.render(b.dataset.at);}));
   const B=$('#adBody'),T_=(head,rows,cls)=>`<div class="tw2"><table class="tbl ${cls||''}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   const en=`<p class="note" style="margin-top:0">${t('ad.en')}</p>`;
   if(tab==='live'){LIVE.adminView();return t('ad.t.live');}
+  if(tab==='crm'){CRM.render();return 'CRM';}
   if(tab==='kpi'){const A=Dossier.all(),al=Store.get('alerts',[]),live=[al.length,'',A.length,A.filter(d=>d.done&&d.done[2]).length,A.filter(d=>d.lawyer&&d.lawyer.signed).length,A.filter(d=>d.hearing&&d.hearing.status!=='pending').length,A.filter(d=>d.hearing&&d.hearing.status==='won').length,(Store.get('jobs',[])).length];
     const top=BP.kpis[0][1];
     B.innerHTML=`${en}<h2 style="margin-top:0">KPI tree</h2><p class="muted">North star: <b>dossiers that reach the keys</b>. Monthly targets for the Paris + petite couronne MVP at month 6 (hypotheses), next to what this browser has recorded.</p>
@@ -4321,7 +4356,7 @@ var LIVE={on:false,sb:null,user:null,profile:null,cfg:{},
   const m=openMenu($('#accBtn'),`<div class="mh">${esc(a.email)}<br><span style="font-weight:400">${prem?t('lv.premUntil',fdate(new Date(p.plan_until),{day:'numeric',month:'long',year:'numeric'})):t('pl.free')}</span></div>
    <button type="button" data-a="sub">${t('lv.sub')}<small>${prem?t('lv.subD'):t('lv.goPremD')}</small></button>
    <a href="#dossiers">${t('acc.alerts')}</a><button type="button" data-a="data">${t('acc.data')}<small>${t('lv.where')}</small></button>
-   ${this.isAdmin()?`<a href="#admin-live">${t('lv.adminLive')}</a>`:''}<hr><button type="button" data-a="out">${t('acc.out')}</button>`);
+   ${this.isAdmin()?`<a href="#admin-crm">CRM</a>`:''}<hr><button type="button" data-a="out">${t('acc.out')}</button>`);
   m.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.a;closeMenu();if(k==='sub')this.subscription();else if(k==='data')this.privacy();else if(k==='out')this.signOut();}));},
  async subscription(){await this.refreshProfile();const prem=this.premium(),p=this.profile||{};
   const [s,pay]=await Promise.all([this.sb.from('subscriptions').select('*').order('created_at',{ascending:false}).limit(1),this.sb.from('payments').select('created_at,amount,currency,status,provider').order('created_at',{ascending:false}).limit(12)]);
@@ -4432,6 +4467,119 @@ var LIVE={on:false,sb:null,user:null,profile:null,cfg:{},
    <h3 style="margin-top:18px">Feedback</h3>${T(['Date','Page','Message','Lang'],(fb.data||[]).map(f=>[d_(f.created_at),f.page,f.message,f.lang]))}`;}catch(e){console.warn(e);box.innerHTML=`<p class="muted">${t('lv.e.gen')}</p>`;}}
 };
 window.ENCH_LIVE=LIVE;
+
+/* ================= CRM (admin only, live site): customers, subscriptions, payments, requests ================= */
+const CRM={tab:'customers',seg:'all',q:'',sort:'new',data:null,
+ day:864e5,
+ money(v){return eurP(Math.round(v*100)/100);},
+ d(x){return x?new Date(x).toLocaleDateString(LANG==='en'?'en-GB':LANG==='tr'?'tr-TR':'fr-FR',{day:'numeric',month:'short',year:'numeric'}):'—';},
+ ago(x){if(!x)return '—';const s=(Date.now()-new Date(x))/1000;if(s<3600)return Math.max(1,Math.round(s/60))+' min';if(s<86400)return Math.round(s/3600)+' h';return Math.round(s/86400)+' d';},
+ async load(){const sb=LIVE.sb,L=5000;
+  const q=(n,s)=>sb.from(n).select(s||'*').order('created_at',{ascending:false}).limit(L);
+  const r=await Promise.all([q('profiles','id,email,name,lang,plan,plan_until,billing,is_admin,created_at,last_seen_at'),q('subscriptions'),q('payments','id,user_id,provider,txn_id,kind,status,amount,currency,payer_email,created_at'),q('leads'),q('feedback','id,user_id,page,message,lang,created_at'),q('consents','user_id,kind,granted,created_at'),sb.from('crm_customers').select('*'),q('crm_notes'),sb.rpc('admin_usage')]);
+  const bad=r.slice(0,8).find(x=>x.error);if(bad)throw bad.error;if(r[8].error)console.warn('usage',r[8].error.message);
+  const [pr,sub,pay,ld,fb,cs,cc,nt,us]=r.map(x=>x.data||[]);
+  this.data=this.shape({pr,sub,pay,ld,fb,cs,cc,nt,us});return this.data;},
+ shape(R){const now=Date.now(),by=(a,k)=>{const m={};a.forEach(x=>{(m[x[k]]=m[x[k]]||[]).push(x);});return m;};
+  const S=by(R.sub,'user_id'),P=by(R.pay,'user_id'),Ld=by(R.ld,'user_id'),F=by(R.fb,'user_id'),C=by(R.cs,'user_id'),N=by(R.nt,'user_id');
+  const U={};R.us.forEach(u=>U[u.user_id]=u);const CC={};R.cc.forEach(c=>CC[c.user_id]=c);
+  const pr=LIVE.cfg.prices||{m:14,y:108};
+  const paid=x=>['Completed','paid'].includes(x.status);
+  const cust=R.pr.map(p=>{const subs=S[p.id]||[],sub=subs[0]||null,pays=P[p.id]||[],until=p.plan_until?new Date(p.plan_until).getTime():0;
+   const prem=p.plan==='premium'&&(!until||until>now);
+   const revenue=pays.filter(paid).reduce((s,x)=>s+Number(x.amount||0),0)-pays.filter(x=>x.kind==='refund').reduce((s,x)=>s+Math.abs(Number(x.amount||0)),0);
+   let status='free';
+   if(prem){status='premium';if(sub&&(sub.status==='cancelled'||sub.cancel_requested_at))status='cancelling';else if(sub&&sub.status==='past_due')status='pastdue';else if(until&&until-now<14*this.day)status='expiring';}
+   else if(pays.some(paid))status='churned';
+   const leads=Ld[p.id]||[],cons=C[p.id]||[];
+   const digest=cons.filter(c=>c.kind==='digest_email').sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];
+   return {...p,prem,status,sub,subs,pays,revenue,leads,waitlist:leads.some(l=>l.kind==='premium_waitlist'),feedback:F[p.id]||[],consents:cons,digest:digest?digest.granted:false,
+    notes:N[p.id]||[],crm:CC[p.id]||{tags:[],follow_up:null},usage:U[p.id]||{files:0,alerts:0,items:0},
+    mrr:prem&&!(sub&&(sub.status==='cancelled'||sub.cancel_requested_at))?(p.billing==='y'?Number(pr.y)/12:Number(pr.m)):0};});
+  return {...R,cust};},
+ segs(){return [['all','All'],['premium','Premium'],['free','Freemium'],['expiring','Expiring ≤14 d'],['cancelling','Cancelling'],['pastdue','Payment failed'],['churned','Churned'],['waitlist','Waitlist'],['follow','Follow-up due']];},
+ inSeg(c,s){const today=isoDay(new Date());
+  return s==='all'||(s==='premium'&&c.prem)||(s==='free'&&!c.prem&&c.status!=='churned')||(s==='expiring'&&c.status==='expiring')||(s==='cancelling'&&c.status==='cancelling')||(s==='pastdue'&&c.status==='pastdue')||(s==='churned'&&c.status==='churned')||(s==='waitlist'&&c.waitlist&&!c.prem)||(s==='follow'&&c.crm.follow_up&&c.crm.follow_up<=today);},
+ badge(c){const M={premium:['Premium','ok'],expiring:['Premium · expiring','warn'],cancelling:['Premium · cancelling','warn'],pastdue:['Payment failed','bad'],churned:['Churned','bad'],free:['Freemium','']};const [l,k]=M[c.status]||M.free;return `<span class="crmb ${k}">${l}</span>`;},
+ kpis(D){const C=D.cust.filter(c=>!c.is_admin),now=Date.now();
+  const mrr=C.reduce((s,c)=>s+c.mrr,0),prem=C.filter(c=>c.prem).length;
+  const new7=C.filter(c=>now-new Date(c.created_at)<7*this.day).length;
+  const churn30=D.sub.filter(s=>['cancelled','ended'].includes(s.status)&&now-new Date(s.updated_at||s.created_at)<30*this.day).length;
+  const mStart=new Date();mStart.setDate(1);mStart.setHours(0,0,0,0);
+  const paidM=D.pay.filter(p=>['Completed','paid'].includes(p.status)&&new Date(p.created_at)>=mStart).reduce((s,p)=>s+Number(p.amount||0),0);
+  const wl=C.filter(c=>c.waitlist&&!c.prem).length;
+  const K=(k,v,s)=>`<div class="stat2"><p class="k">${k}</p><p class="v num">${v}</p><p class="s">${s}</p></div>`;
+  return `<div class="crmk">${K('Accounts',C.length,`+${new7} in 7 days`)}${K('Premium',prem,C.length?Math.round(prem/C.length*100)+' % of accounts':'—')}${K('MRR',this.money(mrr),'ARR '+this.money(mrr*12))}${K('Collected this month',this.money(paidM),D.pay.length+' payments in total')}${K('Churn (30 d)',churn30,'cancelled or ended')}${K('Waitlist',wl,'asked to be told when Premium opens')}</div>`;},
+ chart(D){const C=D.cust.filter(c=>!c.is_admin),W=12,start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-start.getDay()+1-7*(W-1));
+  const wk=x=>Math.floor((new Date(x)-start)/(7*this.day));const sig=Array(W).fill(0),pay=Array(W).fill(0);
+  C.forEach(c=>{const i=wk(c.created_at);if(i>=0&&i<W)sig[i]++;});D.pay.filter(p=>['Completed','paid'].includes(p.status)).forEach(p=>{const i=wk(p.created_at);if(i>=0&&i<W)pay[i]+=Number(p.amount||0);});
+  const ms=Math.max(1,...sig),mp=Math.max(1,...pay);
+  const lab=i=>{const d=new Date(start.getTime()+i*7*this.day);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});};
+  return `<div class="crmch"><div><h4>New accounts per week</h4><div class="cbars">${sig.map((v,i)=>`<div class="cbc" title="${lab(i)}: ${v}"><span class="cbv">${v||''}</span><i style="height:${Math.round(v/ms*100)}%"></i><span class="cbl">${i%3===0?lab(i):''}</span></div>`).join('')}</div></div>
+   <div><h4>Revenue collected per week</h4><div class="cbars">${pay.map((v,i)=>`<div class="cbc" title="${lab(i)}: ${this.money(v)}"><span class="cbv">${v?Math.round(v):''}</span><i class="rv" style="height:${Math.round(v/mp*100)}%"></i><span class="cbl">${i%3===0?lab(i):''}</span></div>`).join('')}</div></div></div>`;},
+ list(D){const q=this.q.trim().toLowerCase();
+  let L=D.cust.filter(c=>this.inSeg(c,this.seg)&&(!q||(c.email||'').toLowerCase().includes(q)||(c.name||'').toLowerCase().includes(q)||(c.crm.tags||[]).join(' ').toLowerCase().includes(q)));
+  const k={new:c=>-new Date(c.created_at),seen:c=>-new Date(c.last_seen_at||0),revenue:c=>-c.revenue,until:c=>c.plan_until?new Date(c.plan_until).getTime():9e15,follow:c=>c.crm.follow_up||'9999'}[this.sort];
+  return L.sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);},
+ customers(D){const L=this.list(D),cnt=s=>D.cust.filter(c=>this.inSeg(c,s)).length;
+  return `${this.kpis(D)}${this.chart(D)}
+   <div class="crmbar"><div class="chiprow">${this.segs().map(([k,l])=>`<button type="button" class="chip" data-seg="${k}" aria-pressed="${this.seg===k}">${l} <span class="muted">${cnt(k)}</span></button>`).join('')}</div>
+    <div class="crmtools"><input class="inp" id="crmQ" type="search" placeholder="Search e-mail, name, tag" value="${esc(this.q)}" aria-label="Search customers">
+     <select class="inp" id="crmS" aria-label="Sort">${[['new','Newest'],['seen','Last seen'],['revenue','Revenue'],['until','Paid until'],['follow','Follow-up']].map(([v,l])=>`<option value="${v}"${this.sort===v?' selected':''}>${l}</option>`).join('')}</select>
+     <button type="button" class="btn ghost sm" id="crmCsv">Export CSV</button></div></div>
+   <div class="tw2"><table class="tbl crmt"><thead><tr><th>Customer</th><th>Status</th><th>Paid until</th><th class="r">Revenue</th><th class="r">Files</th><th>Last seen</th><th>Tags</th><th>Follow-up</th></tr></thead>
+   <tbody>${L.map(c=>`<tr data-u="${c.id}" tabindex="0"><td><b>${esc(c.name||'—')}</b><br><span class="muted small">${esc(c.email||'')}</span>${c.is_admin?' <span class="tag2">admin</span>':''}</td><td>${this.badge(c)}</td><td>${c.prem?this.d(c.plan_until)+`<br><span class="muted small">${c.billing==='y'?'yearly':'monthly'}</span>`:'—'}</td><td class="r num">${c.revenue?this.money(c.revenue):'—'}</td><td class="r num">${c.usage.files}</td><td>${this.ago(c.last_seen_at)}</td><td>${(c.crm.tags||[]).map(t_=>`<span class="tag2">${esc(t_)}</span>`).join(' ')}</td><td>${c.crm.follow_up?`<span class="${c.crm.follow_up<=isoDay(new Date())?'due':''}">${this.d(c.crm.follow_up)}</span>`:''}</td></tr>`).join('')||`<tr><td colspan="8" class="muted">No customers in this view.</td></tr>`}</tbody></table></div>`;},
+ payments(D){const P=D.pay,months={};P.forEach(p=>{const m=p.created_at.slice(0,7);months[m]=months[m]||{n:0,s:0,r:0};if(['Completed','paid'].includes(p.status)){months[m].n++;months[m].s+=Number(p.amount||0);}if(p.kind==='refund')months[m].r+=Math.abs(Number(p.amount||0));});
+  const em={};D.cust.forEach(c=>em[c.id]=c.email);
+  return `<h3>By month</h3><div class="tw2"><table class="tbl"><thead><tr><th>Month</th><th class="r">Payments</th><th class="r">Collected</th><th class="r">Refunded</th></tr></thead><tbody>${Object.keys(months).sort().reverse().map(m=>`<tr><td>${m}</td><td class="r num">${months[m].n}</td><td class="r num">${this.money(months[m].s)}</td><td class="r num">${months[m].r?this.money(months[m].r):'—'}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No payments yet.</td></tr>'}</tbody></table></div>
+   <h3 style="margin-top:18px">All payments</h3><div class="tw2"><table class="tbl"><thead><tr><th>Date</th><th>Customer</th><th>Provider</th><th>Type</th><th>Status</th><th class="r">Amount</th><th>Transaction</th></tr></thead><tbody>${P.map(p=>`<tr${p.user_id?` data-u="${p.user_id}" tabindex="0"`:''}><td>${this.d(p.created_at)}</td><td>${esc(em[p.user_id]||p.payer_email||'—')}</td><td>${esc(p.provider)}</td><td>${esc(p.kind||'')}</td><td>${esc(p.status||'')}</td><td class="r num">${this.money(Number(p.amount||0))}</td><td class="small muted">${esc(p.txn_id||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">No payments yet. When the PayPal switch is on, every payment lands here within seconds.</td></tr>'}</tbody></table></div>`;},
+ requests(D){const em={};D.cust.forEach(c=>em[c.id]=c.email);
+  return `<h3>Requests</h3><div class="tw2"><table class="tbl"><thead><tr><th>Date</th><th>Customer</th><th>Kind</th><th>Detail</th></tr></thead><tbody>${D.ld.map(l=>`<tr data-u="${l.user_id}" tabindex="0"><td>${this.d(l.created_at)}</td><td>${esc(em[l.user_id]||'—')}</td><td>${esc(l.kind)}</td><td class="small">${esc(JSON.stringify(l.payload||{}))}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No requests yet.</td></tr>'}</tbody></table></div>
+   <h3 style="margin-top:18px">Feedback</h3><div class="tw2"><table class="tbl"><thead><tr><th>Date</th><th>Customer</th><th>Page</th><th>Message</th></tr></thead><tbody>${D.fb.map(f=>`<tr${f.user_id?` data-u="${f.user_id}" tabindex="0"`:''}><td>${this.d(f.created_at)}</td><td>${esc(em[f.user_id]||'anonymous')}</td><td>${esc(f.page||'')}</td><td>${esc(f.message)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No feedback yet.</td></tr>'}</tbody></table></div>`;},
+ async render(){const box=$('#adBody');
+  if(!LIVE.on||!LIVE.isAdmin()){box.innerHTML=`<p class="muted">The CRM works on immov.immo when you are signed in with the admin account.</p>`;return;}
+  if(!this.data){box.innerHTML=`<p class="muted">${t('lv.wait')}</p>`;try{await LIVE.loadCfg();await this.load();}catch(e){console.warn(e);box.innerHTML=`<p class="muted">${t('lv.e.gen')}</p>`;return;}}
+  const D=this.data;
+  box.innerHTML=`<div class="crmhead"><div class="chiprow">${[['customers','Customers'],['payments','Payments'],['requests','Requests & feedback']].map(([k,l])=>`<button type="button" class="chip" data-tab="${k}" aria-pressed="${this.tab===k}">${l}</button>`).join('')}</div><button type="button" class="btn ghost sm" id="crmR">Refresh</button></div>
+   <div id="crmBody">${this.tab==='payments'?this.payments(D):this.tab==='requests'?this.requests(D):this.customers(D)}</div>`;
+  box.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{this.tab=b.dataset.tab;this.render();}));
+  box.querySelector('#crmR').addEventListener('click',async()=>{this.data=null;await this.render();toast('Updated');});
+  box.querySelectorAll('[data-seg]').forEach(b=>b.addEventListener('click',()=>{this.seg=b.dataset.seg;this.render();}));
+  const qi=box.querySelector('#crmQ');if(qi)qi.addEventListener('input',()=>{this.q=qi.value;const pos=qi.selectionStart;this.render().then(()=>{const n=$('#crmQ');if(n){n.focus();n.setSelectionRange(pos,pos);}});});
+  const si=box.querySelector('#crmS');if(si)si.addEventListener('change',()=>{this.sort=si.value;this.render();});
+  const cv=box.querySelector('#crmCsv');if(cv)cv.addEventListener('click',()=>this.csv());
+  box.querySelectorAll('tr[data-u]').forEach(r=>{const o=()=>this.open(r.dataset.u);r.addEventListener('click',o);r.addEventListener('keydown',e=>{if(e.key==='Enter')o();});});},
+ csv(){const L=this.list(this.data),Q=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const rows=[['email','name','status','billing','paid_until','revenue_eur','files','alerts','joined','last_seen','digest_consent','waitlist','tags','follow_up']].concat(L.map(c=>[c.email,c.name,c.status,c.billing||'',c.plan_until||'',c.revenue.toFixed(2),c.usage.files,c.usage.alerts,c.created_at,c.last_seen_at||'',c.digest,c.waitlist,(c.crm.tags||[]).join(' '),c.crm.follow_up||'']));
+  const blob=new Blob(['﻿'+rows.map(r=>r.map(Q).join(';')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='immov-customers-'+isoDay(new Date())+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);},
+ timeline(c){const ev=[[c.created_at,'Signed up','']];
+  if(c.last_seen_at)ev.push([c.last_seen_at,'Last seen','']);
+  c.consents.forEach(x=>ev.push([x.created_at,'Consent: '+(t('lv.ck.'+x.kind)||x.kind),x.granted?'given':'declined']));
+  c.subs.forEach(s=>{ev.push([s.created_at,'Subscription started ('+(s.billing==='y'?'yearly':'monthly')+', '+s.provider+')','']);if(s.cancel_requested_at)ev.push([s.cancel_requested_at,'Asked to cancel','']);if(['cancelled','ended','past_due','suspended'].includes(s.status))ev.push([s.updated_at,'Subscription '+s.status,'']);});
+  c.pays.forEach(p=>ev.push([p.created_at,(p.kind==='refund'?'Refund ':'Payment ')+this.money(Number(p.amount||0)),p.status||'']));
+  c.leads.forEach(l=>ev.push([l.created_at,'Request: '+l.kind,'']));
+  c.feedback.forEach(f=>ev.push([f.created_at,'Feedback',f.message.slice(0,140)]));
+  c.notes.forEach(n=>ev.push([n.created_at,'Note',n.body]));
+  return ev.filter(e=>e[0]).sort((a,b)=>new Date(b[0])-new Date(a[0]));},
+ open(uid){const c=this.data.cust.find(x=>x.id===uid);if(!c)return;
+  const F=(k,v)=>`<div><p class="k">${k}</p><p class="v">${v}</p></div>`;
+  const b=openModal(`<p class="eyebrow">Customer</p><h2 style="margin-bottom:2px">${esc(c.name||c.email)}</h2><p class="muted" style="margin-top:0">${esc(c.email)} <button type="button" class="linkbtn small" id="cmCp">copy</button> · ${this.badge(c)}</p>
+   <div class="crmf">${F('Joined',this.d(c.created_at))}${F('Last seen',this.ago(c.last_seen_at)+' ago')}${F('Language',(c.lang||'fr').toUpperCase())}${F('Plan',c.prem?'Premium · '+(c.billing==='y'?'yearly':'monthly'):'Freemium')}${F('Paid until',c.prem?this.d(c.plan_until):'—')}${F('Total paid',c.revenue?this.money(c.revenue):'—')}${F('Files / alerts',c.usage.files+' / '+c.usage.alerts)}${F('Alert e-mails',c.digest?'consented':'no')}${F('Waitlist',c.waitlist?'yes':'no')}</div>
+   <div class="form" style="margin-top:12px"><div><label for="cmT">Tags (comma separated)</label><input class="inp" id="cmT" value="${esc((c.crm.tags||[]).join(', '))}" placeholder="investor, paris, call back"></div><div><label for="cmF">Follow-up date</label><input class="inp" id="cmF" type="date" value="${c.crm.follow_up||''}"></div>
+    <div class="full"><label for="cmN">Add a note</label><textarea class="inp" id="cmN" rows="3" maxlength="4000" placeholder="Called on…, interested in Lyon, wants yearly"></textarea></div>
+    <div class="macts full"><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn" id="cmSave">Save</button></div><p class="note full" id="cmM" role="status"></p></div>
+   <h3 style="margin-top:8px">History</h3><ul class="logl">${this.timeline(c).map(([d,l,x])=>`<li><time>${fdt(new Date(d).getTime())}</time><span><b>${esc(l)}</b>${x?' · '+esc(x):''}</span></li>`).join('')}</ul>`);
+  b.querySelector('#cmCp').addEventListener('click',()=>{try{navigator.clipboard.writeText(c.email);toast('E-mail copied');}catch(e){}});
+  b.querySelector('#cmSave').addEventListener('click',async()=>{const M=b.querySelector('#cmM');M.textContent=t('lv.wait');
+   const tags=b.querySelector('#cmT').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,12),fu=b.querySelector('#cmF').value||null,note=b.querySelector('#cmN').value.trim();
+   const r1=await LIVE.sb.from('crm_customers').upsert({user_id:c.id,tags,follow_up:fu,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   const r2=note?await LIVE.sb.from('crm_notes').insert({user_id:c.id,body:note}):{error:null};
+   if(r1.error||r2.error){M.textContent=t('lv.e.gen');return;}
+   closeModal();toast('Saved');this.data=null;await this.render();this.open(c.id);});}
+};
+window.addEventListener('hashchange',()=>{if(location.hash==='#crm')location.replace('#admin-crm');});
+if(location.hash==='#crm')history.replaceState(null,'','#admin-crm');
+window.ENCH_CRM=CRM;
 
 
 })();
