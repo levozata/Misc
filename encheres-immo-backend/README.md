@@ -1,4 +1,4 @@
-# Enchères Immo — backend (Supabase, project `encheres-immo`, Paris)
+# ImmoV — backend (Supabase, project `encheres-immo`, Paris)
 
 Project ref: `fqfuhxsnphbuwxfgrjdm` · organisation “The Thick Data” · region eu-west-3.
 The public site (Vercel) talks to it from the browser with the publishable key; the claude.ai artifact stays a prototype and never calls it.

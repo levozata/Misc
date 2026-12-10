@@ -6,9 +6,9 @@
 <meta name="description" content="Fransa'daki yaklaşan adli gayrimenkul ihaleleri: harita, takvim, arama, fiyat modeli, masraf hesabı.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%234A7C8E'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 <style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<title>Enchères Immo France</title>
+<title>ImmoV</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="A French judicial property auction finder and purchase workspace. Search upcoming court auctions on a list, table or map, read a risk summary with resale value and maximum bid, then follow a step-by-step auction file from visit to keys with deadlines, documents, lawyer and broker spaces. Also includes past results, a price game, an auction simulator, pricing and an admin blueprint. Similar to an auction listings site combined with a deal tracker.">
+<meta name="claude:search" content="ImmoV is a French judicial property auction finder and purchase workspace. Search upcoming court auctions on a list, table or map, read a risk summary with resale value and maximum bid, then follow a step-by-step auction file from visit to keys with deadlines, documents, lawyer and broker spaces. Also includes past results, a price game, an auction simulator, pricing and an admin blueprint. Similar to an auction listings site combined with a deal tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
 /* Layout: Dilara back-office — white top bar with pill tabs, warm paper ground, white 16px-radius panels, teal-slate accent, status pills */
@@ -613,7 +613,7 @@ button.ks[aria-pressed="true"] b{color:var(--accent)}
 </style>
 
 <style>
-/* Enchères Immo v3 — journey product.
+/* ImmoV v3 — journey product.
    VOICE: calm, trustworthy, practical; a notary's clarity with a fintech's friendliness.
    IDEA: the auction file (dossier) — every screen is a page of the buyer's case file.
    PICTURE: the stage stepper and the live countdowns; the map for discovery.
@@ -1089,9 +1089,9 @@ mark.blank{background:var(--coral-soft);color:var(--ink);padding:1px 6px;border-
 </style>
 
 <header class="bar">
-  <a class="brand" href="#recherche" aria-label="Enchères Immo">
+  <a class="brand" href="#recherche" aria-label="ImmoV">
     <svg class="logo" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M8 16.5 16 9.5l8 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11.5" y="17.5" width="9" height="6.5" rx="1.6" fill="#fff"/><circle cx="23.5" cy="23.5" r="3.4" fill="#FF6136"/></svg>
-    <b>Enchères <span>Immo</span></b>
+    <b>Immo<span>V</span></b>
   </a>
   <nav class="tabs" id="nav" data-i18n-aria="nav.aria"></nav>
   <div class="spacer"></div>
@@ -1353,7 +1353,7 @@ mark.blank{background:var(--coral-soft);color:var(--ink);padding:1px 6px;border-
     <div><h4><span class="dotb"></span><span data-i18n="ft.about"></span></h4><p class="note" data-i18n="ft3.about"></p>
       <p class="note"><a href="#" id="ftData" data-i18n="ft3.data"></a> · <a href="#" id="ftFeedback" data-i18n="ft3.feedback"></a></p><p class="note"><a href="#mentions-legales" data-i18n="lg3.mentions"></a> · <a href="#cgv" data-i18n="lg3.cgv"></a> · <a href="#confidentialite" data-i18n="lg3.priv"></a></p></div>
   </div>
-  <div class="fbar"><span data-i18n="ft.snap"></span><span class="sep"></span><span data-i18n="ft.notlegal"></span><span class="grow"></span><span class="serif">Enchères Immo <i class="dotb"></i> <span data-i18n="brand.tag"></span></span></div>
+  <div class="fbar"><span data-i18n="ft.snap"></span><span class="sep"></span><span data-i18n="ft.notlegal"></span><span class="grow"></span><span class="serif">ImmoV <i class="dotb"></i> <span data-i18n="brand.tag"></span></span></div>
 </footer>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
 <div class="menu" id="menu" role="menu" hidden></div>
@@ -3276,7 +3276,7 @@ function route(){
   else if((m=h.match(/^guide-([a-z0-9-]+)$/))){showTab('guide');title=Guide.render(m[1]);}
   else if((m=h.match(/^admin-([a-z0-9-]+)$/))){showTab('admin');title=Admin.render(m[1]);}
   else{const v=ROUTES[h]||'ilanlar';showTab(v);title=onShow(v,h);}
-  renderNav();document.title=(title?title+' · ':'')+'Enchères Immo';
+  renderNav();document.title=(title?title+' · ':'')+'ImmoV';
 }
 function onShow(v,h){
   switch(v){
@@ -3341,7 +3341,7 @@ const Privacy={open(){if(LIVE.on&&LIVE.user)return LIVE.privacy();
    <div class="grid2" style="margin:12px 0"><div class="stat2"><p class="k">${t('gd.items')}</p><p class="v num">${keys.length}</p><p class="s">${t('gd.dossiers',nd)}</p></div><div class="stat2"><p class="k">${t('gd.where')}</p><p class="v" style="font-size:16px">${Store.mode==='cloud'?t('acc.cloud'):t('acc.local')}</p><p class="s">${t('gd.ret')}</p></div></div>
    <h3>${t('gd.consents')}</h3><ul class="logl">${(Store.get('consents',[])).map(c=>`<li><time>${fdt(c.ts)}</time><span>${esc(t('gd.c.'+c.what))}${c.to?' → '+esc(c.to):''}</span></li>`).join('')||`<li><span class="note">—</span></li>`}</ul>
    <div class="macts"><button type="button" class="btn ghost" id="gdDel">${t('gd.del')}</button><button type="button" class="btn" id="gdExp">${t('gd.exp')}</button></div>`);
-  b.querySelector('#gdExp').addEventListener('click',()=>offerFile('encheres-immo-mes-donnees.json',JSON.stringify({exported:new Date().toISOString(),data:Store.cache},null,2)));
+  b.querySelector('#gdExp').addEventListener('click',()=>offerFile('immov-mes-donnees.json',JSON.stringify({exported:new Date().toISOString(),data:Store.cache},null,2)));
   b.querySelector('#gdDel').addEventListener('click',()=>{const c=b.querySelector('#gdDel');if(c.dataset.sure!=='1'){c.dataset.sure='1';c.textContent=t('gd.sure');c.classList.remove('ghost');return;}
     Object.keys(Store.cache).forEach(k=>Store.set(k,undefined));try{localStorage.removeItem('ench_fav');}catch(e){}FAV.clear();favUI();closeModal();renderNav();UX.refresh();toast(t('gd.done'));});
 }};
@@ -3483,7 +3483,7 @@ function digestPreview(a){
   const hits=alertHits(a).sort((x,y)=>(y.published||'').localeCompare(x.published||''));const wk=isoDay(addDays(TODAY,-7));
   const fresh=hits.filter(x=>(x.published||'')>=wk),show=(fresh.length?fresh:hits).slice(0,8);
   openModal(`<p class="eyebrow">${t('dg.eyebrow')}</p><h2>${t('dg.subject',fresh.length,hits.length)}</h2><p class="note">${t('dg.proto')}</p>
-   <div class="card" style="margin-top:12px;padding:0;overflow:hidden"><div style="background:var(--navy);color:var(--on-navy);padding:14px 18px;font-weight:600">Enchères Immo · ${esc(a.name)}</div>
+   <div class="card" style="margin-top:12px;padding:0;overflow:hidden"><div style="background:var(--navy);color:var(--on-navy);padding:14px 18px;font-weight:600">ImmoV · ${esc(a.name)}</div>
    <div style="padding:6px 18px">${show.map(x=>{const s=synth(x);return `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)"><div><b>${esc(x.city)}</b> <span class="faint">${esc(x.dep||'')}</span><div class="small muted">${esc(CATS()[x.cat]||'')}${x.surface?' · '+sq(x.surface):''} · ${t('kf.date')} ${x.date?fdate(x.date,{day:'numeric',month:'short'}):'—'}</div><div class="small">${t('r.mp')} <b>${eur(x.mp)}</b>${s.maxBid!=null?` · ${t('c3.maxbid')} <b>${keur(s.maxBid)}</b>`:''}</div></div><div>${vdChip(s.verdict)}</div></div>`;}).join('')||`<p class="note">${t('r.none')}</p>`}</div>
    <div style="padding:12px 18px;font-size:12px;color:var(--faint)">${t('dg.foot')}</div></div>
    <div class="macts"><button type="button" class="btn ghost" data-close>${t('ui.close')}</button><a class="btn" href="#recherche" id="dgOpen">${t('dg.open')}</a></div>`,{wide:true});
@@ -3498,7 +3498,7 @@ const MyCal={render(){const box=$('#myDeadlines');if(!box)return;const all=[];
    ${all.length?`<ul class="dl" style="margin-top:10px">${all.slice(0,12).map(e=>`<li><span><a href="#dossier-${e.d.lid}">${esc(e.d.snap.city)}</a> · ${esc(t('dl.'+e.k))}</span><span class="w">${fdt(e.date)}${e.est?' · '+t('dl.est'):''}</span><span class="st2 tag2">${daysTo(isoDay(e.date))<=0?t('u.inD',0):t('u.inD',daysTo(isoDay(e.date)))}</span></li>`).join('')}</ul>`:`<p class="note" style="margin:6px 0 0">${t('mc.none')}</p>`}</div>`;
   const ib=$('#icsAll');if(ib)ib.addEventListener('click',()=>offerFile('encheres-immo-echeances.ics',ics(all)));}};
 function ics(events){const p=n=>String(n).padStart(2,'0');const f=d=>d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+p(d.getUTCMinutes())+'00Z';
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Encheres Immo//FR','CALSCALE:GREGORIAN'].concat(...events.map((e,i)=>['BEGIN:VEVENT','UID:ei-'+(e.d?e.d.lid:'x')+'-'+e.k+'-'+i+'@encheres-immo','DTSTAMP:'+f(new Date()),'DTSTART:'+f(e.date),'DTEND:'+f(new Date(e.date.getTime()+3600e3)),'SUMMARY:'+(e.d?e.d.snap.city+' – ':'')+t('dl.'+e.k).replace(/[,;]/g,' '),'END:VEVENT'])).concat(['END:VCALENDAR']).join('\r\n');}
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ImmoV//FR','CALSCALE:GREGORIAN'].concat(...events.map((e,i)=>['BEGIN:VEVENT','UID:ei-'+(e.d?e.d.lid:'x')+'-'+e.k+'-'+i+'@immov','DTSTAMP:'+f(new Date()),'DTSTART:'+f(e.date),'DTEND:'+f(new Date(e.date.getTime()+3600e3)),'SUMMARY:'+(e.d?e.d.snap.city+' – ':'')+t('dl.'+e.k).replace(/[,;]/g,' '),'END:VEVENT'])).concat(['END:VCALENDAR']).join('\r\n');}
 
 /* ================= v3 · Mon dossier d'enchère ================= */
 const STAGE_DOCS=[['ccv','pv'],['ccv','pv','diag'],['agpv','diag'],['funds','consig','loan'],['id','mandate','consig','funds'],['receipt'],['surdecl'],['jugement','qfrais','qprix','pub'],['commandement','pno','syndic'],['devis','bail']];
@@ -4083,7 +4083,7 @@ const Admin={render(tab){tab=tab||'kpi';const box=$('#v-admin');const tabs=['kpi
     const cr=[['Coral #FF6136 on white','2.99 : 1','Fails AA → never as text colour'],['Navy #2E3862 on coral','3.78 : 1','Large text only'],['Ink #141A33 on coral (CTA label)','5.73 : 1','Passes AA'],['Indigo #4E5CD2 on white','5.55 : 1','Passes AA'],['Muted #5A6283 on #EFF1F9','5.31 : 1','Passes AA'],['Teal #0F7A6B on mint bg','4.95 : 1','Passes AA'],['Lilac #786ACD on white','4.43 : 1','Large text / accents only'],['#EFF1F9 on dark #141A33','15.2 : 1','Passes AAA']];
     const logoA='<svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M8 16.5 16 9.5l8 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11.5" y="17.5" width="9" height="6.5" rx="1.6" fill="#fff"/><circle cx="23.5" cy="23.5" r="3.4" fill="#FF6136"/></svg>';
     const logoB='<svg width="44" height="40" viewBox="0 0 36 32" aria-hidden="true"><circle cx="10" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="10" cy="16" r="2.6" fill="#FF6136"/><path d="M18 16h15M27 16v6M32 16v4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
-    const wm=(lg)=>`${lg}<span class="wm">Enchères <i>Immo</i></span>`;
+    const wm=(lg)=>`${lg}<span class="wm">Immo<i>V</i></span>`;
     B.innerHTML=`<h2 style="margin-top:0">${t('br.h')}</h2><p class="muted">${t('br.p')}</p><div class="logos">
      <div class="card logobox"><b>A · ${t('br.a')}</b><div class="lgrow"><div class="w" style="color:#4E5CD2">${wm(logoA)}</div><div class="k" style="color:#8E99F0">${wm(logoA)}</div><div class="bw">${wm(logoA)}</div></div><p class="small muted">${t('br.aD')}</p></div>
      <div class="card logobox"><b>B · ${t('br.b')}</b><div class="lgrow"><div class="w" style="color:#2E3862">${wm(logoB)}</div><div class="k" style="color:#EFF1F9">${wm(logoB)}</div><div class="bw">${wm(logoB)}</div></div><p class="small muted">${t('br.bD')}</p></div></div>
@@ -4193,7 +4193,7 @@ const Legal={
    <h2>Sources des données</h2><p>Annonces de ventes judiciaires publiées par les avocats poursuivants et relayées par Licitor ; Demandes de valeurs foncières (DVF, DGFiP, Licence Ouverte Etalab) ; cadastre ; Géorisques ; ADEME (DPE) ; Pappers pour les sociétés. Le nom des particuliers saisis n’est jamais affiché. Les estimations sont indicatives et ne constituent pas un conseil juridique ou financier.</p>
    <h2>Propriété intellectuelle</h2><p>Les textes, la mise en page et le code du site sont protégés. Les annonces restent la propriété de leurs auteurs.</p>`,
   cgv:`<h1>Conditions générales d’utilisation et de vente</h1>${note}<p class="muted">Version du 9 décembre 2026.</p>
-   <h2>1. Objet</h2><p>Enchères Immo aide les particuliers à repérer, comprendre et préparer un achat immobilier aux enchères judiciaires. Le service ne remplace pas un avocat : seul un avocat inscrit au barreau du tribunal peut enchérir et vous conseiller.</p>
+   <h2>1. Objet</h2><p>ImmoV aide les particuliers à repérer, comprendre et préparer un achat immobilier aux enchères judiciaires. Le service ne remplace pas un avocat : seul un avocat inscrit au barreau du tribunal peut enchérir et vous conseiller.</p>
    <h2>2. Compte</h2><p>La création d’un compte est gratuite. Vous êtes responsable de la confidentialité de votre mot de passe et de l’exactitude des informations fournies.</p>
    <h2>3. Formules</h2><p><b>Freemium</b> (gratuit) : recherche, carte, tableau et calendrier ; 5 synthèses de risque par semaine ; 1 alerte ; 1 dossier d’enchère actif ; 20 dernières adjudications ; guide, jeu et simulateur.<br><b>Premium</b> (payant) : synthèses, alertes et dossiers illimités ; historique complet des adjudications ; export de la fiche de coût ; et, lorsqu’elles sont indiquées comme disponibles, la synthèse automatique du cahier des conditions de vente et le partage d’équipe.</p>
    <h2>4. Prix et paiement</h2><p>Premium coûte 14 € par mois ou 108 € par an, ${B('TTC, ou « TVA non applicable, art. 293 B du CGI »')}. Le paiement est effectué d’avance via PayPal, par compte PayPal ou par carte bancaire. Le prix applicable est celui affiché au moment de la souscription.</p>
@@ -4348,7 +4348,7 @@ var LIVE={on:false,sb:null,user:null,profile:null,cfg:{},
   b.querySelector('#gdExp').addEventListener('click',async()=>{const q=n=>this.sb.from(n).select('*');
    const [pr,us,cs,sb_,pm,ld,fl]=await Promise.all([q('profiles'),q('user_state'),q('consents'),q('subscriptions'),q('payments'),q('leads'),this.listVault()]);
    const out={exported_at:new Date().toISOString(),profile:pr.data,app_data:us.data,consents:cs.data,subscriptions:sb_.data,payments:(pm.data||[]).map(({raw,...x})=>x),requests:ld.data,vault_files:fl};
-   const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='encheres-immo-mes-donnees.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast(t('x3.saved'));});
+   const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='immov-mes-donnees.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast(t('x3.saved'));});
   b.querySelector('#gdDel').addEventListener('click',async()=>{const d_=b.querySelector('#gdDel');if(d_.dataset.sure!=='1'){d_.dataset.sure='1';d_.textContent=t('lv.delSure');d_.classList.remove('ghost');return;}
    d_.disabled=true;b.querySelector('#gdMsg').textContent=t('lv.wait');
    try{const files=await this.listVault();if(files.length)await this.sb.storage.from('vault').remove(files);
@@ -4395,7 +4395,7 @@ var LIVE={on:false,sb:null,user:null,profile:null,cfg:{},
    }catch(e){console.warn(e);M.textContent=t('lv.e.gen');b.querySelectorAll('.macts .btn').forEach(x=>x.disabled=false);}};
   b.querySelector('#pyPP').addEventListener('click',()=>go_('paypal'));b.querySelector('#pyCard').addEventListener('click',()=>go_(card?'stripe':'paypal'));},
  paypalUrl(intent,bill){const c=this.cfg.paypal||{},base=c.sandbox?'https://www.sandbox.paypal.com/cgi-bin/webscr':'https://www.paypal.com/cgi-bin/webscr',ret=location.origin+location.pathname;
-  const q=new URLSearchParams({cmd:'_xclick-subscriptions',business:c.business,item_name:bill==='y'?'Enchères Immo Premium (annuel)':'Enchères Immo Premium (mensuel)',item_number:'premium-'+bill,
+  const q=new URLSearchParams({cmd:'_xclick-subscriptions',business:c.business,item_name:bill==='y'?'ImmoV Premium (annuel)':'ImmoV Premium (mensuel)',item_number:'premium-'+bill,
    a3:Number(intent.amount).toFixed(2),p3:'1',t3:bill==='y'?'Y':'M',src:'1',sra:'1',no_note:'1',no_shipping:'1',currency_code:intent.currency||'EUR',custom:intent.id,
    notify_url:this.URL+'/functions/v1/paypal-ipn',return:ret+'#merci',cancel_return:ret+'#tarifs',rm:'1',lc:LANG==='fr'?'FR':LANG==='tr'?'TR':'GB',charset:'utf-8'});
   return base+'?'+q.toString();},

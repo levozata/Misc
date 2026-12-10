@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
     "line_items[0][price_data][currency]": String(intent.currency).toLowerCase(),
     "line_items[0][price_data][unit_amount]": String(Math.round(Number(intent.amount) * 100)),
     "line_items[0][price_data][recurring][interval]": intent.billing === "y" ? "year" : "month",
-    "line_items[0][price_data][product_data][name]": intent.billing === "y" ? "Enchères Immo Premium (annuel)" : "Enchères Immo Premium (mensuel)",
+    "line_items[0][price_data][product_data][name]": intent.billing === "y" ? "ImmoV Premium (annuel)" : "ImmoV Premium (mensuel)",
     client_reference_id: user.id,
     customer_email: user.email ?? "",
     "metadata[intent_id]": intent.id,
