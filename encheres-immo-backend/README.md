@@ -19,6 +19,15 @@ The public site (Vercel) talks to it from the browser with the publishable key; 
 Storage bucket `vault` (private, 20 MB/file, PDF / images / Word / text): each user can only touch `vault/<their user id>/…`.
 RPC: `delete_my_account()` (erases the account and everything linked; the app first removes the user’s vault files), `request_cancel()`.
 
+## Online sales (ventes en ligne) — owners and agencies
+Second business line: an owner or an estate agent (carte T + mandate) posts a property, sets 1–2 visit dates, then a 24–72 h offer window. Buyers book a visit (the exact address is shown only after booking), register (name, phone, financing, rules) and make offers in steps; an offer in the last 5 minutes adds 5 minutes. The seller chooses an offer (or none); both then see each other's contact and sign at a notary. ImmoV takes a flat fee per listing (`prices.pv`, €290), never a commission.
+
+- Tables: `pv_listings`, `pv_private` (address, hidden reserve, seller phone — owner and admin only), `pv_slots`, `pv_bookings`, `pv_bidders`, `pv_offers` (written only by RPC). Bucket `pv-photos` (public read, owners write in `<user id>/…`).
+- RPC: `pv_place_offer`, `pv_feed` (anonymous bidder numbers), `pv_summary`, `pv_visit_info`, `pv_choose`, `pv_close_unsold`, `pv_deal`; `pv_mark_fee` (service role, called by `paypal-ipn` for `custom = pv:<listing id>`).
+- Triggers enforce: submit needs offers ≥ 3 days ahead, 12 h–7 days long, ≥ 1 future visit before the offers; content locks once approved.
+- Switch: `app_config.private_sales_enabled` (off). While off, the public sees a “coming soon” page and can prepare/submit listings; only admins see listings. Approve or ask for changes from the listing page (Admin › CRM › Online sales lists them all).
+- To launch: approve a first listing, set `private_sales_enabled = true`; with `payments_enabled = true` sellers see “Pay the fee” (PayPal, €290).
+
 ## Edge functions (`supabase/functions`)
 - `paypal-ipn` — PayPal IPN listener. Verifies each message with PayPal, checks receiver = `app_config.paypal.business`, currency EUR and the advertised price, then sets Premium for one month / one year (+3 days grace). Handles signup, payment, cancel, end of term, failure, refund.
 - `stripe-checkout`, `stripe-webhook` — card payments by Stripe Checkout. Off until `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are set and `card_enabled = true`. Until then, “Carte bancaire” goes through PayPal’s guest card checkout.

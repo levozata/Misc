@@ -30,6 +30,22 @@ Deno.serve(async (req) => {
 
   const type = p.get("txn_type") ?? "";
   const intentId = p.get("custom") ?? "";
+  const fields0 = Object.fromEntries(p.entries());
+
+  // Private-sale listing fee (one-off "Buy Now" payment), custom = "pv:<listing id>"
+  if (intentId.startsWith("pv:")) {
+    const lid = intentId.slice(3);
+    const prices0 = cfg.prices ?? {};
+    if (p.get("payment_status") === "Completed") {
+      const gross = Number(p.get("mc_gross")), cur = p.get("mc_currency") ?? "";
+      const { data: l } = await db.from("pv_listings").select("id,owner").eq("id", lid).maybeSingle();
+      const { error: dup } = await db.from("payments").insert({ user_id: l?.owner ?? null, provider: "paypal", txn_id: p.get("txn_id") ?? crypto.randomUUID(), kind: "listing_fee", status: "Completed", amount: gross, currency: cur, payer_email: p.get("payer_email"), raw: fields0 });
+      if (dup && String(dup.code) === "23505") return ok();
+      if (l && cur === (prices0.currency ?? "EUR") && Math.abs(gross - Number(prices0.pv)) < 0.01) await db.rpc("pv_mark_fee", { p_listing: lid });
+      else console.warn("listing fee mismatch", lid, gross, cur);
+    }
+    return ok();
+  }
   const subId = p.get("subscr_id") ?? "";
   const { data: intent } = intentId
     ? await db.from("checkout_intents").select("id,user_id,billing,amount,currency").eq("id", intentId).maybeSingle()

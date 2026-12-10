@@ -1119,6 +1119,67 @@ mark.blank{background:var(--coral-soft);color:var(--ink);padding:1px 6px;border-
 @media (max-width:600px){.crmf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 #adBody .tw2{overflow-x:auto}.crmt{font-size:14px}.crmt td,.crmt th{padding:10px 10px}.crmt td:first-child{min-width:210px}
+/* ===== Ventes en ligne ===== */
+.pvcta{display:flex;gap:10px;flex-wrap:wrap}
+.pvsteps{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.pvsteps li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.pvsteps .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint-bg);color:var(--mint-ink);display:grid;place-items:center;font-weight:600;font-family:var(--display)}
+.pvsteps p{margin:4px 0 0}
+.pvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.pvcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;min-width:0}
+.pvcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.pvcard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pvcard .ph{aspect-ratio:16/10;background:var(--surface-2);overflow:hidden}
+.pvcard .ph img,.pvcard .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.pvcard .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pvcard .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.pvcard h3{margin:2px 0 0;font-size:18px;line-height:1.25}
+.pvcard p{margin:0}
+.pvcard .pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.pvcard .pr .k,.pvbig .k,.pvfacts .k{display:block;font-size:12px;color:var(--muted)}
+.pvcard .pr b{font-size:15px}.pvcard .pr .w b{font-size:13px;font-weight:500}
+.pvsoon{margin-bottom:18px;background:var(--mint-bg);border-color:transparent}
+.pvpage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start}
+@media (max-width:900px){.pvpage{grid-template-columns:minmax(0,1fr)}}
+.pvpage .side{position:sticky;top:84px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.pvpage .side{position:static}}
+.pvgal img#pvMain{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block;background:var(--surface-2)}
+.pvgal .noph{aspect-ratio:16/10;border-radius:18px;overflow:hidden}.pvgal .noph svg{width:100%;height:100%}
+.pvgal .th{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+.pvgal .th button{all:unset;cursor:pointer;flex:none;width:84px;height:60px;border-radius:10px;overflow:hidden;border:2px solid transparent}
+.pvgal .th button:focus-visible,.pvgal .th button:hover{border-color:var(--accent)}
+.pvgal .th img{width:100%;height:100%;object-fit:cover}
+.pvfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.pvfacts b{font-weight:500}
+.pvdesc{line-height:1.65;max-width:72ch;margin:10px 0 18px}
+.pvrules{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.pvrules summary{cursor:pointer;font-weight:500}.pvrules ul{margin:10px 0 2px;padding-left:20px;line-height:1.55}
+.pvslot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.pvslot>div{display:flex;flex-direction:column;min-width:0}
+.pvbig{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;margin:10px 0;border-radius:14px;background:var(--surface-2)}
+.pvbig b{font-family:var(--display);font-size:30px;line-height:1.1}
+.pvbig .k b{font-family:var(--font);font-size:inherit}
+.pvof .pvrow{display:flex;gap:8px}.pvof .pvrow .inp{flex:1;min-width:0;font-size:18px}
+.pvof .quick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pvfeed{list-style:none;margin:12px 0 0;padding:0;max-height:320px;overflow:auto}
+.pvfeed li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.pvfeed li time{grid-column:1/-1;font-size:12px;color:var(--faint)}
+.pvfeed li.me{background:var(--mint-bg);margin:0 -10px;padding:8px 10px;border-radius:10px}
+.pvchoose,.pvdeal{margin-top:10px;padding:12px;border:1px solid var(--line-strong);border-radius:14px}
+.pvdeal{background:var(--mint-bg);border-color:transparent}
+.pvowner{margin-bottom:16px}
+.pvowner .pvrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pvowner .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pvform{display:flex;flex-direction:column;gap:14px;max-width:860px}
+.pvform h3{margin-top:0}
+.pvform fieldset{border:0;padding:0;margin:0;display:flex;gap:16px;flex-wrap:wrap}
+.pvvis{padding-top:10px;border-top:1px dashed var(--line);margin-top:10px}
+.pvph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pvph .it{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.pvph .it img{width:100%;height:100%;object-fit:cover}
+.pvph .it button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(20,26,51,.75);color:#fff;cursor:pointer;font-size:16px;line-height:1}
+.pvph .it .tag2{position:absolute;left:4px;bottom:4px}
+.pvform [hidden]{display:none!important}
 </style>
 
 <header class="bar">
@@ -1373,6 +1434,7 @@ mark.blank{background:var(--coral-soft);color:var(--ink);padding:1px 6px;border-
   <section id="v-admin" hidden></section>
   <section id="v-seo" hidden></section>
   <section id="v-legal" hidden></section>
+  <section id="v-pv" hidden></section>
   <p class="src" id="src"></p>
 </main>
 <footer class="foot">
@@ -2407,6 +2469,117 @@ X3({
  'ad.t.crm':['CRM','CRM','CRM'],
  'ad.t.live':['Données réelles','Live data','Canlı veriler']
 });
+X3({
+ 'pv.nav':['Ventes en ligne','Online sales','Online satışlar'],
+ 'pv.eyebrow':['Ventes en ligne · particuliers et agences','Online sales · owners and agencies','Online satışlar · bireyler ve ajanslar'],
+ 'pv.h1':['Vendez ou achetez en ligne, à visage découvert','Sell or buy online, in the open','Online satın alın ya da satın, her şey açık'],
+ 'pv.lede':['Le vendeur organise une ou deux visites, puis les acheteurs font leurs offres en ligne pendant 24 à 72 heures. Tout le monde voit les montants. Le vendeur choisit, la vente se signe chez le notaire.','The seller hosts one or two visits, then buyers make offers online for 24 to 72 hours. Everyone sees the amounts. The seller chooses, and the sale is signed at a notary.','Satıcı bir ya da iki ziyaret düzenler, ardından alıcılar 24–72 saat boyunca online teklif verir. Herkes tutarları görür. Satıcı seçer, satış noterde imzalanır.'],
+ 'pv.sell':['Vendre mon bien','Sell my property','Mülkümü sat'],'pv.mine':['Mes ventes','My sales','Satışlarım'],
+ 'pv.steps':[[['Visitez','Une ou deux dates de visite, sur inscription. L’adresse exacte est donnée aux inscrits.'],['Inscrivez-vous','Nom, téléphone, financement : en deux minutes, pour pouvoir faire des offres.'],['Faites vos offres','Pendant 24 à 72 h, par paliers. Une offre dans les 5 dernières minutes prolonge de 5 minutes.'],['Le vendeur choisit','Il retient une offre (pas forcément la plus haute) ; la vente se signe chez le notaire.']],
+  [['Visit','One or two visit dates, by booking. The exact address goes to those who book.'],['Register','Name, phone, financing: two minutes, so you can make offers.'],['Make offers','For 24 to 72 h, in steps. An offer in the last 5 minutes adds 5 minutes.'],['The seller chooses','They pick an offer (not always the highest); the sale is signed at a notary.']],
+  [['Ziyaret edin','Bir ya da iki ziyaret tarihi, kayıtla. Tam adres kayıt olanlara verilir.'],['Kayıt olun','Ad, telefon, finansman: teklif verebilmek için iki dakika.'],['Teklif verin','24–72 saat boyunca, adım adım. Son 5 dakikadaki teklif süreyi 5 dakika uzatır.'],['Satıcı seçer','Bir teklifi seçer (her zaman en yükseği değil); satış noterde imzalanır.']]],
+ 'pv.liveOnly':['Disponible sur immov.immo','Available on immov.immo','immov.immo üzerinde'],
+ 'pv.liveOnlyP':['Les ventes en ligne utilisent des comptes et des offres en temps réel : elles fonctionnent sur le site public.','Online sales use accounts and real-time offers: they work on the public site.','Online satışlar hesap ve anlık teklif kullanır: herkese açık sitede çalışır.'],
+ 'pv.soonH':['Les premières ventes arrivent bientôt','The first sales are coming soon','İlk satışlar yakında'],
+ 'pv.soonP':['Vous êtes propriétaire ou agent ? Préparez dès maintenant votre annonce : nous la vérifions avant l’ouverture.','Owner or agent? Prepare your listing now: we check it before launch.','Mülk sahibi ya da ajans mısınız? İlanınızı şimdi hazırlayın: açılıştan önce kontrol ediyoruz.'],
+ 'pv.adminPreview':['Aperçu équipe : ces annonces ne sont pas encore visibles du public.','Team preview: these listings are not public yet.','Ekip önizlemesi: bu ilanlar henüz herkese açık değil.'],
+ 'pv.none':['Aucune vente en ligne pour le moment.','No online sales right now.','Şu an online satış yok.'],
+ 'pv.private':['Particulier','Private owner','Bireysel satıcı'],'pv.agent':['Agence','Agency','Ajans'],'pv.agentLong':['Agent immobilier (carte T et mandat)','Estate agent (carte T and mandate)','Emlak danışmanı (carte T ve vekâlet)'],
+ 'pv.start':['Prix de départ','Starting price','Başlangıç fiyatı'],'pv.best':['Meilleure offre','Best offer','En iyi teklif'],'pv.when':['Calendrier','Timing','Takvim'],'pv.step':['Palier','Step','Adım'],
+ 'pv.nextVisit':[d=>`Visite ${d}`,d=>`Visit ${d}`,d=>`Ziyaret ${d}`],'pv.opens':[d=>`Offres le ${d}`,d=>`Offers ${d}`,d=>`Teklifler ${d}`],
+ 'pv.endsIn':[d=>`Se termine dans ${d}`,d=>`Ends in ${d}`,d=>`${d} sonra bitiyor`],'pv.ended':['Terminée','Ended','Bitti'],
+ 'pv.ph.upcoming':['Visites ouvertes','Visits open','Ziyaretler açık'],'pv.ph.live':['Offres en cours','Offers open','Teklifler açık'],'pv.ph.closed':['Offres closes','Offers closed','Teklifler kapandı'],'pv.ph.sold':['Vente conclue','Sold','Satıldı'],'pv.ph.unsold':['Non vendu','Not sold','Satılmadı'],
+ 'pv.st.draft':['Brouillon','Draft','Taslak'],'pv.st.submitted':['En vérification','Under review','İnceleniyor'],'pv.st.rejected':['À corriger','Needs changes','Düzeltilmeli'],'pv.st.withdrawn':['Retirée','Withdrawn','Geri çekildi'],
+ 'pv.notFound':['Annonce introuvable ou pas encore publiée.','Listing not found or not published yet.','İlan bulunamadı ya da henüz yayımlanmadı.'],
+ 'pv.f.surface':['Surface','Floor area','Alan'],'pv.f.rooms':['Pièces','Rooms','Oda'],'pv.f.charges':['Charges de copropriété','Service charges','Aidat'],'pv.f.tax':['Taxe foncière','Property tax','Emlak vergisi'],'pv.f.seller':['Vendeur','Seller','Satıcı'],
+ 'pv.perYear':[' / an',' / year',' / yıl'],'pv.card':['carte','card','kart'],
+ 'pv.rulesH':['Règles de la vente','Sale rules','Satış kuralları'],
+ 'pv.rules':[['Les offres sont des offres d’achat : elles vous engagent pendant dix jours après la fin de la période d’offres, mais ne forment pas la vente.','Le vendeur choisit librement l’offre qu’il retient, ou n’en retient aucune.','Une offre dans les 5 dernières minutes prolonge la période de 5 minutes.','Vous pouvez assortir votre offre d’une condition de prêt.','La vente est signée chez un notaire ; vous gardez vos 10 jours de rétractation après l’avant-contrat.','ImmoV fournit l’outil : ImmoV ne négocie pas, ne reçoit pas de fonds et ne prend pas de commission.'],
+  ['Offers are offers to buy: they bind you for ten days after the offer period ends, but do not by themselves make the sale.','The seller freely chooses which offer to accept, or none.','An offer in the last 5 minutes extends the period by 5 minutes.','You can make your offer subject to a mortgage.','The sale is signed at a notary; you keep your 10-day cooling-off period after the preliminary contract.','ImmoV provides the tool: ImmoV does not negotiate, hold funds or take a commission.'],
+  ['Teklifler satın alma teklifidir: teklif süresinin bitiminden sonra on gün sizi bağlar, ama satışı tek başına gerçekleştirmez.','Satıcı istediği teklifi seçmekte ya da hiçbirini seçmemekte serbesttir.','Son 5 dakikadaki bir teklif süreyi 5 dakika uzatır.','Teklifinizi kredi şartına bağlayabilirsiniz.','Satış noterde imzalanır; ön sözleşmeden sonra 10 günlük cayma hakkınız saklıdır.','ImmoV aracı sağlar: pazarlık yapmaz, para tutmaz, komisyon almaz.']],
+ 'pv.visits':['Visites','Visits','Ziyaretler'],'pv.address':['Adresse :','Address:','Adres:'],
+ 'pv.addrHidden':['L’adresse exacte est communiquée après inscription à une visite.','The exact address is shared once you book a visit.','Tam adres bir ziyarete kayıt olunca paylaşılır.'],
+ 'pv.book':['Réserver','Book','Rezerve et'],'pv.booked':['Réservé · annuler','Booked · cancel','Rezerve · iptal'],
+ 'pv.bookH':['Réserver la visite','Book the visit','Ziyareti rezerve et'],'pv.bookP':['Le vendeur voit votre nom et votre téléphone pour organiser la visite.','The seller sees your name and phone to arrange the visit.','Satıcı ziyareti düzenlemek için adınızı ve telefonunuzu görür.'],
+ 'pv.bookGo':['Confirmer','Confirm','Onayla'],'pv.bookOk':['Visite réservée : l’adresse est affichée.','Visit booked: the address is now shown.','Ziyaret rezerve edildi: adres gösteriliyor.'],'pv.unbooked':['Réservation annulée.','Booking cancelled.','Rezervasyon iptal edildi.'],
+ 'pv.room':['Salle des offres','Offer room','Teklif odası'],
+ 'pv.window':[(a,b)=>`Du ${a} au ${b}`,(a,b)=>`From ${a} to ${b}`,(a,b)=>`${a} – ${b}`],
+ 'pv.opensIn':['Ouverture des offres dans','Offers open in','Tekliflerin açılmasına'],'pv.endsIn2':['Fin dans','Ends in','Kalan'],
+ 'pv.yourOffer':['Votre offre (€)','Your offer (€)','Teklifiniz (€)'],'pv.offer':['Faire cette offre','Make this offer','Bu teklifi ver'],
+ 'pv.confirmOffer':[a=>`Confirmer ${a}`,a=>`Confirm ${a}`,a=>`${a} onayla`],
+ 'pv.minNext':[a=>`Offre minimale : ${a}.`,a=>`Minimum offer: ${a}.`,a=>`En düşük teklif: ${a}.`],
+ 'pv.offerOk':[a=>`Offre de ${a} enregistrée.`,a=>`Offer of ${a} placed.`,a=>`${a} teklif kaydedildi.`],
+ 'pv.loanCond':['Mon offre est sous condition d’obtention d’un prêt','My offer is subject to a mortgage','Teklifim kredi onayına bağlı'],'pv.loanTag':['sous condition de prêt','subject to mortgage','kredi şartlı'],
+ 'pv.you':['Vous','You','Siz'],'pv.bidder':[n=>`Enchérisseur ${n}`,n=>`Bidder ${n}`,n=>`Katılımcı ${n}`],'pv.noOffers':['Pas encore d’offre.','No offers yet.','Henüz teklif yok.'],
+ 'pv.ownerNoBid':['Vous êtes le vendeur : suivez les offres ici.','You are the seller: follow the offers here.','Satıcı sizsiniz: teklifleri buradan izleyin.'],
+ 'pv.closedBest':['Meilleure offre finale','Final best offer','Son en iyi teklif'],'pv.sellerChooses':['Le vendeur choisit son acquéreur.','The seller is choosing a buyer.','Satıcı alıcıyı seçiyor.'],
+ 'pv.chooseH':['À vous de choisir.','Your choice.','Seçim sizin.'],'pv.chooseP':['Retenez l’offre qui vous convient, pas forcément la plus haute.','Pick the offer that suits you, not always the highest.','Size uyan teklifi seçin, her zaman en yükseği değil.'],
+ 'pv.choose':['Retenir','Accept','Seç'],'pv.chooseSure':['Confirmer ce choix','Confirm this choice','Seçimi onayla'],'pv.chosen':['Acquéreur retenu : ses coordonnées sont affichées.','Buyer chosen: their details are shown.','Alıcı seçildi: bilgileri gösteriliyor.'],
+ 'pv.unsold':['Clôturer sans vendre','Close without selling','Satmadan kapat'],'pv.unsoldSure':['Confirmer : ne pas vendre','Confirm: do not sell','Onayla: satma'],
+ 'pv.soldP':['Le vendeur a retenu une offre. Merci aux participants.','The seller accepted an offer. Thanks to all bidders.','Satıcı bir teklifi kabul etti. Katılımcılara teşekkürler.'],
+ 'pv.dealSeller':['Votre acquéreur :','Your buyer:','Alıcınız:'],'pv.dealBuyer':['Votre offre a été retenue. Contact du vendeur :','Your offer was accepted. Seller contact:','Teklifiniz kabul edildi. Satıcı iletişimi:'],
+ 'pv.dealNext':['Prochaine étape : choisir un notaire et signer l’avant-contrat.','Next step: choose a notary and sign the preliminary contract.','Sonraki adım: bir noter seçip ön sözleşmeyi imzalamak.'],
+ 'pv.notPublic':['Cette annonce n’est pas encore publiée.','This listing is not published yet.','Bu ilan henüz yayımlanmadı.'],
+ 'pv.register':['S’inscrire pour faire une offre','Register to make offers','Teklif vermek için kayıt ol'],
+ 'pv.regP':['Deux minutes : nom, téléphone et financement. Le vendeur ne voit vos coordonnées que s’il retient votre offre.','Two minutes: name, phone and financing. The seller only sees your details if they accept your offer.','İki dakika: ad, telefon ve finansman. Satıcı bilgilerinizi yalnızca teklifinizi seçerse görür.'],
+ 'pv.regIntro':['Les autres participants vous voient sous un numéro, jamais sous votre nom.','Other bidders see you as a number, never by name.','Diğer katılımcılar sizi bir numara olarak görür, adınızla asla.'],
+ 'pv.registered':[n=>`Inscrit · enchérisseur ${n}`,n=>`Registered · bidder ${n}`,n=>`Kayıtlı · katılımcı ${n}`],
+ 'pv.regDone':['Vous pourrez faire vos offres ici dès l’ouverture.','You can make offers here once they open.','Teklifler açılınca buradan teklif verebilirsiniz.'],
+ 'pv.fullName':['Nom et prénom','Full name','Ad soyad'],'pv.phone':['Téléphone','Phone','Telefon'],
+ 'pv.finH':['Votre financement','Your financing','Finansmanınız'],
+ 'pv.fin.cash':['Fonds propres','Own funds','Kendi kaynak'],'pv.fin.loan_agreed':['Prêt déjà accordé','Mortgage already agreed','Kredi onaylı'],'pv.fin.loan_pending':['Prêt à obtenir','Mortgage to obtain','Kredi alınacak'],
+ 'pv.rulesAccept':['J’ai lu les règles de la vente : mes offres sont des offres d’achat valables dix jours, et le vendeur choisit librement.','I have read the sale rules: my offers are offers to buy valid for ten days, and the seller chooses freely.','Satış kurallarını okudum: tekliflerim on gün geçerli satın alma teklifidir ve satıcı serbestçe seçer.'],
+ 'pv.needRules':['Merci d’accepter les règles de la vente.','Please accept the sale rules.','Lütfen satış kurallarını kabul edin.'],
+ 'pv.registerGo':['M’inscrire','Register','Kayıt ol'],'pv.regOk':['Inscription enregistrée.','You are registered.','Kaydınız alındı.'],
+ 'pv.ownerStats':[(a,b,c)=>`${a} visite(s) réservée(s) · ${b} inscrit(s) · ${c} offre(s)`,(a,b,c)=>`${a} visit booking(s) · ${b} bidder(s) · ${c} offer(s)`,(a,b,c)=>`${a} ziyaret · ${b} katılımcı · ${c} teklif`],
+ 'pv.edit':['Modifier','Edit','Düzenle'],'pv.payFee':[a=>`Payer les frais (${a})`,a=>`Pay the fee (${a})`,a=>`Ücreti öde (${a})`],
+ 'pv.approve':['Valider la publication','Approve','Yayını onayla'],'pv.reject':['Demander des corrections','Ask for changes','Düzeltme iste'],'pv.rejectWhy':['Ce qu’il faut corriger (visible par le vendeur)','What to fix (shown to the seller)','Düzeltilecekler (satıcı görür)'],
+ 'pv.rejectedWhy':['À corriger :','To fix:','Düzeltilecek:'],'pv.approved':['Annonce validée.','Listing approved.','İlan onaylandı.'],
+ 'pv.reviewP':['Nous vérifions votre annonce sous 48 h ouvrées.','We review your listing within 2 working days.','İlanınızı 2 iş günü içinde inceliyoruz.'],
+ 'pv.feeDue':[a=>`Frais de dépôt à régler : ${a}.`,a=>`Listing fee due: ${a}.`,a=>`Ödenecek ilan ücreti: ${a}.`],'pv.feePaid':['Frais réglés.','Fee paid.','Ücret ödendi.'],'pv.feeNot':['non réglés','not paid','ödenmedi'],'pv.feeState':['Frais','Fee','Ücret'],'pv.feeItem':['dépôt d’annonce de vente en ligne','online sale listing fee','online satış ilan ücreti'],
+ 'pv.reserve':['Prix de réserve','Reserve price','Rezerv fiyat'],'pv.reserveMine':[a=>`Votre prix de réserve (jamais affiché) : ${a}.`,a=>`Your reserve price (never shown): ${a}.`,a=>`Rezerv fiyatınız (asla gösterilmez): ${a}.`],
+ 'pv.reserveP':['Facultatif, jamais affiché : il vous sert de repère au moment de choisir.','Optional and never shown: your own benchmark when choosing.','İsteğe bağlı, asla gösterilmez: seçerken kendi referansınız.'],
+ 'pv.bookingsH':[n=>`Visites réservées (${n})`,n=>`Visit bookings (${n})`,n=>`Ziyaret rezervasyonları (${n})`],
+ 'pv.signinMine':['Connectez-vous pour voir vos annonces et vos participations.','Sign in to see your listings and bids.','İlanlarınızı ve tekliflerinizi görmek için giriş yapın.'],
+ 'pv.signinSell':['Créez un compte gratuit pour déposer votre annonce.','Create a free account to post your listing.','İlan vermek için ücretsiz hesap oluşturun.'],
+ 'pv.myListings':['Mes annonces','My listings','İlanlarım'],'pv.myBids':['Mes visites et offres','My visits and offers','Ziyaret ve tekliflerim'],
+ 'pv.noMine':['Pas encore d’annonce.','No listings yet.','Henüz ilan yok.'],'pv.noBids':['Pas encore de visite ni d’offre.','No visits or offers yet.','Henüz ziyaret ya da teklif yok.'],
+ 'pv.newH':['Déposer mon bien','Post my property','Mülkümü ilana koy'],
+ 'pv.newLede':[f=>`Présentez votre bien, choisissez une ou deux dates de visite, puis la période d’offres. Frais fixes : ${f} par annonce, sans commission. Nous vérifions chaque annonce avant publication.`,f=>`Present your property, pick one or two visit dates, then the offer period. Flat fee: ${f} per listing, no commission. We check every listing before it goes live.`,f=>`Mülkünüzü tanıtın, bir ya da iki ziyaret tarihi ve teklif dönemini seçin. Sabit ücret: ilan başına ${f}, komisyon yok. Her ilanı yayından önce kontrol ediyoruz.`],
+ 'pv.s.who':['Vous êtes','You are','Siz'],'pv.s.prop':['Le bien','The property','Mülk'],'pv.s.photos':['Photos','Photos','Fotoğraflar'],'pv.s.price':['Prix','Price','Fiyat'],'pv.s.visits':['Visites','Visits','Ziyaretler'],'pv.s.offers':['Période d’offres','Offer period','Teklif dönemi'],'pv.s.decl':['Engagements','Commitments','Taahhütler'],
+ 'pv.agency':['Agence','Agency','Ajans'],'pv.cardNo':['N° de carte professionnelle (carte T)','Professional card no. (carte T)','Mesleki kart no. (carte T)'],
+ 'pv.f.title':['Titre','Title','Başlık'],'pv.f.titleEx':['3 pièces lumineux avec balcon','Bright 2-bed flat with balcony','Balkonlu aydınlık 3 oda'],'pv.f.kind':['Type de bien','Property type','Mülk türü'],
+ 'pv.f.city':['Ville','Town','Şehir'],'pv.f.postcode':['Code postal','Postcode','Posta kodu'],'pv.f.address':['Adresse exacte','Exact address','Tam adres'],
+ 'pv.f.addressP':['Jamais affichée publiquement : seulement aux personnes inscrites à une visite.','Never shown publicly: only to people who book a visit.','Herkese gösterilmez: yalnızca ziyarete kayıt olanlara.'],
+ 'pv.f.desc':['Description','Description','Açıklama'],
+ 'pv.photosP':['Jusqu’à 12 photos ; la première sert de couverture. Évitez les visages et les plaques.','Up to 12 photos; the first is the cover. Avoid faces and number plates.','En fazla 12 fotoğraf; ilki kapak olur. Yüz ve plaka göstermeyin.'],
+ 'pv.addPhotos':['Ajouter des photos','Add photos','Fotoğraf ekle'],'pv.noPhotos':['Aucune photo pour l’instant.','No photos yet.','Henüz fotoğraf yok.'],'pv.rmPhoto':['Retirer la photo','Remove photo','Fotoğrafı kaldır'],'pv.cover':['Couverture','Cover','Kapak'],'pv.max12':['12 photos maximum.','12 photos maximum.','En fazla 12 fotoğraf.'],
+ 'pv.visitsP':['Une ou deux dates, avant l’ouverture des offres. Les acheteurs réservent un créneau ; vous voyez qui vient.','One or two dates, before offers open. Buyers book a slot; you see who is coming.','Teklifler açılmadan önce bir ya da iki tarih. Alıcılar saat ayırır; kimin geleceğini görürsünüz.'],
+ 'pv.visitN':[n=>`Visite ${n}`,n=>`Visit ${n}`,n=>`Ziyaret ${n}`],'pv.optional':['(facultative)','(optional)','(isteğe bağlı)'],
+ 'pv.date':['Date','Date','Tarih'],'pv.from':['De','From','Başlangıç'],'pv.to':['À','To','Bitiş'],'pv.cap':['Places','Places','Kişi'],
+ 'pv.offersStart':['Début des offres','Offers open','Teklif başlangıcı'],'pv.duration':['Durée','Duration','Süre'],
+ 'pv.offersP':['Au moins 3 jours après aujourd’hui et après la dernière visite. Durée de 24 à 72 h.','At least 3 days from today and after the last visit. Lasts 24 to 72 h.','Bugünden en az 3 gün sonra ve son ziyaretten sonra. 24–72 saat sürer.'],
+ 'pv.phonePriv':['Votre téléphone (donné seulement à l’acquéreur retenu)','Your phone (shared only with the buyer you choose)','Telefonunuz (yalnızca seçtiğiniz alıcıyla paylaşılır)'],
+ 'pv.decl':[['Je suis propriétaire du bien, ou mandaté par écrit par le propriétaire.','Les informations et photos sont exactes et à jour.','Les diagnostics obligatoires seront disponibles lors des visites.','Je comprends qu’ImmoV fournit l’outil sans négocier ni intervenir dans la vente, que les offres ne forment pas la vente et que je choisis librement.','J’accepte les conditions et les frais de dépôt de {fee}, remboursés si l’annonce est refusée.'],
+  ['I own the property, or have the owner’s written mandate.','The information and photos are accurate and up to date.','The mandatory surveys will be available at the visits.','I understand that ImmoV provides the tool without negotiating or taking part in the sale, that offers do not make the sale and that I choose freely.','I accept the terms and the {fee} listing fee, refunded if the listing is refused.'],
+  ['Mülkün sahibiyim ya da sahibinden yazılı vekâletim var.','Bilgiler ve fotoğraflar doğru ve güncel.','Zorunlu teşhis raporları ziyaretlerde hazır olacak.','ImmoV’un pazarlık yapmadan ve satışa karışmadan yalnızca araç sağladığını, tekliflerin satışı oluşturmadığını ve serbestçe seçtiğimi anlıyorum.','Koşulları ve {fee} ilan ücretini kabul ediyorum; ilan reddedilirse iade edilir.']],
+ 'pv.saveDraft':['Enregistrer le brouillon','Save draft','Taslağı kaydet'],'pv.submit':['Envoyer pour vérification','Send for review','İncelemeye gönder'],
+ 'pv.saved':['Brouillon enregistré.','Draft saved.','Taslak kaydedildi.'],'pv.submitted':['Annonce envoyée : nous la vérifions.','Listing sent: we are reviewing it.','İlan gönderildi: inceliyoruz.'],
+ 'pv.missing':[x=>`À compléter : ${x}.`,x=>`Please fill in: ${x}.`,x=>`Doldurulacak: ${x}.`],
+ 'pv.e.3days':['Les offres doivent commencer au moins 3 jours après aujourd’hui.','Offers must start at least 3 days from today.','Teklifler bugünden en az 3 gün sonra başlamalı.'],
+ 'pv.e.window':['Choisissez le début et la durée de la période d’offres.','Choose when offers start and how long they last.','Teklif başlangıcını ve süresini seçin.'],
+ 'pv.e.visit':['Ajoutez au moins une date de visite, à venir et avant les offres.','Add at least one future visit date before the offers.','Tekliflerden önce en az bir gelecek ziyaret tarihi ekleyin.'],
+ 'pv.e.visitBefore':['Les visites doivent se terminer avant l’ouverture des offres.','Visits must end before offers open.','Ziyaretler teklifler açılmadan bitmeli.'],
+ 'pv.e.decl':['Merci de cocher tous les engagements.','Please tick all commitments.','Lütfen tüm taahhütleri işaretleyin.'],
+ 'pv.e.min':[a=>`L’offre minimale est de ${a}.`,a=>`The minimum offer is ${a}.`,a=>`En düşük teklif ${a}.`],
+ 'pv.e.reg':['Inscrivez-vous d’abord pour faire une offre.','Register first to make an offer.','Teklif için önce kayıt olun.'],
+ 'pv.e.closed':['La période d’offres est terminée.','The offer period has ended.','Teklif dönemi bitti.'],'pv.e.notyet':['Les offres ne sont pas encore ouvertes.','Offers are not open yet.','Teklifler henüz açılmadı.'],
+ 'pv.e.full':['Ce créneau est complet.','This slot is full.','Bu saat dolu.'],'pv.e.seller':['Vous êtes le vendeur de ce bien.','You are the seller of this property.','Bu mülkün satıcısı sizsiniz.'],
+ 'pv.e.locked':['Annonce validée : elle ne peut plus être modifiée. Écrivez-nous pour toute correction.','Approved listing: it can no longer be edited. Write to us for any change.','Onaylı ilan artık düzenlenemez. Değişiklik için bize yazın.'],
+ 'pv.e.notopen':['Cette vente n’est pas ouverte.','This sale is not open.','Bu satış açık değil.'],'pv.e.dup':['C’est déjà fait.','Already done.','Zaten yapıldı.'],
+ 'k.appartement':['Appartement','Flat','Daire'],'k.maison':['Maison','House','Ev'],'k.terrain':['Terrain','Land','Arsa'],'k.local':['Local commercial','Commercial unit','Dükkân'],'k.parking':['Parking / box','Parking / garage','Otopark / garaj'],'k.immeuble':['Immeuble','Building','Bina'],'k.autre':['Autre','Other','Diğer'],
+ 'lv.ck.pv_rules':['Règles d’une vente en ligne','Online sale rules','Online satış kuralları'],'lv.ck.pv_seller_declarations':['Engagements vendeur','Seller commitments','Satıcı taahhütleri'],'lv.ck.pv_fee_terms':['Frais de dépôt','Listing fee','İlan ücreti']
+});
 
 (function(){
 "use strict";
@@ -3254,13 +3427,13 @@ const isPro=()=>(typeof LIVE!=='undefined'&&LIVE.on)?LIVE.premium():ACC().plan==
 const ROLES=['buyer','lawyer','broker','partner','admin'];
 const ROLE_HOME={buyer:'recherche',lawyer:'avocat',broker:'courtier',partner:'partenaire',admin:'admin'};
 const NAV={
-  buyer:[['recherche','n3.search'],['calendrier','n3.cal'],['dossiers','n3.dossiers'],['resultats','n3.results'],['guide','n3.guide'],['tarifs','n3.pricing']],
+  buyer:[['recherche','n3.search'],['ventes','pv.nav'],['calendrier','n3.cal'],['dossiers','n3.dossiers'],['resultats','n3.results'],['guide','n3.guide'],['tarifs','n3.pricing']],
   lawyer:[['avocat','n3.bo'],['recherche','n3.search'],['calendrier','n3.cal'],['tarifs','n3.pricing']],
   broker:[['courtier','n3.leads'],['recherche','n3.search'],['tarifs','n3.pricing']],
   partner:[['partenaire','n3.missions'],['recherche','n3.search'],['tarifs','n3.pricing']],
-  admin:[['admin','n3.admin'],['recherche','n3.search'],['dossiers','n3.dossiers'],['resultats','n3.results'],['guide','n3.guide'],['tarifs','n3.pricing']]
+  admin:[['admin','n3.admin'],['recherche','n3.search'],['ventes','pv.nav'],['dossiers','n3.dossiers'],['resultats','n3.results'],['guide','n3.guide'],['tarifs','n3.pricing']]
 };
-const NAVGROUP=h=>/^dossier-/.test(h)?'dossiers':/^(dep|tj)-/.test(h)||h==='departements'?'':
+const NAVGROUP=h=>/^dossier-/.test(h)?'dossiers':/^(vente-|vendre|mes-ventes)/.test(h)?'ventes':/^(dep|tj)-/.test(h)||h==='departements'?'':
   ({prix:'resultats',frais:'guide',auriol:'guide','cas-auriol':'guide',entrainement:'guide',simulateur:'guide',jeu:'guide',blueprint:'admin'})[h]||h;
 
 /* ---------- logging (activity log for dossiers) ---------- */
@@ -3309,6 +3482,7 @@ function route(){
   else if((m=h.match(/^(dep|tj)-([a-z0-9-]+)$/))){showTab('seo');title=SEO.page(m[1],m[2]);}
   else if((m=h.match(/^guide-([a-z0-9-]+)$/))){showTab('guide');title=Guide.render(m[1]);}
   else if((m=h.match(/^admin-([a-z0-9-]+)$/))){showTab('admin');title=Admin.render(m[1]);}
+  else if(/^(vente|vendre)-[0-9a-f-]{36}$/.test(h)){showTab('pv');PV.render(h);title=t('pv.nav');}
   else{const v=ROUTES[h]||'ilanlar';showTab(v);title=onShow(v,h);}
   renderNav();document.title=(title?title+' · ':'')+'ImmoV';
 }
@@ -3318,6 +3492,7 @@ function onShow(v,h){
     case 'guide':return Guide.render('');
     case 'train':return Train.render(h==='simulateur'?'sim':'game');
     case 'pricing':return Pricing.render();
+    case 'pv':PV.render(h);return t('pv.nav');
     case 'avocat':return Lawyer.render();
     case 'courtier':return Broker.render();
     case 'partenaire':return Partner.render();
@@ -4231,6 +4406,7 @@ const Legal={
    <h2>1. Objet</h2><p>ImmoV aide les particuliers à repérer, comprendre et préparer un achat immobilier aux enchères judiciaires. Le service ne remplace pas un avocat : seul un avocat inscrit au barreau du tribunal peut enchérir et vous conseiller.</p>
    <h2>2. Compte</h2><p>La création d’un compte est gratuite. Vous êtes responsable de la confidentialité de votre mot de passe et de l’exactitude des informations fournies.</p>
    <h2>3. Formules</h2><p><b>Freemium</b> (gratuit) : recherche, carte, tableau et calendrier ; 5 synthèses de risque par semaine ; 1 alerte ; 1 dossier d’enchère actif ; 20 dernières adjudications ; guide, jeu et simulateur.<br><b>Premium</b> (payant) : synthèses, alertes et dossiers illimités ; historique complet des adjudications ; export de la fiche de coût ; et, lorsqu’elles sont indiquées comme disponibles, la synthèse automatique du cahier des conditions de vente et le partage d’équipe.</p>
+   <h2>3 bis. Ventes en ligne entre particuliers et agences</h2><p>ImmoV met à la disposition des vendeurs (particuliers ou agents immobiliers titulaires de la carte professionnelle et d’un mandat) un outil pour présenter leur bien, organiser une ou deux dates de visite puis recueillir des offres d’achat pendant une période fixée. ImmoV n’est ni mandataire, ni intermédiaire de la vente : ImmoV ne négocie pas, ne détient pas de fonds et ne perçoit aucune commission sur le prix. Le dépôt d’une annonce coûte ${B('montant TTC')} par bien, payé avant la mise en ligne et remboursé si ImmoV refuse l’annonce. ImmoV vérifie chaque annonce avant publication et peut la refuser. Les offres déposées sont des offres d’achat, valables dix jours après la fin de la période d’offres ; elles ne forment pas la vente. Le vendeur choisit librement l’offre qu’il retient, ou n’en retient aucune. La vente est ensuite conclue par un avant-contrat puis un acte authentique chez un notaire, avec les droits de l’acquéreur (dont le délai de rétractation de dix jours après l’avant-contrat). Le vendeur garantit être propriétaire ou mandaté, l’exactitude des informations et la mise à disposition des diagnostics obligatoires lors des visites.</p>
    <h2>4. Prix et paiement</h2><p>Premium coûte 14 € par mois ou 108 € par an, ${B('TTC, ou « TVA non applicable, art. 293 B du CGI »')}. Le paiement est effectué d’avance via PayPal, par compte PayPal ou par carte bancaire. Le prix applicable est celui affiché au moment de la souscription.</p>
    <h2>5. Durée, renouvellement et résiliation</h2><p>L’abonnement est conclu pour un mois ou un an et se renouvelle tacitement pour la même durée. Pour l’abonnement annuel, nous vous informons par écrit, au plus tôt trois mois et au plus tard un mois avant l’échéance, de la possibilité de ne pas le reconduire (article L215-1 du Code de la consommation). Vous pouvez résilier à tout moment depuis « Mon abonnement » ; l’accès Premium reste ouvert jusqu’à la fin de la période payée.</p>
    <h2>6. Droit de rétractation</h2><p>Vous disposez de 14 jours à compter de la souscription pour vous rétracter, sans motif (article L221-18). En demandant l’accès immédiat à Premium, vous acceptez que le service commence avant la fin de ce délai ; en cas de rétractation, vous payez le service fourni jusqu’à votre demande, au prorata (article L221-25). Pour vous rétracter, écrivez à ${B('adresse e-mail de contact')} en indiquant : « Je vous notifie par la présente ma rétractation du contrat portant sur l’abonnement Premium souscrit le […], nom, adresse e-mail du compte, date ».</p>
@@ -4381,12 +4557,13 @@ var LIVE={on:false,sb:null,user:null,profile:null,cfg:{},
    <h3>${t('gd.consents')}</h3><ul class="logl">${(c.data||[]).map(x=>`<li><time>${fdt(new Date(x.created_at).getTime())}</time><span>${esc(t('lv.ck.'+x.kind)||x.kind)} · ${x.granted?t('lv.gr'):t('lv.ref')}</span></li>`).join('')||`<li><span class="note">—</span></li>`}</ul>
    <div class="macts"><button type="button" class="btn ghost" id="gdDel">${t('lv.delAcc')}</button><button type="button" class="btn" id="gdExp">${t('gd.exp')}</button></div><p class="note" id="gdMsg" role="status"></p>`);
   b.querySelector('#gdExp').addEventListener('click',async()=>{const q=n=>this.sb.from(n).select('*');
-   const [pr,us,cs,sb_,pm,ld,fl]=await Promise.all([q('profiles'),q('user_state'),q('consents'),q('subscriptions'),q('payments'),q('leads'),this.listVault()]);
-   const out={exported_at:new Date().toISOString(),profile:pr.data,app_data:us.data,consents:cs.data,subscriptions:sb_.data,payments:(pm.data||[]).map(({raw,...x})=>x),requests:ld.data,vault_files:fl};
+   const [pr,us,cs,sb_,pm,ld,fl,pl,pb,pd,po]=await Promise.all([q('profiles'),q('user_state'),q('consents'),q('subscriptions'),q('payments'),q('leads'),this.listVault(),this.sb.from('pv_listings').select('*').eq('owner',this.user.id),this.sb.from('pv_bookings').select('*').eq('user_id',this.user.id),this.sb.from('pv_bidders').select('*').eq('user_id',this.user.id),this.sb.from('pv_offers').select('*').eq('user_id',this.user.id)]);
+   const out={exported_at:new Date().toISOString(),profile:pr.data,app_data:us.data,consents:cs.data,subscriptions:sb_.data,payments:(pm.data||[]).map(({raw,...x})=>x),requests:ld.data,vault_files:fl,online_sales:{listings:pl.data,visit_bookings:pb.data,bidder_registrations:pd.data,offers:po.data}};
    const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='immov-mes-donnees.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast(t('x3.saved'));});
   b.querySelector('#gdDel').addEventListener('click',async()=>{const d_=b.querySelector('#gdDel');if(d_.dataset.sure!=='1'){d_.dataset.sure='1';d_.textContent=t('lv.delSure');d_.classList.remove('ghost');return;}
    d_.disabled=true;b.querySelector('#gdMsg').textContent=t('lv.wait');
    try{const files=await this.listVault();if(files.length)await this.sb.storage.from('vault').remove(files);
+    try{const st=this.sb.storage.from('pv-photos'),u=this.user.id,top=(await st.list(u,{limit:1000})).data||[];let pf=[];for(const d of top){if(d.id){pf.push(u+'/'+d.name);continue;}const inner=(await st.list(u+'/'+d.name,{limit:1000})).data||[];pf=pf.concat(inner.map(x=>u+'/'+d.name+'/'+x.name));}if(pf.length)await st.remove(pf);}catch(e){console.warn(e);}
     const {error}=await this.sb.rpc('delete_my_account');if(error)throw error;
     try{await this.sb.auth.signOut({scope:'local'});}catch(e){}closeModal();this.wipeLocal();toast(t('lv.deleted'));go('recherche');
    }catch(e){b.querySelector('#gdMsg').textContent=t('lv.e.gen');d_.disabled=false;}});
@@ -4540,8 +4717,9 @@ const CRM={tab:'customers',seg:'all',q:'',sort:'new',data:null,
   if(!LIVE.on||!LIVE.isAdmin()){box.innerHTML=`<p class="muted">The CRM works on immov.immo when you are signed in with the admin account.</p>`;return;}
   if(!this.data){box.innerHTML=`<p class="muted">${t('lv.wait')}</p>`;try{await LIVE.loadCfg();await this.load();}catch(e){console.warn(e);box.innerHTML=`<p class="muted">${t('lv.e.gen')}</p>`;return;}}
   const D=this.data;
-  box.innerHTML=`<div class="crmhead"><div class="chiprow">${[['customers','Customers'],['payments','Payments'],['requests','Requests & feedback']].map(([k,l])=>`<button type="button" class="chip" data-tab="${k}" aria-pressed="${this.tab===k}">${l}</button>`).join('')}</div><button type="button" class="btn ghost sm" id="crmR">Refresh</button></div>
-   <div id="crmBody">${this.tab==='payments'?this.payments(D):this.tab==='requests'?this.requests(D):this.customers(D)}</div>`;
+  box.innerHTML=`<div class="crmhead"><div class="chiprow">${[['customers','Customers'],['payments','Payments'],['pv','Online sales'],['requests','Requests & feedback']].map(([k,l])=>`<button type="button" class="chip" data-tab="${k}" aria-pressed="${this.tab===k}">${l}</button>`).join('')}</div><button type="button" class="btn ghost sm" id="crmR">Refresh</button></div>
+   <div id="crmBody">${this.tab==='payments'?this.payments(D):this.tab==='requests'?this.requests(D):this.tab==='pv'?'':this.customers(D)}</div>`;
+  if(this.tab==='pv')PV.adminTab();
   box.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{this.tab=b.dataset.tab;this.render();}));
   box.querySelector('#crmR').addEventListener('click',async()=>{this.data=null;await this.render();toast('Updated');});
   box.querySelectorAll('[data-seg]').forEach(b=>b.addEventListener('click',()=>{this.seg=b.dataset.seg;this.render();}));
@@ -4580,6 +4758,272 @@ const CRM={tab:'customers',seg:'all',q:'',sort:'new',data:null,
 window.addEventListener('hashchange',()=>{if(location.hash==='#crm')location.replace('#admin-crm');});
 if(location.hash==='#crm')history.replaceState(null,'','#admin-crm');
 window.ENCH_CRM=CRM;
+
+/* ================= Ventes en ligne (private online sales): sellers post, 1–2 visit dates, then a 24–72 h offer window; the seller chooses ================= */
+const PV={timer:null,
+ photo(p){return /^https?:/.test(p)?p:LIVE.URL+'/storage/v1/object/public/pv-photos/'+p;},
+ dt(x,o){return x?new Date(x).toLocaleString(LANG==='en'?'en-GB':LANG==='tr'?'tr-TR':'fr-FR',o||{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';},
+ local(x){if(!x)return '';const d=new Date(x),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;},
+ left(ms){if(ms<=0)return '0 min';const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return h>=24?`${Math.floor(h/24)} j ${h%24} h`:h?`${h} h ${String(m).padStart(2,'0')}`:`${m} min ${String(s).padStart(2,'0')} s`;},
+ phase(l){const n=Date.now();if(l.status==='sold')return 'sold';if(l.status==='unsold')return 'unsold';if(l.status!=='approved')return l.status;
+  if(l.offers_start&&n<new Date(l.offers_start))return 'upcoming';if(l.offers_end&&n<new Date(l.offers_end))return 'live';return 'closed';},
+ chip(l,s){const ph=this.phase(l),best=s&&s.best;
+  const M={upcoming:['pv.ph.upcoming','ok'],live:['pv.ph.live','warn'],closed:['pv.ph.closed',''],sold:['pv.ph.sold',''],unsold:['pv.ph.unsold',''],draft:['pv.st.draft',''],submitted:['pv.st.submitted','warn'],rejected:['pv.st.rejected','bad'],withdrawn:['pv.st.withdrawn','']}[ph]||['pv.st.draft',''];
+  return `<span class="crmb ${M[1]}">${t(M[0])}${ph==='live'&&best?' · '+eur(best):''}</span>`;},
+ err(e){const m=String((e&&e.message)||e||'');const map=[[/at least 3 days/,'pv.e.3days'],[/12 hours to 7 days/,'pv.e.window'],[/visit date before/,'pv.e.visit'],[/offer window required/,'pv.e.window'],[/minimum offer is ([\d.]+)/,'pv.e.min'],[/register to make offers/,'pv.e.reg'],[/offers are closed/,'pv.e.closed'],[/have not started/,'pv.e.notyet'],[/visit full/,'pv.e.full'],[/you are the seller/,'pv.e.seller'],[/locked once approved/,'pv.e.locked'],[/listing not open/,'pv.e.notopen'],[/duplicate key/,'pv.e.dup']];
+  for(const [r,k] of map){const mm=m.match(r);if(mm)return k==='pv.e.min'?t(k,eur(+mm[1])):t(k);}return t('lv.e.gen');},
+ off(){return `<div class="card" style="max-width:720px"><h3>${t('pv.liveOnly')}</h3><p class="muted">${t('pv.liveOnlyP')}</p><p><a class="btn" href="https://immov.immo/#ventes" target="_blank" rel="noopener">immov.immo</a></p></div>`;},
+ hero(){return `<div class="pagehead"><div><p class="eyebrow">${t('pv.eyebrow')}</p><h1>${t('pv.h1')}</h1><p class="lede">${t('pv.lede')}</p></div><div class="pvcta"><a class="btn cta" href="#vendre">${t('pv.sell')}</a><a class="btn ghost" href="#mes-ventes">${t('pv.mine')}</a></div></div>
+  <ol class="pvsteps">${ARR('pv.steps').map(([a,b],i)=>`<li><span class="n">${i+1}</span><div><b>${esc(a)}</b><p class="muted small">${esc(b)}</p></div></li>`).join('')}</ol>`;},
+ async render(h){const box=$('#v-pv');clearInterval(this.timer);this.tk=(this.tk||0)+1;this.cur=null;
+  if(h==='vendre')return this.form(null);
+  if(h==='mes-ventes')return this.mine();
+  let m=h.match(/^vendre-([0-9a-f-]{36})$/);if(m)return this.form(m[1]);
+  m=h.match(/^vente-([0-9a-f-]{36})$/);if(m)return this.page(m[1]);
+  return this.list();},
+ async list(){const box=$('#v-pv');box.innerHTML=this.hero()+`<div id="pvList"><p class="muted">${t('lv.wait')}</p></div>`;
+  if(!LIVE.on||!LIVE.sb){$('#pvList').innerHTML=this.off();return t('pv.nav');}
+  const tk=this.tk;await LIVE.loadCfg();const on=LIVE.cfg.private_sales_enabled===true;
+  const {data,error}=await LIVE.sb.from('pv_listings').select('id,title,kind,city,postcode,surface,rooms,photos,start_price,offers_start,offers_end,status,seller_type,agency_name,owner').in('status',['approved','sold','unsold']).order('offers_start',{ascending:true}).limit(200);
+  if(error){if($('#pvList'))$('#pvList').innerHTML=`<p class="muted">${t('lv.e.gen')}</p>`;return t('pv.nav');}
+  const L=data||[];let S={};if(L.length){const r=await LIVE.sb.rpc('pv_summary',{p_ids:L.map(x=>x.id)});(r.data||[]).forEach(s=>S[s.listing_id]=s);}
+  if(tk!==this.tk||!$('#pvList'))return;
+  const ord={live:0,upcoming:1,closed:2,sold:3,unsold:4};L.sort((a,b)=>(ord[this.phase(a)]??5)-(ord[this.phase(b)]??5));
+  $('#pvList').innerHTML=(!on&&!LIVE.isAdmin()?`<div class="card pvsoon"><h3>${t('pv.soonH')}</h3><p class="muted">${t('pv.soonP')}</p><a class="btn" href="#vendre">${t('pv.sell')}</a></div>`:'')+
+   (L.length?`${!on?`<p class="note">${t('pv.adminPreview')}</p>`:''}<div class="pvgrid">${L.map(l=>this.card(l,S[l.id])).join('')}</div>`:(on||LIVE.isAdmin()?`<div class="card"><p class="muted">${t('pv.none')}</p></div>`:''));
+  return t('pv.nav');},
+ card(l,s){s=s||{};const ph=this.phase(l),img=l.photos&&l.photos[0]?`<img src="${esc(this.photo(l.photos[0]))}" alt="" loading="lazy">`:illo({id:l.id,cat:l.kind});
+  const when=!['approved','sold','unsold'].includes(l.status)?(l.offers_start?t('pv.opens',this.dt(l.offers_start)):'—'):ph==='upcoming'?(s.next_visit?t('pv.nextVisit',this.dt(s.next_visit)):t('pv.opens',this.dt(l.offers_start))):ph==='live'?t('pv.endsIn',this.left(new Date(l.offers_end)-Date.now())):t('pv.ended');
+  return `<a class="pvcard" href="#vente-${l.id}"><div class="ph">${img}</div><div class="bd"><div class="top">${this.chip(l,s)}<span class="muted small">${esc(t('k.'+l.kind)||l.kind)}${l.surface?' · '+esc(String(l.surface))+' m²':''}</span></div>
+   <h3>${esc(l.title)}</h3><p class="muted small">${esc(l.city)} (${esc(l.postcode)}) · ${l.seller_type==='agent'?esc(l.agency_name||t('pv.agent')):t('pv.private')}</p>
+   <div class="pr"><div><span class="k">${t('pv.start')}</span><b class="num">${eur(l.start_price)}</b></div>${s.best?`<div><span class="k">${t('pv.best')}</span><b class="num">${eur(s.best)}</b></div>`:''}<div class="w"><span class="k">${t('pv.when')}</span><b>${when}</b></div></div></div></a>`;},
+ async page(id){const box=$('#v-pv');box.innerHTML=`<p class="muted">${t('lv.wait')}</p>`;
+  if(!LIVE.on||!LIVE.sb){box.innerHTML=this.hero()+this.off();return t('pv.nav');}
+  const tk=this.tk;await LIVE.loadCfg();const sb=LIVE.sb,uid=LIVE.user&&LIVE.user.id;
+  const {data:l}=await sb.from('pv_listings').select('*').eq('id',id).maybeSingle();
+  if(!l){box.innerHTML=`<p class="crumbs"><a href="#ventes">${t('pv.nav')}</a></p><div class="card"><p>${t('pv.notFound')}</p></div>`;return t('pv.nav');}
+  const own=uid&&l.owner===uid,adm=LIVE.isAdmin();
+  const [sl,sm,fd,bk,bd]=await Promise.all([sb.from('pv_slots').select('*').eq('listing_id',id).order('starts_at'),sb.rpc('pv_summary',{p_ids:[id]}),sb.rpc('pv_feed',{p_listing:id}),uid?sb.from('pv_bookings').select('*').eq('listing_id',id):{data:[]},uid?sb.from('pv_bidders').select('*').eq('listing_id',id):{data:[]}]);
+  const slots=sl.data||[],sum=(sm.data||[])[0]||{},feed=fd.data||[],books=bk.data||[],bidders=bd.data||[];
+  const myBook=books.filter(b=>b.user_id===uid),meBid=bidders.find(b=>b.user_id===uid);
+  const N={data:null},[ad,dl,of,pp]=await Promise.all([uid&&(own||adm||myBook.length)?sb.rpc('pv_visit_info',{p_listing:id}):N,uid&&l.status==='sold'?sb.rpc('pv_deal',{p_listing:id}):N,own||adm?sb.from('pv_offers').select('*').eq('listing_id',id).order('amount',{ascending:false}):N,own||adm?sb.from('pv_private').select('*').eq('listing_id',id).maybeSingle():N]);
+  const addr=ad.data,deal=dl.data,offersFull=of.data||[],priv=pp.data;
+  if(tk!==this.tk)return;
+  this.cur={l,slots,sum,feed,books,bidders,myBook,meBid,addr,deal,offersFull,priv,own,adm};
+  this.draw();
+  if(['upcoming','live'].includes(this.phase(l)))this.timer=setInterval(()=>this.tick(),1000);
+  return l.title;},
+ draw(){const C=this.cur,l=C.l,ph=this.phase(l),box=$('#v-pv');
+  const photos=l.photos||[];const F=(k,v)=>v==null||v===''?'':`<div><span class="k">${k}</span><b>${v}</b></div>`;
+  box.innerHTML=`<p class="crumbs"><a href="#ventes">${t('pv.nav')}</a> › ${esc(l.title)}</p>
+   ${C.own||C.adm?this.ownerBar():''}
+   <div class="pvpage"><div class="main">
+    <div class="pvgal">${photos.length?`<img id="pvMain" src="${esc(this.photo(photos[0]))}" alt="${esc(l.title)}">${photos.length>1?`<div class="th">${photos.map((p,i)=>`<button type="button" data-ph="${i}" aria-label="Photo ${i+1}"><img src="${esc(this.photo(p))}" alt=""></button>`).join('')}</div>`:''}`:`<div class="noph">${illo({id:l.id,cat:l.kind})}</div>`}</div>
+    <p class="eyebrow" style="margin-top:16px">${esc(t('k.'+l.kind)||l.kind)} · ${esc(l.city)} (${esc(l.postcode)})</p><h1 style="margin-top:2px">${esc(l.title)}</h1>
+    <div class="pvfacts">${F(t('pv.f.surface'),l.surface?esc(String(l.surface))+' m²':'')}${F(t('pv.f.rooms'),l.rooms!=null?esc(String(l.rooms)):'')}${F('DPE',l.dpe?esc(l.dpe):'')}${F(t('pv.f.charges'),l.charges_year?eur(l.charges_year)+t('pv.perYear'):'')}${F(t('pv.f.tax'),l.taxe_fonciere?eur(l.taxe_fonciere)+t('pv.perYear'):'')}${F(t('pv.f.seller'),l.seller_type==='agent'?esc(l.agency_name||t('pv.agent'))+(l.agent_card?' · '+t('pv.card')+' '+esc(l.agent_card):''):t('pv.private'))}</div>
+    ${l.description?`<div class="pvdesc">${esc(l.description).replace(/\n/g,'<br>')}</div>`:''}
+    <details class="pvrules"><summary>${t('pv.rulesH')}</summary><ul>${ARR('pv.rules').map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details>
+   </div><aside class="side">
+    <div class="card"><h4>${t('pv.visits')}</h4>${C.addr?`<p class="small"><b>${t('pv.address')}</b> ${esc(C.addr)}</p>`:`<p class="note">${t('pv.addrHidden')}</p>`}
+     ${C.slots.map(s=>{const mine=C.myBook.find(b=>b.slot_id===s.id),past=new Date(s.starts_at)<=Date.now();return `<div class="pvslot"><div><b>${this.dt(s.starts_at,{weekday:'long',day:'numeric',month:'long'})}</b><span class="muted small">${this.dt(s.starts_at,{hour:'2-digit',minute:'2-digit'})}–${this.dt(s.ends_at,{hour:'2-digit',minute:'2-digit'})}</span></div>${mine?`<button type="button" class="btn ghost sm" data-unbook="${mine.id}">${t('pv.booked')}</button>`:past||C.own||l.status!=='approved'?'':`<button type="button" class="btn sm" data-book="${s.id}">${t('pv.book')}</button>`}</div>`;}).join('')||`<p class="muted small">—</p>`}
+    </div>
+    <div class="card pvroom" id="pvRoom">${this.room()}</div>
+   </aside></div>`;
+  box.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{$('#pvMain').src=this.photo(photos[+b.dataset.ph]);}));
+  box.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>this.book(b.dataset.book)));
+  box.querySelectorAll('[data-unbook]').forEach(b=>b.addEventListener('click',()=>this.unbook(b.dataset.unbook)));
+  this.bindRoom();this.bindOwner();},
+ room(){const C=this.cur,l=C.l,ph=this.phase(l),best=C.feed[0]?C.feed[0].amount:null,min=best?best+Number(l.step):Number(l.start_price);
+  const feed=`<ul class="pvfeed">${C.feed.slice(0,30).map(o=>`<li class="${o.mine?'me':''}"><span>${o.mine?t('pv.you'):t('pv.bidder',o.bidder_no||'?')}${o.loan_condition?` <span class="tag2">${t('pv.loanTag')}</span>`:''}</span><b class="num">${eur(o.amount)}</b><time>${this.dt(o.created_at,{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</time></li>`).join('')||`<li class="muted">${t('pv.noOffers')}</li>`}</ul>`;
+  const head=`<h4>${t('pv.room')}</h4><p class="small muted">${t('pv.window',this.dt(l.offers_start),this.dt(l.offers_end))}</p>`;
+  if(ph==='upcoming')return head+`<div class="pvbig"><span class="k">${t('pv.opensIn')}</span><b id="pvCd" class="num" data-to="${new Date(l.offers_start).getTime()}">${this.left(new Date(l.offers_start)-Date.now())}</b><span class="k">${t('pv.start')} ${eur(l.start_price)} · ${t('pv.step')} ${eur(l.step)}</span></div>${this.regBlock()}`;
+  if(ph==='live')return head+`<div class="pvbig"><span class="k">${best?t('pv.best'):t('pv.start')}</span><b class="num">${eur(best||l.start_price)}</b><span class="k">${t('pv.endsIn2')} <b id="pvCd" data-to="${new Date(l.offers_end).getTime()}">${this.left(new Date(l.offers_end)-Date.now())}</b></span></div>
+   ${C.own?`<p class="note">${t('pv.ownerNoBid')}</p>`:C.meBid?`<form id="pvOf" class="pvof"><label for="pvAmt">${t('pv.yourOffer')}</label><div class="pvrow"><input class="inp num" id="pvAmt" type="number" inputmode="numeric" min="${min}" step="${l.step}" value="${min}"><button type="submit" class="btn cta">${t('pv.offer')}</button></div>
+     <div class="quick">${[1,2,5].map(k=>`<button type="button" class="chip" data-add="${k}">+${eur(k*l.step)}</button>`).join('')}</div>
+     <label class="chk"><input type="checkbox" id="pvLoan"><span>${t('pv.loanCond')}</span></label><p class="note" id="pvMsg" role="status">${t('pv.minNext',eur(min))}</p></form>`:this.regBlock()}${feed}`;
+  if(ph==='closed')return head+`<div class="pvbig"><span class="k">${t('pv.closedBest')}</span><b class="num">${best?eur(best):'—'}</b><span class="k">${t('pv.sellerChooses')}</span></div>${C.own?this.chooseBlock():''}${feed}`;
+  if(ph==='sold')return head+`<div class="pvbig"><span class="k">${t('pv.ph.sold')}</span><b class="num">${C.deal&&C.deal.amount?eur(C.deal.amount):'✓'}</b></div>${this.dealBlock()}${feed}`;
+  if(ph==='unsold')return head+`<div class="pvbig"><span class="k">${t('pv.ph.unsold')}</span></div>${feed}`;
+  return head+`<p class="muted small">${t('pv.notPublic')}</p>`;},
+ regBlock(){const C=this.cur;if(C.own)return '';if(!LIVE.user)return `<button type="button" class="btn" id="pvReg">${t('pv.register')}</button><p class="note">${t('pv.regP')}</p>`;
+  if(C.meBid)return `<p class="small"><span class="crmb ok">${t('pv.registered',C.meBid.no)}</span></p><p class="note">${t('pv.regDone')}</p>`;
+  return `<button type="button" class="btn" id="pvReg">${t('pv.register')}</button><p class="note">${t('pv.regP')}</p>`;},
+ chooseBlock(){const C=this.cur,bid={};C.bidders.forEach(b=>bid[b.user_id]=b);
+  return `<div class="pvchoose"><p class="small"><b>${t('pv.chooseH')}</b> ${t('pv.chooseP')}</p>${C.offersFull.slice(0,10).map(o=>{const b=bid[o.user_id]||{};return `<div class="pvslot"><div><b class="num">${eur(o.amount)}</b><span class="muted small">${t('pv.bidder',b.no||'?')} · ${esc(b.name||'')} · ${t('pv.fin.'+(b.financing||'cash'))}${o.loan_condition?' · '+t('pv.loanTag'):''}</span></div><button type="button" class="btn sm" data-choose="${o.id}">${t('pv.choose')}</button></div>`;}).join('')}
+   <button type="button" class="btn ghost sm" id="pvUnsold" style="margin-top:8px">${t('pv.unsold')}</button></div>`;},
+ dealBlock(){const d=this.cur.deal;if(!d||d.role==='other')return `<p class="note">${t('pv.soldP')}</p>`;
+  if(d.role==='seller')return `<div class="pvdeal"><p><b>${t('pv.dealSeller')}</b></p><p class="small">${esc(d.name||'')} · ${esc(d.email||'')} · ${esc(d.phone||'')}<br>${t('pv.fin.'+(d.financing||'cash'))}${d.loan?' · '+t('pv.loanTag'):''}</p><p class="note">${t('pv.dealNext')}</p></div>`;
+  return `<div class="pvdeal"><p><b>${t('pv.dealBuyer')}</b></p><p class="small">${d.agency?esc(d.agency)+' · ':''}${esc(d.email||'')}${d.phone?' · '+esc(d.phone):''}</p><p class="note">${t('pv.dealNext')}</p></div>`;},
+ bindRoom(){const r=$('#pvRoom');if(!r)return;const C=this.cur;
+  const rg=r.querySelector('#pvReg');if(rg)rg.addEventListener('click',()=>needAccount(()=>this.register()));
+  r.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const i=$('#pvAmt');i.value=Math.max(+i.min,+i.value)+(+b.dataset.add)*Number(C.l.step);}));
+  const f=r.querySelector('#pvOf');if(f)f.addEventListener('submit',async e=>{e.preventDefault();const M=$('#pvMsg'),amt=+$('#pvAmt').value,btn=f.querySelector('button[type=submit]');
+   if(btn.dataset.sure!==String(amt)){btn.dataset.sure=String(amt);btn.textContent=t('pv.confirmOffer',eur(amt));return;}
+   btn.disabled=true;M.textContent=t('lv.wait');
+   const {error}=await LIVE.sb.rpc('pv_place_offer',{p_listing:C.l.id,p_amount:amt,p_loan:$('#pvLoan').checked});
+   if(error){M.textContent=this.err(error);btn.disabled=false;btn.dataset.sure='';btn.textContent=t('pv.offer');return;}
+   toast(t('pv.offerOk',eur(amt)));await this.refreshRoom();});
+  r.querySelectorAll('[data-choose]').forEach(b=>b.addEventListener('click',async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('pv.chooseSure');return;}
+   const {error}=await LIVE.sb.rpc('pv_choose',{p_offer:b.dataset.choose});if(error){toast(this.err(error));return;}toast(t('pv.chosen'));this.page(C.l.id);}));
+  const un=r.querySelector('#pvUnsold');if(un)un.addEventListener('click',async()=>{if(un.dataset.sure!=='1'){un.dataset.sure='1';un.textContent=t('pv.unsoldSure');return;}
+   const {error}=await LIVE.sb.rpc('pv_close_unsold',{p_listing:C.l.id});if(error){toast(this.err(error));return;}this.page(C.l.id);});},
+ async refreshRoom(){const C=this.cur;if(!C)return;const tk=this.tk;const [fd,l]=await Promise.all([LIVE.sb.rpc('pv_feed',{p_listing:C.l.id}),LIVE.sb.from('pv_listings').select('*').eq('id',C.l.id).maybeSingle()]);
+  if(fd.data)C.feed=fd.data;if(l.data)C.l=l.data;
+  if(C.own||C.adm){const r=await LIVE.sb.from('pv_offers').select('*').eq('listing_id',C.l.id).order('amount',{ascending:false});C.offersFull=r.data||[];}
+  if(tk!==this.tk)return;
+  const keep=document.activeElement&&document.activeElement.id==='pvAmt';if(keep)return;
+  const r=$('#pvRoom');if(r){r.innerHTML=this.room();this.bindRoom();}},
+ tick(){const cd=$('#pvCd');if(!cd||!this.cur){clearInterval(this.timer);return;}const left=+cd.dataset.to-Date.now();cd.textContent=this.left(left);
+  this._n=(this._n||0)+1;const ph=this.phase(this.cur.l);
+  if(left<=0||(ph==='live'&&this._n%4===0))this.refreshRoom();},
+ register(){const C=this.cur,a=ACC();
+  const b=openModal(`<p class="eyebrow">${esc(C.l.title)}</p><h2>${t('pv.register')}</h2><p class="muted small">${t('pv.regIntro')}</p>
+   <form class="form" id="rgF"><div><label for="rgN">${t('pv.fullName')}</label><input class="inp" id="rgN" required maxlength="120" value="${esc(a.name||'')}"></div><div><label for="rgP">${t('pv.phone')}</label><input class="inp" id="rgP" type="tel" maxlength="30" autocomplete="tel"></div>
+   <fieldset class="full"><legend class="small">${t('pv.finH')}</legend>${['cash','loan_agreed','loan_pending'].map((k,i)=>`<label class="chk"><input type="radio" name="rgFin" value="${k}"${i===0?' checked':''}><span>${t('pv.fin.'+k)}</span></label>`).join('')}</fieldset>
+   <label class="chk full"><input type="checkbox" id="rgR"><span>${t('pv.rulesAccept')}</span></label>
+   <p class="note full" id="rgM" role="status"></p><div class="macts full"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="submit" class="btn cta">${t('pv.registerGo')}</button></div></form>`);
+  b.querySelector('#rgF').addEventListener('submit',async e=>{e.preventDefault();const M=b.querySelector('#rgM');
+   if(!b.querySelector('#rgR').checked){M.textContent=t('pv.needRules');return;}
+   const row={listing_id:C.l.id,name:b.querySelector('#rgN').value.trim(),phone:b.querySelector('#rgP').value.trim(),financing:b.querySelector('input[name=rgFin]:checked').value,accepted_rules:true};
+   const {error}=await LIVE.sb.from('pv_bidders').insert(row);if(error){M.textContent=this.err(error);return;}
+   await LIVE.consent([{kind:'pv_rules',granted:true,detail:{listing:C.l.id}}]);closeModal();toast(t('pv.regOk'));this.page(C.l.id);});},
+ book(slot){needAccount(()=>{const C=this.cur,a=ACC();
+  const b=openModal(`<h2>${t('pv.bookH')}</h2><p class="muted small">${t('pv.bookP')}</p><form class="form" id="bkF"><div><label for="bkN">${t('pv.fullName')}</label><input class="inp" id="bkN" required maxlength="120" value="${esc(a.name||'')}"></div><div><label for="bkP">${t('pv.phone')}</label><input class="inp" id="bkP" type="tel" maxlength="30"></div><p class="note full" id="bkM" role="status"></p><div class="macts full"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="submit" class="btn cta">${t('pv.bookGo')}</button></div></form>`);
+  b.querySelector('#bkF').addEventListener('submit',async e=>{e.preventDefault();const M=b.querySelector('#bkM');
+   const {error}=await LIVE.sb.from('pv_bookings').insert({slot_id:slot,listing_id:C.l.id,name:b.querySelector('#bkN').value.trim(),phone:b.querySelector('#bkP').value.trim()});
+   if(error){M.textContent=this.err(error);return;}closeModal();toast(t('pv.bookOk'));this.page(C.l.id);});});},
+ async unbook(id){const {error}=await LIVE.sb.from('pv_bookings').delete().eq('id',id);if(error){toast(t('lv.e.gen'));return;}toast(t('pv.unbooked'));this.page(this.cur.l.id);},
+ ownerBar(){const C=this.cur,l=C.l,feeOn=LIVE.cfg.payments_enabled===true,fee=(LIVE.cfg.prices||{}).pv||290;
+  const editable=['draft','rejected','submitted'].includes(l.status);
+  const nb=C.books.length;
+  return `<div class="card pvowner"><div class="pvrow"><div>${this.chip(l,C.sum)} <span class="small muted">${t('pv.ownerStats',nb,C.bidders.length,C.offersFull.length)}</span></div><div class="acts">
+   ${editable&&C.own?`<a class="btn ghost sm" href="#vendre-${l.id}">${t('pv.edit')}</a>`:''}
+   ${C.own&&feeOn&&!l.fee_paid&&['draft','submitted','rejected'].includes(l.status)?`<button type="button" class="btn sm" id="pvFee">${t('pv.payFee',eur(fee))}</button>`:''}
+   ${C.adm&&l.status==='submitted'?`<button type="button" class="btn sm" id="pvApprove">${t('pv.approve')}</button><button type="button" class="btn ghost sm" id="pvReject">${t('pv.reject')}</button>`:''}</div></div>
+   ${l.status==='rejected'&&l.admin_note?`<p class="small"><b>${t('pv.rejectedWhy')}</b> ${esc(l.admin_note)}</p>`:''}
+   ${l.status==='submitted'?`<p class="note">${t('pv.reviewP')}${feeOn?' '+(l.fee_paid?t('pv.feePaid'):t('pv.feeDue',eur(fee))):''}</p>`:''}
+   ${C.adm&&!C.own?`<p class="note">${t('pv.feeState')}: ${l.fee_paid?t('pv.feePaid'):t('pv.feeNot')}${C.priv&&C.priv.reserve_price?' · '+t('pv.reserve')+' '+eur(C.priv.reserve_price):''}</p>`:''}
+   ${C.own&&C.priv&&C.priv.reserve_price?`<p class="note">${t('pv.reserveMine',eur(C.priv.reserve_price))}</p>`:''}
+   ${C.books.length&&(C.own||C.adm)?`<details><summary class="small">${t('pv.bookingsH',C.books.length)}</summary><ul class="logl">${C.books.map(b=>{const s=C.slots.find(x=>x.id===b.slot_id);return `<li><time>${s?this.dt(s.starts_at):''}</time><span>${esc(b.name||'—')} · ${esc(b.phone||'')}</span></li>`;}).join('')}</ul></details>`:''}</div>`;},
+ bindOwner(){const C=this.cur,l=C.l;
+  const fe=$('#pvFee');if(fe)fe.addEventListener('click',()=>{const c=LIVE.cfg.paypal||{},fee=(LIVE.cfg.prices||{}).pv||290,base=c.sandbox?'https://www.sandbox.paypal.com/cgi-bin/webscr':'https://www.paypal.com/cgi-bin/webscr',ret=location.origin+location.pathname;
+   const q=new URLSearchParams({cmd:'_xclick',business:c.business,item_name:'ImmoV — '+t('pv.feeItem'),item_number:'pv-'+l.id.slice(0,8),amount:Number(fee).toFixed(2),currency_code:'EUR',no_note:'1',no_shipping:'1',custom:'pv:'+l.id,notify_url:LIVE.URL+'/functions/v1/paypal-ipn',return:ret+'#vente-'+l.id,cancel_return:ret+'#vente-'+l.id,rm:'1',lc:LANG==='fr'?'FR':LANG==='tr'?'TR':'GB',charset:'utf-8'});
+   LIVE.consent([{kind:'pv_fee_terms',granted:true,detail:{listing:l.id}}]).then(()=>{location.href=base+'?'+q.toString();});});
+  const ap=$('#pvApprove');if(ap)ap.addEventListener('click',async()=>{const {error}=await LIVE.sb.from('pv_listings').update({status:'approved',admin_note:null}).eq('id',l.id);if(error){toast(this.err(error));return;}toast(t('pv.approved'));this.page(l.id);});
+  const rj=$('#pvReject');if(rj)rj.addEventListener('click',()=>{const b=openModal(`<h2>${t('pv.reject')}</h2><div class="form"><div class="full"><label for="rjN">${t('pv.rejectWhy')}</label><textarea class="inp" id="rjN" rows="3" maxlength="1000"></textarea></div><div class="macts full"><button type="button" class="btn ghost" data-close>${t('ui.cancel')}</button><button type="button" class="btn" id="rjGo">${t('pv.reject')}</button></div></div>`);
+   b.querySelector('#rjGo').addEventListener('click',async()=>{const {error}=await LIVE.sb.from('pv_listings').update({status:'rejected',admin_note:b.querySelector('#rjN').value.trim()||null}).eq('id',l.id);closeModal();if(error){toast(this.err(error));return;}this.page(l.id);});});},
+ async mine(){const box=$('#v-pv');
+  if(!LIVE.on||!LIVE.sb){box.innerHTML=this.hero()+this.off();return t('pv.mine');}
+  if(!LIVE.user){box.innerHTML=this.hero()+`<div class="card"><p>${t('pv.signinMine')}</p><button type="button" class="btn" id="pvIn">${t('lv.in')}</button></div>`;$('#pvIn').addEventListener('click',()=>signIn(()=>this.mine()));return t('pv.mine');}
+  box.innerHTML=`<p class="muted">${t('lv.wait')}</p>`;const uid=LIVE.user.id,sb=LIVE.sb,tk=this.tk;
+  const [own,bk,bd]=await Promise.all([sb.from('pv_listings').select('*').eq('owner',uid).order('created_at',{ascending:false}),sb.from('pv_bookings').select('listing_id').eq('user_id',uid),sb.from('pv_bidders').select('listing_id').eq('user_id',uid)]);
+  const L=own.data||[];const pids=[...new Set([...(bk.data||[]),...(bd.data||[])].map(x=>x.listing_id))].filter(x=>!L.some(y=>y.id===x));
+  const P=pids.length?((await sb.from('pv_listings').select('*').in('id',pids)).data||[]):[];
+  const ids=[...L,...P].map(x=>x.id);let S={};if(ids.length){const r=await sb.rpc('pv_summary',{p_ids:ids});(r.data||[]).forEach(s=>S[s.listing_id]=s);}
+  if(tk!==this.tk)return;
+  box.innerHTML=`<div class="pagehead"><div><p class="eyebrow">${t('pv.nav')}</p><h1>${t('pv.mine')}</h1></div><div class="pvcta"><a class="btn cta" href="#vendre">${t('pv.sell')}</a></div></div>
+   <h2>${t('pv.myListings')}</h2>${L.length?`<div class="pvgrid">${L.map(l=>this.card(l,S[l.id])).join('')}</div>`:`<div class="card"><p class="muted">${t('pv.noMine')}</p></div>`}
+   <h2 style="margin-top:28px">${t('pv.myBids')}</h2>${P.length?`<div class="pvgrid">${P.map(l=>this.card(l,S[l.id])).join('')}</div>`:`<div class="card"><p class="muted">${t('pv.noBids')}</p></div>`}`;
+  return t('pv.mine');},
+ async form(id){const box=$('#v-pv');
+  if(!LIVE.on||!LIVE.sb){box.innerHTML=this.hero()+this.off();return t('pv.sell');}
+  if(!LIVE.user){box.innerHTML=this.hero()+`<div class="card"><p>${t('pv.signinSell')}</p><button type="button" class="btn cta" id="pvIn">${t('lv.up')}</button></div>`;$('#pvIn').addEventListener('click',()=>LIVE.signIn(()=>this.form(id),'signup'));return t('pv.sell');}
+  let l={seller_type:'particulier',kind:'appartement',step:1000,photos:[]},priv={},slots=[];const tk=this.tk;
+  if(id){const sb=LIVE.sb;const [a,b,c]=await Promise.all([sb.from('pv_listings').select('*').eq('id',id).maybeSingle(),sb.from('pv_private').select('*').eq('listing_id',id).maybeSingle(),sb.from('pv_slots').select('*').eq('listing_id',id).order('starts_at')]);
+   if(!a.data||a.data.owner!==LIVE.user.id){box.innerHTML=`<div class="card"><p>${t('pv.notFound')}</p></div>`;return t('pv.sell');}l=a.data;priv=b.data||{};slots=c.data||[];}
+  if(tk!==this.tk)return;
+  this.edit={l,priv,slots};
+  const locked=id&&!['draft','rejected','submitted'].includes(l.status);
+  const kinds=['appartement','maison','terrain','local','parking','immeuble','autre'];
+  const s1=slots[0]||{},s2=slots[1]||{};
+  const dur=l.offers_start&&l.offers_end?Math.round((new Date(l.offers_end)-new Date(l.offers_start))/36e5):48;
+  const I=(i,lab,attrs,val,cls)=>`<div class="${cls||''}"><label for="${i}">${lab}</label><input class="inp" id="${i}" ${attrs||''} value="${esc(val==null?'':String(val))}"></div>`;
+  box.innerHTML=`<p class="crumbs"><a href="#ventes">${t('pv.nav')}</a> › ${id?esc(l.title):t('pv.newH')}</p>
+   <div class="pagehead"><div><p class="eyebrow">${t('pv.sell')}</p><h1>${id?esc(l.title):t('pv.newH')}</h1><p class="lede">${t('pv.newLede',eur((LIVE.cfg.prices||{}).pv||290))}</p></div></div>
+   ${locked?`<div class="card"><p>${t('pv.e.locked')}</p></div>`:`<form id="pvF" class="pvform" novalidate>
+   <section class="card"><h3>1 · ${t('pv.s.who')}</h3><div class="form">
+    <fieldset class="full"><label class="chk"><input type="radio" name="st" value="particulier"${l.seller_type==='particulier'?' checked':''}><span>${t('pv.private')}</span></label><label class="chk"><input type="radio" name="st" value="agent"${l.seller_type==='agent'?' checked':''}><span>${t('pv.agentLong')}</span></label></fieldset>
+    ${I('fAg',t('pv.agency'),'maxlength="120"',l.agency_name,'agf')}${I('fCard',t('pv.cardNo'),'maxlength="60" placeholder="CPI 7501 2026 000 000 000"',l.agent_card,'agf')}
+   </div></section>
+   <section class="card"><h3>2 · ${t('pv.s.prop')}</h3><div class="form">
+    ${I('fT',t('pv.f.title'),'required maxlength="120" placeholder="'+esc(t('pv.f.titleEx'))+'"',l.title,'full')}
+    <div><label for="fK">${t('pv.f.kind')}</label><select class="inp" id="fK">${kinds.map(k=>`<option value="${k}"${l.kind===k?' selected':''}>${esc(t('k.'+k)||k)}</option>`).join('')}</select></div>
+    ${I('fS',t('pv.f.surface')+' (m²)','type="number" min="1" step="0.01"',l.surface)}
+    ${I('fC',t('pv.f.city'),'required maxlength="80"',l.city)}${I('fP',t('pv.f.postcode'),'required inputmode="numeric" maxlength="5" pattern="[0-9]{5}"',l.postcode)}
+    ${I('fA',t('pv.f.address'),'maxlength="200"',priv.address,'full')}<p class="note full" style="margin-top:-6px">${t('pv.f.addressP')}</p>
+    ${I('fR',t('pv.f.rooms'),'type="number" min="0" max="50"',l.rooms)}
+    <div><label for="fD">DPE</label><select class="inp" id="fD"><option value="">—</option>${'ABCDEFG'.split('').map(x=>`<option${l.dpe===x?' selected':''}>${x}</option>`).join('')}</select></div>
+    ${I('fCh',t('pv.f.charges')+' (€/an)','type="number" min="0"',l.charges_year)}${I('fTx',t('pv.f.tax')+' (€/an)','type="number" min="0"',l.taxe_fonciere)}
+    <div class="full"><label for="fDe">${t('pv.f.desc')}</label><textarea class="inp" id="fDe" rows="7" maxlength="6000">${esc(l.description||'')}</textarea></div>
+   </div></section>
+   <section class="card"><h3>3 · ${t('pv.s.photos')}</h3><p class="note">${t('pv.photosP')}</p><div class="pvph" id="fPh"></div><label class="btn ghost sm" style="cursor:pointer;margin-top:8px">${ICON.up}<span>${t('pv.addPhotos')}</span><input type="file" id="fPhI" accept="image/jpeg,image/png,image/webp" multiple hidden></label><p class="note" id="fPhM" role="status"></p></section>
+   <section class="card"><h3>4 · ${t('pv.s.price')}</h3><div class="form">
+    ${I('fSp',t('pv.start')+' (€)','type="number" min="1000" step="1000" required',l.start_price)}${I('fSt',t('pv.step')+' (€)','type="number" min="100" step="100" required',l.step||1000)}
+    ${I('fRe',t('pv.reserve')+' (€)','type="number" min="0" step="1000"',priv.reserve_price)}<p class="note full" style="margin-top:-6px">${t('pv.reserveP')}</p>
+   </div></section>
+   <section class="card"><h3>5 · ${t('pv.s.visits')}</h3><p class="note">${t('pv.visitsP')}</p>
+    ${[s1,s2].map((s,i)=>`<div class="form pvvis"><p class="full small"><b>${t('pv.visitN',i+1)}</b>${i?' '+t('pv.optional'):''}</p>${I('fV'+i+'d',t('pv.date'),'type="date"',s.starts_at?this.local(s.starts_at).slice(0,10):'')}${I('fV'+i+'a',t('pv.from'),'type="time" step="900"',s.starts_at?this.local(s.starts_at).slice(11):'')}${I('fV'+i+'b',t('pv.to'),'type="time" step="900"',s.ends_at?this.local(s.ends_at).slice(11):'')}${I('fV'+i+'c',t('pv.cap'),'type="number" min="1" max="50"',s.capacity||8)}</div>`).join('')}
+   </section>
+   <section class="card"><h3>6 · ${t('pv.s.offers')}</h3><div class="form">
+    ${I('fO',t('pv.offersStart'),'type="datetime-local" step="900"',this.local(l.offers_start))}
+    <div><label for="fDu">${t('pv.duration')}</label><select class="inp" id="fDu">${[24,48,72].map(h=>`<option value="${h}"${dur===h?' selected':''}>${h} h</option>`).join('')}</select></div>
+    <p class="note full" style="margin-top:-6px">${t('pv.offersP')}</p>
+    ${I('fPh2',t('pv.phonePriv'),'type="tel" maxlength="30"',priv.contact_phone,'full')}
+   </div></section>
+   <section class="card"><h3>7 · ${t('pv.s.decl')}</h3>${ARR('pv.decl').map((d,i)=>`<label class="chk"><input type="checkbox" class="fDecl" id="fDecl${i}"${l.status==='submitted'?' checked':''}><span>${d.replace('{fee}',eur((LIVE.cfg.prices||{}).pv||290))}</span></label>`).join('')}</section>
+   <p class="note" id="fM" role="status"></p>
+   <div class="macts"><button type="button" class="btn ghost" id="fSave">${t('pv.saveDraft')}</button><button type="submit" class="btn cta" id="fSub">${t('pv.submit')}</button></div>
+   </form>`}`;
+  if(locked)return l.title;
+  const sync=()=>{const ag=box.querySelector('input[name=st]:checked').value==='agent';box.querySelectorAll('.agf').forEach(e=>e.hidden=!ag);};
+  box.querySelectorAll('input[name=st]').forEach(r=>r.addEventListener('change',sync));sync();
+  this.drawPhotos();
+  $('#fPhI').addEventListener('change',e=>this.addPhotos([...e.target.files]));
+  $('#fSave').addEventListener('click',()=>this.save(false));
+  $('#pvF').addEventListener('submit',e=>{e.preventDefault();this.save(true);});
+  return id?l.title:t('pv.newH');},
+ drawPhotos(){const P=this.edit.l.photos||[];$('#fPh').innerHTML=P.map((p,i)=>`<div class="it"><img src="${esc(this.photo(p))}" alt=""><button type="button" data-rm="${i}" aria-label="${t('pv.rmPhoto')}">×</button>${i===0?`<span class="tag2">${t('pv.cover')}</span>`:''}</div>`).join('')||`<p class="muted small">${t('pv.noPhotos')}</p>`;
+  $('#fPh').querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',async()=>{const P=this.edit.l.photos,p=P[+b.dataset.rm];P.splice(+b.dataset.rm,1);this.drawPhotos();await LIVE.sb.storage.from('pv-photos').remove([p]);if(this.edit.l.id)await LIVE.sb.from('pv_listings').update({photos:P}).eq('id',this.edit.l.id);}));},
+ shrink(f){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),'image/jpeg',.82);};img.onerror=()=>{URL.revokeObjectURL(u);res(null);};img.src=u;});},
+ async addPhotos(files){const M=$('#fPhM');if(!this.edit.l.id){const ok=await this.save(false,true);if(!ok)return;}
+  const P=this.edit.l.photos;for(const f of files){if(P.length>=12){M.textContent=t('pv.max12');break;}M.textContent=t('lv.wait');
+   const blob=await this.shrink(f);if(!blob){M.textContent=t('lv.upErr');continue;}
+   const path=`${LIVE.user.id}/${this.edit.l.id}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+   const {error}=await LIVE.sb.storage.from('pv-photos').upload(path,blob,{contentType:'image/jpeg'});if(error){M.textContent=t('lv.upErr');continue;}P.push(path);this.drawPhotos();}
+  await LIVE.sb.from('pv_listings').update({photos:P}).eq('id',this.edit.l.id);M.textContent='';},
+ async save(submit,quiet){const M=$('#fM'),v=id=>{const e=$('#'+id);return e?e.value.trim():'';},n=id=>v(id)===''?null:Number(v(id));
+  const st=$('#v-pv').querySelector('input[name=st]:checked').value;
+  const row={seller_type:st,agency_name:st==='agent'?v('fAg')||null:null,agent_card:st==='agent'?v('fCard')||null:null,title:v('fT'),kind:v('fK'),city:v('fC'),postcode:v('fP'),surface:n('fS'),rooms:n('fR'),dpe:v('fD')||null,charges_year:n('fCh'),taxe_fonciere:n('fTx'),description:v('fDe')||null,start_price:n('fSp'),step:n('fSt')||1000,photos:this.edit.l.photos||[]};
+  const os=v('fO');row.offers_start=os?new Date(os).toISOString():null;row.offers_end=os?new Date(new Date(os).getTime()+(+v('fDu'))*36e5).toISOString():null;
+  const miss=[];if(row.title.length<3)miss.push(t('pv.f.title'));if(!row.city)miss.push(t('pv.f.city'));if(!/^\d{5}$/.test(row.postcode))miss.push(t('pv.f.postcode'));if(!(row.start_price>=1000))miss.push(t('pv.start'));
+  if(st==='agent'&&(!row.agency_name||!row.agent_card))miss.push(t('pv.agency')+' / '+t('pv.cardNo'));
+  if(miss.length){M.textContent=t('pv.missing',miss.join(', '));return false;}
+  const slots=[0,1].map(i=>{const d=v('fV'+i+'d'),a=v('fV'+i+'a'),b=v('fV'+i+'b');if(!d||!a||!b)return null;return {starts_at:new Date(d+'T'+a).toISOString(),ends_at:new Date(d+'T'+b).toISOString(),capacity:n('fV'+i+'c')||8};}).filter(Boolean);
+  if(submit){if(!slots.length){M.textContent=t('pv.e.visit');return false;}if(!row.offers_start){M.textContent=t('pv.e.window');return false;}
+   if(slots.some(s=>new Date(s.ends_at)>new Date(row.offers_start))){M.textContent=t('pv.e.visitBefore');return false;}
+   if(![...document.querySelectorAll('.fDecl')].every(c=>c.checked)){M.textContent=t('pv.e.decl');return false;}}
+  M.textContent=t('lv.wait');const sb=LIVE.sb;let id=this.edit.l.id;
+  try{
+   if(!id){const {data,error}=await sb.from('pv_listings').insert(row).select('*').single();if(error)throw error;id=data.id;this.edit.l=data;}
+   else{const {data,error}=await sb.from('pv_listings').update({...row,status:'draft'}).eq('id',id).select('*').single();if(error)throw error;this.edit.l=data;}
+   const pr=await sb.from('pv_private').upsert({listing_id:id,address:v('fA')||null,reserve_price:n('fRe'),contact_phone:v('fPh2')||null},{onConflict:'listing_id'});if(pr.error)throw pr.error;
+   const del=await sb.from('pv_slots').delete().eq('listing_id',id);if(del.error)throw del.error;
+   if(slots.length){const ins=await sb.from('pv_slots').insert(slots.map(s=>({...s,listing_id:id})));if(ins.error)throw ins.error;}
+   if(submit){const {error}=await sb.from('pv_listings').update({status:'submitted'}).eq('id',id);if(error)throw error;
+    await LIVE.consent([{kind:'pv_seller_declarations',granted:true,detail:{listing:id}}]);toast(t('pv.submitted'));go('vente-'+id);return true;}
+   history.replaceState(null,'','#vendre-'+id);if(!quiet)toast(t('pv.saved'));M.textContent=quiet?'':t('pv.saved');return true;
+  }catch(e){console.warn(e);M.textContent=this.err(e);return false;}},
+ async adminTab(){const box=$('#crmBody');if(!box)return;box.innerHTML=`<p class="muted">${t('lv.wait')}</p>`;
+  const {data}=await LIVE.sb.from('pv_listings').select('*').order('updated_at',{ascending:false}).limit(500);const L=data||[];
+  const S={};if(L.length){const r=await LIVE.sb.rpc('pv_summary',{p_ids:L.map(x=>x.id)});(r.data||[]).forEach(s=>S[s.listing_id]=s);}
+  const on=LIVE.cfg.private_sales_enabled===true;
+  box.innerHTML=`<p class="note">Public pages are <b>${on?'ON':'OFF'}</b> (app_config.private_sales_enabled). Listing fee: ${eur((LIVE.cfg.prices||{}).pv||290)}. Submitted listings wait for your approval.</p>
+   <div class="tw2"><table class="tbl crmt"><thead><tr><th>Listing</th><th>Status</th><th>Seller</th><th>Offers window</th><th class="r">Start</th><th class="r">Best</th><th class="r">Visits / bidders</th><th>Fee</th></tr></thead><tbody>
+   ${L.map(l=>{const s=S[l.id]||{};return `<tr data-l="${l.id}" tabindex="0"><td><b>${esc(l.title)}</b><br><span class="muted small">${esc(l.city)} (${esc(l.postcode)})</span></td><td>${this.chip(l,s)}</td><td>${l.seller_type==='agent'?esc(l.agency_name||'agent'):'particulier'}</td><td class="small">${this.dt(l.offers_start)}<br>→ ${this.dt(l.offers_end)}</td><td class="r num">${eur(l.start_price)}</td><td class="r num">${s.best?eur(s.best):'—'}</td><td class="r num">${s.visits||0} / ${s.bidders||0}</td><td>${l.fee_paid?'paid':'—'}</td></tr>`;}).join('')||'<tr><td colspan="8" class="muted">No listings yet.</td></tr>'}</tbody></table></div>`;
+  box.querySelectorAll('tr[data-l]').forEach(r=>r.addEventListener('click',()=>go('vente-'+r.dataset.l)));}
+};
+VIEWS.push('pv');Object.assign(ROUTES,{ventes:'pv',vendre:'pv','mes-ventes':'pv'});
+window.ENCH_PV=PV;
 
 
 })();
